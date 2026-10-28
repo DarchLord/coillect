@@ -41,3 +41,16 @@ node tools/seed/demo.mjs > seed.txt && node tools/teste-fluxo.mjs seed.txt
 Usa a API pública como o app e o sensor usam e verifica 16 comportamentos: cálculo de
 nível, alertas de 70% e 90%, coleta automática, agendamento, troca do galão,
 transferência do sensor, registro da reciclagem e as regras de acesso entre perfis.
+
+## Design: Impeccable
+
+O projeto usa a skill [Impeccable](https://impeccable.style) (v4.8.0) no Claude Code, em
+`.claude/skills/impeccable`. O motor do detector (binário) e os hooks não são
+versionados; depois de clonar, rode na raiz do repositório:
+
+```bash
+npx impeccable@4.8.0 install --project --providers=claude --yes
+```
+
+Em uma sessão nova do Claude Code: `/impeccable init` (uma vez), depois `/critique`,
+`/audit`, `/polish` etc. Verificação sem IA: `npx impeccable@4.8.0 detect docs/prototipo`.

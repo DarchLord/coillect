@@ -10,3 +10,5 @@ supabase/.temp/
 __pycache__/
 firmware/config.py
 .claude/worktrees/
+.claude/skills/impeccable/scripts/bin/
+.claude/settings.local.json
