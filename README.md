@@ -52,6 +52,7 @@ ESP32 + HC-SR04 ──HTTPS──▶ Supabase API (rpc/registrar_leitura)
 - [Arquitetura](docs/05-arquitetura.md)
 - [Contrato do sensor IoT](docs/06-contrato-iot.md)
 - [Ambiente e testes](docs/07-ambiente-e-testes.md)
+- [Protótipo navegável](docs/prototipo/index.html) — abra o arquivo no navegador
 
 ## Status
 
