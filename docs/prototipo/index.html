@@ -108,6 +108,7 @@ input[type="range"] { width: 100%; accent-color: var(--oleo-fundo); }
 .app { position: absolute; inset: 0; display: flex; flex-direction: column; }
 .tela { flex: 1; overflow-y: auto; padding: 50px 18px 96px; display: flex; flex-direction: column; gap: 16px; scrollbar-width: thin; }
 .tela.sem-nav { padding-bottom: 28px; }
+.tela > * { flex-shrink: 0; }
 
 .topo { display: flex; align-items: center; gap: 12px; }
 .topo .marca { flex: 1; min-width: 0; }
@@ -181,7 +182,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .kpi.destaque { background: var(--grafite); color: var(--salvia); border-color: var(--grafite); grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
 .kpi.destaque span { color: color-mix(in srgb, var(--salvia) 75%, transparent); }
 
-.filtros { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.filtros { display: flex; gap: 6px; flex-wrap: wrap; }
 .filtros button { border: 1px solid var(--linha); background: var(--superficie); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 700; white-space: nowrap; color: var(--texto-2); }
 .filtros button[aria-pressed="true"] { background: var(--grafite); color: var(--salvia); border-color: var(--grafite); }
 
@@ -208,7 +209,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .duas > * { min-width: 0; }
 .tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .tipos label { border: 1px solid var(--linha); background: var(--superficie); border-radius: 12px; padding: 11px 12px; font-weight: 700; display: flex; gap: 8px; align-items: center; cursor: pointer; }
-.tipos input { accent-color: var(--folha); }
+.tipos input { accent-color: var(--folha); width: 18px; height: 18px; min-height: 0; padding: 0; margin: 0; flex-shrink: 0; }
 .tipos label:has(input:checked) { border-color: var(--folha); background: var(--folha-suave); }
 .erro { color: var(--ferrugem); font-size: 13px; font-weight: 700; }
 .auth-marca { display: grid; justify-items: start; gap: 18px; margin-top: 20px; }
@@ -391,7 +392,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     for (let k = 9 * 8; k >= 1; k--) {
       const ts = t - k * 3 * H;
       const nivel = Math.max(0, r1((9 * 8 - k) / (9 * 8) * 58 + (Math.sin(k) * 1.2)));
-      s.leituras.push({ galao: 'G-001', ts, nivel, dist: r1(40 - nivel / 100 * 35) });
+      s.leituras.push({ galao: 'G-001', local: 'L1', ts, nivel, dist: r1(40 - nivel / 100 * 35) });
     }
     const ult = s.leituras[s.leituras.length - 1];
     Object.assign(s.galoes[0], { nivel: ult.nivel, ultima: t - 8e3 });
@@ -424,7 +425,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     let nivel = r1((gl.vazio - distancia) / (gl.vazio - gl.cheio) * 100);
     nivel = Math.min(100, Math.max(0, nivel));
     gl.nivel = nivel; gl.ultima = agora();
-    S.leituras.push({ galao: gl.cod, ts: agora(), nivel, dist: distancia });
+    S.leituras.push({ galao: gl.cod, local: gl.local, ts: agora(), nivel, dist: distancia });
     const novos = [];
     if (gl.status === 'instalado') {
       for (const tipo of ['atencao', 'coleta']) {
@@ -633,8 +634,8 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
       </article>`).join('') : `<div class="vazio"><strong>Nenhum pedido ainda</strong><span>Seus pedidos de galão e de troca aparecem aqui.</span></div>`}</div>`;
   }
 
-  function grafico(cod) {
-    const ls = S.leituras.filter(l => l.galao === cod && l.ts > agora() - 10 * D);
+  function grafico(localId) {
+    const ls = S.leituras.filter(l => l.local === localId && l.ts > agora() - 10 * D);
     if (ls.length < 2) return `<div class="vazio"><span>O gráfico aparece após as primeiras leituras do sensor.</span></div>`;
     const W = 330, Hh = 170, pl = 30, pr = 8, pt = 10, pb = 24;
     const t0 = ls[0].ts, t1 = ls.at(-1).ts;
@@ -645,7 +646,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     const ultimo = ls.at(-1);
     const grade = [0, 50, 100].map(n => `<line x1="${pl}" x2="${W - pr}" y1="${y(n)}" y2="${y(n)}" stroke="var(--linha)"/><text x="${pl - 6}" y="${y(n) + 4}" text-anchor="end" font-size="10" fill="var(--texto-2)">${n}</text>`).join('');
     const lim = [[S.cfg.atencao, 'var(--oleo-fundo)'], [S.cfg.coleta, 'var(--ferrugem)']].map(([n, c]) => `<line x1="${pl}" x2="${W - pr}" y1="${y(n)}" y2="${y(n)}" stroke="${c}" stroke-dasharray="4 4"/><text x="${W - pr}" y="${y(n) - 4}" text-anchor="end" font-size="10" fill="${c}">${n}%</text>`).join('');
-    return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Nível do galão ${cod} nos últimos dias">
+    return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Nível do galão nos últimos dias">
       ${grade}${lim}
       <path d="${area}" fill="var(--oleo)" opacity=".18"/>
       <polyline points="${pts}" fill="none" stroke="var(--oleo-fundo)" stroke-width="2.2" stroke-linejoin="round"/>
@@ -658,14 +659,13 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
   function telaHistoricoCliente() {
     const rs = S.recic.filter(r => r.local === S.clienteLocal);
     const total = rs.reduce((a, r) => a + r.litros, 0);
-    const gs = meusGaloes();
     return `<h1>Histórico</h1><p class="lead">Como o seu galão enche e o que já foi reciclado.</p>
       <section class="impacto">
         <span>Óleo enviado para reciclagem</span>
         <b class="num">${f1(total)} L</b>
         <p>Cada litro descartado na pia pode contaminar até 25 mil litros de água. Esse óleo deixou de contaminar até ${f1(total * 25 / 1000)} milhões de litros.</p>
       </section>
-      ${gs.map(gl => `<section class="cartao grafico"><h2 class="secao" style="margin:0 0 8px">Nível do galão ${gl.cod}</h2>${grafico(gl.cod)}</section>`).join('')}
+      <section class="cartao grafico"><h2 class="secao" style="margin:0 0 8px">Nível do galão nos últimos dias</h2>${grafico(S.clienteLocal)}<p class="meta" style="margin:6px 0 0;color:var(--texto-2);font-size:12.5px">Cada queda até perto de 0% é uma troca de galão.</p></section>
       <h2 class="secao">Trocas realizadas</h2>
       <div class="lista">${rs.length ? rs.map(r => `<article class="item"><div class="linha1"><span class="titulo">Galão ${r.galao}</span><span class="num"><b>${f1(r.litros)} L</b></span></div><div class="meta">${data(r.data)} · ${r.pedido}</div></article>`).join('') : `<div class="vazio"><span>A primeira troca aparece aqui depois que o galão encher.</span></div>`}</div>`;
   }
@@ -697,7 +697,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     const abertos = S.pedidos.filter(aberto).length;
     const mes = S.recic.filter(r => r.data > agora() - 30 * D);
     const litros = mes.reduce((a, r) => a + r.litros, 0), valor = mes.reduce((a, r) => a + r.litros * r.valorLitro, 0);
-    const offline = S.disp.filter(d => d.galao && (!d.contato || agora() - d.contato > 10 * MIN));
+    const offline = S.disp.filter(d => d.galao && d.contato && agora() - d.contato > 10 * MIN);
     return `<header class="topo"><div class="marca"><small>Central de coletas</small>${logo()}</div></header>
       <div class="kpis">
         <div class="kpi destaque"><div><span>Reciclado nos últimos 30 dias</span><b class="num">${f1(litros)} L</b></div><div style="text-align:right"><span>Receita estimada</span><b class="num" style="font-size:22px">${brl(valor)}</b></div></div>
@@ -706,7 +706,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
         <div class="kpi"><b class="num" style="color:var(--ferrugem)">${abertos}</b><span>pedidos em aberto</span></div>
         <div class="kpi"><b class="num">${S.galoes.filter(x => x.status === 'estoque').length}</b><span>galões em estoque</span></div>
       </div>
-      ${offline.length ? `<div class="aviso coleta"><strong>${offline.length} sensor${offline.length > 1 ? 'es' : ''} sem comunicação</strong><p>${offline.map(d => `${d.cod} (galão ${d.galao}, ${d.contato ? rel(d.contato) : 'nunca'})`).join(', ')}. Verifique o Wi-Fi do local.</p></div>` : ''}
+      ${offline.length ? `<div class="aviso coleta"><strong>${offline.length} sensor${offline.length > 1 ? 'es' : ''} sem comunicação</strong><p>${offline.map(d => `${d.cod} (galão ${d.galao}, ${rel(d.contato)})`).join(', ')}. Verifique o Wi-Fi do local.</p></div>` : ''}
       <h2 class="secao">Galões por nível</h2>
       <div class="lista">${inst.map(gl => `<button class="item linha-galao" style="text-align:left" data-acao="ver-galao" data-galao="${gl.cod}">
         <span><span class="titulo">${esc(local(gl.local).nome)}</span><br><span class="meta mono">${gl.cod} · ${gl.ultima ? rel(gl.ultima) : 'sem leitura'}</span></span>
@@ -769,7 +769,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
         const on = d.contato && agora() - d.contato < 10 * MIN;
         const gl = d.galao && galao(d.galao);
         return `<article class="item">
-          <div class="linha1"><span class="titulo mono">${d.cod}</span><span class="meta"><span class="ponto ${d.contato ? (on ? 'online' : 'offline') : ''}"></span>${d.contato ? (on ? 'Conectado' : 'Sem sinal') : 'Nunca conectou'}</span></div>
+          <div class="linha1"><span class="titulo mono">${d.cod}</span><span class="meta"><span class="ponto ${d.contato ? (on ? 'online' : 'offline') : ''}"></span>${d.contato ? (on ? 'Conectado' : 'Sem sinal') : (d.galao ? 'Aguardando 1ª leitura' : 'Nunca conectou')}</span></div>
           <div class="meta">${gl ? `Galão <b class="mono">${gl.cod}</b>${gl.local ? ` · ${esc(local(gl.local).nome)}` : ''}` : 'Sem galão vinculado'} · última leitura ${d.contato ? rel(d.contato) : '—'}</div>
           <div class="acoes">
             <button class="btn secundario pequeno" data-acao="vincular" data-disp="${d.cod}">${gl ? 'Trocar galão' : 'Vincular a um galão'}</button>
@@ -1043,10 +1043,10 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
           <div class="campo"><label for="cal-cap">Capacidade (L)</label><input id="cal-cap" type="number" min="1" step="0.5" value="${gl.cap}" required></div>
           <div class="duas"><div class="campo"><label for="cal-vazio">Distância vazio (cm)</label><input id="cal-vazio" type="number" step="0.1" value="${gl.vazio}" required></div>
           <div class="campo"><label for="cal-cheio">Distância cheio (cm)</label><input id="cal-cheio" type="number" step="0.1" value="${gl.cheio}" required></div></div>
-          <div class="resumo"><div><span>Exemplo</span><span class="num" id="cal-ex"></span></div></div>
+          <div class="campo"><label for="cal-teste">Medida de teste (cm)</label><input id="cal-teste" type="number" step="0.1" value="15"><span class="ajuda" id="cal-ex"></span></div>
           <div class="erro" hidden></div>
           <button class="btn primario" type="submit">Salvar calibração</button></form>`, el2 => {
-        const ex = () => { const v = +$('#cal-vazio', el2).value, c = +$('#cal-cheio', el2).value, m = r1((v + c) / 2); $('#cal-ex', el2).textContent = v > c ? `medida de ${f1(m)} cm → ${f1((v - m) / (v - c) * 100)}%` : '—'; };
+        const ex = () => { const v = +$('#cal-vazio', el2).value, c = +$('#cal-cheio', el2).value, m = +$('#cal-teste', el2).value; $('#cal-ex', el2).textContent = v > c ? `Com essa calibração, ${f1(m)} cm medidos = ${f1(Math.min(100, Math.max(0, (v - m) / (v - c) * 100)))}% de óleo.` : 'A distância vazio precisa ser maior que a distância cheio.'; };
         el2.addEventListener('input', ex); ex();
         $('#f-cal', el2).addEventListener('submit', e => {
           e.preventDefault();
