@@ -1,0 +1,52 @@
+<p align="center"><img src="assets/icone.png" width="120" alt="cOillect"></p>
+
+# cOillect
+
+Plataforma de coleta de óleo de cozinha usado com monitoramento por sensor IoT.
+
+Condomínios e estabelecimentos (restaurantes, lanchonetes) recebem um galão com sensor
+instalado. O sensor mede o volume de óleo e envia as leituras para a nuvem; o aplicativo
+mostra o nível em tempo real e emite alertas em **70%** e **90%**. No segundo alerta, a
+empresa coletora troca o galão cheio por um vazio e destina o óleo à reciclagem.
+
+> Projeto Integrador — Fatec Cotia, Desenvolvimento de Software Multiplataforma.
+
+## Perfis
+
+| Perfil | Quem | O que faz |
+|---|---|---|
+| **Cliente** | Síndico de condomínio ou responsável por estabelecimento | Solicita galão, acompanha o nível, recebe alertas, solicita coleta |
+| **Empresa** | Equipe cOillect (coletora) | Atende solicitações, instala galões e sensores, agenda trocas, registra reciclagem |
+
+## Arquitetura
+
+```
+ESP32 + HC-SR04 ──HTTPS──▶ Supabase Edge Function (/leitura)
+                                  │
+                                  ▼
+                       Supabase Postgres + Auth + Realtime
+                                  │
+                ┌─────────────────┴─────────────────┐
+          App Cliente (PWA)                  App Empresa (PWA)
+                └──────── hospedado na Vercel ───────┘
+```
+
+## Estrutura do repositório
+
+| Pasta | Conteúdo |
+|---|---|
+| `app/` | Aplicativo web mobile-first (React + Vite, PWA) |
+| `supabase/` | Migrations SQL, regras de acesso e Edge Functions |
+| `firmware/` | Código MicroPython do ESP32 com sensor HC-SR04 |
+| `tools/simulador/` | Script que simula o sensor para testes e demonstração |
+| `docs/` | Documentação técnica, diagramas e planejamento |
+| `assets/` | Identidade visual |
+
+## Documentação
+
+- [Plano e cronograma](docs/00-plano-e-cronograma.md)
+- [Registro de decisões](docs/01-decisoes.md)
+
+## Status
+
+Em desenvolvimento. Acompanhe as etapas no [plano](docs/00-plano-e-cronograma.md).
