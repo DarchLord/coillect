@@ -21,7 +21,7 @@ empresa coletora troca o galão cheio por um vazio e destina o óleo à reciclag
 ## Arquitetura
 
 ```
-ESP32 + HC-SR04 ──HTTPS──▶ Supabase Edge Function (/leitura)
+ESP32 + HC-SR04 ──HTTPS──▶ Supabase API (rpc/registrar_leitura)
                                   │
                                   ▼
                        Supabase Postgres + Auth + Realtime
@@ -36,9 +36,9 @@ ESP32 + HC-SR04 ──HTTPS──▶ Supabase Edge Function (/leitura)
 | Pasta | Conteúdo |
 |---|---|
 | `app/` | Aplicativo web mobile-first (React + Vite, PWA) |
-| `supabase/` | Migrations SQL, regras de acesso e Edge Functions |
+| `supabase/` | Migrations SQL: tabelas, regras de negócio e de acesso |
 | `firmware/` | Código MicroPython do ESP32 com sensor HC-SR04 |
-| `tools/simulador/` | Script que simula o sensor para testes e demonstração |
+| `tools/` | Dados de demonstração, teste de ponta a ponta e simulador do sensor |
 | `docs/` | Documentação técnica, diagramas e planejamento |
 | `assets/` | Identidade visual |
 
@@ -46,6 +46,12 @@ ESP32 + HC-SR04 ──HTTPS──▶ Supabase Edge Function (/leitura)
 
 - [Plano e cronograma](docs/00-plano-e-cronograma.md)
 - [Registro de decisões](docs/01-decisoes.md)
+- [Requisitos](docs/02-requisitos.md)
+- [Casos de uso e fluxos](docs/03-casos-de-uso.md)
+- [Modelo de dados](docs/04-modelo-de-dados.md)
+- [Arquitetura](docs/05-arquitetura.md)
+- [Contrato do sensor IoT](docs/06-contrato-iot.md)
+- [Ambiente e testes](docs/07-ambiente-e-testes.md)
 
 ## Status
 
