@@ -54,6 +54,12 @@ ESP32 + HC-SR04 ──HTTPS──▶ Supabase API (rpc/registrar_leitura)
 - [Ambiente e testes](docs/07-ambiente-e-testes.md)
 - [Protótipo navegável](docs/prototipo/index.html) — abra o arquivo no navegador
 
+## Acesse
+
+- **App publicado:** https://coillect.vercel.app (instalável no celular: "Adicionar à tela inicial")
+- **Protótipo navegável:** [`docs/prototipo/index.html`](docs/prototipo/index.html)
+
 ## Status
 
-Em desenvolvimento. Acompanhe as etapas no [plano](docs/00-plano-e-cronograma.md).
+App, banco e simulador do sensor funcionando na nuvem. Próximos passos: integração do ESP32
+real e documento ABNT. Acompanhe no [plano](docs/00-plano-e-cronograma.md).

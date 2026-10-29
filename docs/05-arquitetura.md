@@ -54,4 +54,4 @@ e o firmware só precisa medir e enviar a distância. Detalhes em
 |---|---|
 | Projeto Supabase | `sshzfagqjzydgesrmiyf` (região us-east-1) |
 | URL da API | `https://sshzfagqjzydgesrmiyf.supabase.co` |
-| App | *(publicado na etapa 4)* |
+| App | https://coillect.vercel.app (Vercel, deploy automático a cada push na `main`, pasta `app/`) |

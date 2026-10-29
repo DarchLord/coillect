@@ -33,12 +33,12 @@
 
 | # | Etapa | Entregável | Período |
 |---|---|---|---|
-| 0 | Preparação: repositório ✅, Supabase ✅, Vercel (na etapa 4) | Infra criada | 28/10 |
+| 0 | ✅ Preparação: repositório, Supabase, Vercel | Infra criada | 28/10 |
 | 1 | ✅ Documentação base: visão, requisitos, casos de uso, DER, arquitetura | `docs/` | 28/10 – 30/10 |
 | 2 | ✅ Banco e autenticação: tabelas, perfis, regras de acesso, gatilhos de alerta | `supabase/migrations` | 29/10 – 31/10 |
-| 3 | Endpoint IoT ✅, contrato ✅ e simulador | `tools/simulador`, `docs/06-contrato-iot.md` | 31/10 – 01/11 |
-| 4 | App Cliente: login, cadastro, painel do galão, alertas, solicitações | `app/` | 02/11 – 04/11 |
-| 5 | App Empresa: locais, galões, alertas, solicitações, coletas, reciclagem | `app/` | 04/11 – 07/11 |
+| 3 | ✅ Endpoint IoT, contrato e simulador | `tools/simulador`, `docs/06-contrato-iot.md` | 31/10 – 01/11 |
+| 4 | ✅ App Cliente: login, cadastro, painel do galão, alertas, solicitações | `app/` | 02/11 – 04/11 |
+| 5 | ✅ App Empresa: locais, galões, alertas, solicitações, coletas, reciclagem | `app/` | 04/11 – 07/11 |
 | 6 | Integração do ESP32 real e calibração do galão | `firmware/` | 06/11 – 08/11 |
 | 7 | Documento ABNT completo com telas reais; revisão | `.docx` / `.pdf` | 09/11 – 13/11 |
 | — | **Entrega do escrito** | | **14/11** |
