@@ -17,14 +17,18 @@ const CONSULTAS = {
   configuracoes: () => supabase.from('configuracoes').select('*').single(),
 };
 
-// Tabela do banco → chaves do estado que dependem dela.
-const DEPENDENCIAS = {
-  galoes: ['galoes', 'dispositivos', 'reciclagens'],
-  solicitacoes: ['pedidos', 'galoes'],
-  alertas: ['alertas'],
-  leituras: ['dispositivos'],
-  mensagens: ['mensagens'],
-};
+// Tabela do banco → chave do estado onde a linha recebida pelo tempo real é aplicada.
+const DESTINO = { galoes: 'galoes', solicitacoes: 'pedidos', alertas: 'alertas', mensagens: 'mensagens' };
+
+// Aplica uma mudança (INSERT/UPDATE/DELETE) a uma lista, sem recarregar a tabela.
+function aplicar(lista, { eventType, new: novo, old }) {
+  if (eventType === 'DELETE') return lista.filter(x => x.id !== old.id);
+  const i = lista.findIndex(x => x.id === novo.id);
+  if (i < 0) return [novo, ...lista];
+  const copia = lista.slice();
+  copia[i] = { ...copia[i], ...novo };
+  return copia;
+}
 
 const VAZIO = { locais: [], galoes: [], dispositivos: [], pedidos: [], alertas: [], reciclagens: [], mensagens: [], configuracoes: null };
 
@@ -62,9 +66,21 @@ export function DadosProvider({ sessao, perfil, children }) {
     let ativo = true;
     carregar().then(() => ativo && setCarregado(true));
     const canal = supabase.channel('coillect-' + sessao.user.id);
-    for (const tabela of Object.keys(DEPENDENCIAS)) {
-      canal.on('postgres_changes', { event: '*', schema: 'public', table: tabela }, () => agendarRecarga(DEPENDENCIAS[tabela]));
+    for (const [tabela, chave] of Object.entries(DESTINO)) {
+      canal.on('postgres_changes', { event: '*', schema: 'public', table: tabela }, ev => {
+        // Leituras mudam só o nível: aplica a linha recebida. Mudanças de situação (troca,
+        // entrega, cancelamento) movem galões e sensores e podem tirar linhas da visão do
+        // cliente, que o tempo real não avisa: nesses casos, recarrega o que depende delas.
+        setDados(d => ({ ...d, [chave]: aplicar(d[chave], ev) }));
+        if (tabela === 'solicitacoes' || (tabela === 'galoes' && ev.eventType !== 'UPDATE')) {
+          agendarRecarga(['galoes', 'dispositivos', 'reciclagens', 'pedidos']);
+        }
+      });
     }
+    // Cada leitura atualiza o "último contato" do sensor sem recarregar a tabela.
+    canal.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'leituras' }, ev => {
+      setDados(d => ({ ...d, dispositivos: d.dispositivos.map(x => (x.id === ev.new.dispositivo_id ? { ...x, ultimo_contato_em: ev.new.criado_em } : x)) }));
+    });
     canal.subscribe();
     // Sensores não estão no tempo real: atualiza o "último contato" a cada 30 s.
     const intervalo = setInterval(() => agendarRecarga(['dispositivos']), 30e3);

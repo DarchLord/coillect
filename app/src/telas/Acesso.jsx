@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { supabase, mensagemDeErro } from '../lib/supabase.js';
 import { TIPOS_LOCAL } from '../lib/formato.js';
-import { Erro, Folha, Logo, useEnvio, useToast } from '../componentes.jsx';
+import { Erro, Folha, Marca, useEnvio, useToast } from '../componentes.jsx';
 
 export function Entrar({ onCriarConta }) {
   const [email, setEmail] = useState('');
@@ -17,7 +17,7 @@ export function Entrar({ onCriarConta }) {
   };
   return (
     <main className="tela sem-nav">
-      <div className="auth-marca"><Logo /><div><h1>Entrar</h1><p className="lead" style={{ marginTop: 6 }}>Acompanhe o galão de óleo do seu condomínio ou estabelecimento.</p></div></div>
+      <div className="auth-marca"><Marca /><div><h1>Entrar</h1><p className="lead" style={{ marginTop: 6 }}>Acompanhe o galão de óleo do seu condomínio ou estabelecimento.</p></div></div>
       <form className="form" onSubmit={entrar}>
         <div className="campo"><label htmlFor="ent-email">E-mail</label><input id="ent-email" type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required /></div>
         <div className="campo"><label htmlFor="ent-senha">Senha</label><input id="ent-senha" type="password" autoComplete="current-password" value={senha} onChange={e => setSenha(e.target.value)} required />
@@ -69,7 +69,7 @@ export function NovaSenha({ onPronto }) {
   };
   return (
     <main className="tela sem-nav">
-      <div className="auth-marca"><Logo /><h1>Nova senha</h1></div>
+      <div className="auth-marca"><Marca altura={96} /><h1>Nova senha</h1></div>
       <form className="form" onSubmit={salvar}>
         <div className="campo"><label htmlFor="ns-senha">Nova senha</label><input id="ns-senha" type="password" autoComplete="new-password" minLength={8} value={senha} onChange={e => setSenha(e.target.value)} required /><span className="ajuda">Mínimo de 8 caracteres.</span></div>
         <Erro texto={erro} />

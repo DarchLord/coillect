@@ -25,6 +25,13 @@ export const Gota = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--oleo)" aria-hidden="true"><path d="M12 3c3.5 4.4 6 7.9 6 11a6 6 0 0 1-12 0c0-3.1 2.5-6.6 6-11z" /></svg>
 );
 export const Logo = () => <span className="logo" aria-label="cOillect">c<em>Oil</em>lect</span>;
+// Marca original (gota + folha + nome), em preto no tema claro e em branco no tema escuro.
+export const Marca = ({ altura = 120 }) => (
+  <picture>
+    <source srcSet="/logo-escuro.png" media="(prefers-color-scheme: dark)" />
+    <img src="/logo-claro.png" alt="cOillect" height={altura} width={Math.round(altura * 248 / 240)} style={{ display: 'block' }} />
+  </picture>
+);
 
 // ------------------------------------------------------------------ tempo relativo
 // Um relógio compartilhado: os "há 12 s" se atualizam sem redesenhar a tela inteira.
