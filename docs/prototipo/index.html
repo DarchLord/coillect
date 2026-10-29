@@ -168,7 +168,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 a.btn { text-decoration: none; }
 .btn.flex { flex: 1; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
-.link { background: none; border: 0; padding: 0; color: var(--folha); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.link { background: none; border: 0; padding: 0; color: var(--folha-texto); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 .rastreio { background: var(--superficie); border: 1px solid var(--linha); border-radius: 16px; padding: 14px 16px; display: grid; gap: 12px; }
 .rastreio > strong { font-size: 15px; text-wrap: balance; }
@@ -201,11 +201,12 @@ a.btn { text-decoration: none; }
 .item .linha1 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; align-items: flex-start; }
 .item .titulo { font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
 .item .meta { color: var(--texto-2); font-size: 13.5px; }
-.item .acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+.item .acoes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 2px; }
 .barra { height: 8px; border-radius: 6px; background: var(--salvia); overflow: hidden; position: relative; }
 .barra i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--folha-viva); }
 .barra i.atencao { background: var(--oleo); }
 .barra i.coleta { background: var(--ferrugem); }
+.barra.velha i { opacity: .35; }
 .barra::before, .barra::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--superficie); z-index: 1; }
 .barra::before { left: var(--m70, 70%); }
 .barra::after { left: var(--m90, 90%); }
@@ -299,12 +300,14 @@ a.btn { text-decoration: none; }
 .mais summary { list-style: none; color: var(--grafite); cursor: pointer; min-height: 44px; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--linha); background: var(--superficie); font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; }
 .mais summary::-webkit-details-marker { display: none; }
 .mais[open] summary { border-color: var(--texto-2); }
-.mais .mais-menu { margin-top: 8px; display: grid; gap: 8px; }
+.mais .mais-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 5; min-width: 210px; display: grid; gap: 6px; padding: 8px; background: var(--superficie); border: 1px solid var(--linha); border-radius: 14px; box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .4); }
+.mais .mais-menu .btn { width: 100%; justify-content: flex-start; }
+.mais .mais-menu .btn.perigo { margin-top: 6px; }
 .aviso .acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
 
 .meta { color: var(--texto-2); font-size: 13.5px; }
 p.meta { margin: 0; }
-.meta a, .resumo a { color: var(--folha); font-weight: 700; text-underline-offset: 3px; }
+.meta a, .resumo a { color: var(--folha-texto); font-weight: 700; text-underline-offset: 3px; }
 
 /* tabela operacional (escritório) */
 .rolagem { overflow-x: auto; }
@@ -740,7 +743,7 @@ p.meta { margin: 0; }
     const quase = gl && gl.status === 'instalado' && gl.nivel >= S.cfg.coleta;
     const etapas = [
       { nome: entrega ? 'Galão pedido' : 'Troca pedida', det: p.origem === 'automatica' ? `Automático, ao chegar a ${S.cfg.coleta}%` : `Por você, ${data(p.criado)}` },
-      { nome: entrega ? 'Entrega agendada' : 'Troca agendada', det: p.status === 'agendada' ? diaHora(p.agendada) : 'A equipe cOillect vai agendar o dia' },
+      { nome: p.status === 'agendada' ? (entrega ? 'Entrega agendada' : 'Troca agendada') : 'Aguardando agendamento', det: p.status === 'agendada' ? diaHora(p.agendada) : 'A equipe cOillect vai marcar o dia' },
       { nome: entrega ? 'Galão instalado' : 'Galão trocado', det: entrega ? 'O nível do galão aparece aqui' : 'Levamos o cheio e deixamos um vazio' },
     ];
     const atual = p.status === 'agendada' ? 2 : 1;
@@ -879,8 +882,10 @@ p.meta { margin: 0; }
   // ------------------------------------------------------------------
   // Telas da empresa
   // ------------------------------------------------------------------
+  const velho = gl => { const d = dispDoGalao(gl.cod); return !!(d && d.contato && agora() - d.contato > 10 * MIN); };
+  const corGalao = gl => velho(gl) ? 'var(--texto-2)' : corFase(gl.nivel);
   const corFase = n => faseDe(n) === 'coleta' ? 'var(--ferrugem)' : faseDe(n) === 'atencao' ? 'var(--oleo-texto)' : 'inherit';
-  const barra = gl => `<span class="barra" style="--m70:${S.cfg.atencao}%;--m90:${S.cfg.coleta}%" aria-hidden="true"><i class="${faseDe(gl.nivel)}" style="width:${gl.nivel}%"></i></span>`;
+  const barra = gl => `<span class="barra${velho(gl) ? ' velha' : ''}" style="--m70:${S.cfg.atencao}%;--m90:${S.cfg.coleta}%" aria-hidden="true"><i class="${faseDe(gl.nivel)}" style="width:${gl.nivel}%"></i></span>`;
   const pedidoAberto = cod => S.pedidos.find(p => p.galao === cod && aberto(p));
   const urgencia = p => p.galao && galao(p.galao)?.status === 'instalado' ? galao(p.galao).nivel : -1;
   const porUrgencia = (a, b) => urgencia(b) - urgencia(a) || a.criado - b.criado;
@@ -901,12 +906,12 @@ p.meta { margin: 0; }
         const p = pedidoAberto(gl.cod), d = dispDoGalao(gl.cod), on = d && d.contato && agora() - d.contato < 10 * MIN;
         const acao = p
           ? (p.status === 'pendente'
-            ? `<button class="btn secundario pequeno" data-acao="agendar" data-pedido="${p.id}">Agendar</button>`
-            : `<button class="btn primario pequeno" data-acao="concluir" data-pedido="${p.id}">Concluir troca</button> <span class="meta">${diaHora(p.agendada)}</span>`)
+            ? `<button class="btn primario pequeno" data-acao="agendar" data-pedido="${p.id}">Agendar</button>`
+            : `<button class="btn secundario pequeno" data-acao="concluir" data-pedido="${p.id}">Concluir troca</button> <span class="meta">${diaHora(p.agendada)}</span>`)
           : `<button class="btn secundario pequeno" data-acao="ver-galao" data-galao="${gl.cod}">Detalhes</button>`;
         return `<tr>
           <td><b>${esc(local(gl.local).nome)}</b><br><span class="meta">${TIPOS_LOCAL[local(gl.local).tipo]} · <span class="mono">${gl.cod}</span></span></td>
-          <td><div class="nivel">${barra(gl)}<b class="num" style="color:${corFase(gl.nivel)}">${f0(gl.nivel)}%</b></div></td>
+          <td><div class="nivel">${barra(gl)}<b class="num" style="color:${corGalao(gl)}">${f0(gl.nivel)}%</b></div></td>
           <td class="num"><span class="ponto ${d ? (on ? 'online' : 'offline') : ''}" aria-hidden="true"></span>${gl.ultima ? relS(gl.ultima) : 'sem leitura'}${d && d.contato && !on ? ' <span class="meta">sem sinal</span>' : ''}</td>
           <td>${acao}</td>
         </tr>`;
@@ -921,7 +926,7 @@ p.meta { margin: 0; }
       return `<article class="item"><div class="linha1"><span class="titulo">${esc(local(p.local).nome)}</span></div>
         <div class="meta">${tituloPedido(p)}${gl && gl.status === 'instalado' ? ` · <b class="num">${f0(gl.nivel)}%</b>` : ''}${p.status === 'agendada' ? ` · ${diaHora(p.agendada)}` : ''}</div>
         <div class="acoes">${p.status === 'pendente'
-          ? `<button class="btn secundario pequeno" data-acao="agendar" data-pedido="${p.id}">Agendar</button>`
+          ? `<button class="btn primario pequeno" data-acao="agendar" data-pedido="${p.id}">Agendar</button>`
           : `<button class="btn primario pequeno" data-acao="concluir" data-pedido="${p.id}">${p.tipo === 'entrega' ? 'Concluir entrega' : 'Concluir troca'}</button>`}</div></article>`;
     };
     return `<h2 class="secao" style="margin-bottom:10px">A agendar (${pend.length})</h2><div class="fila">${pend.map(linha).join('') || '<p class="meta">Nenhum pedido esperando agendamento.</p>'}</div>
@@ -944,12 +949,12 @@ p.meta { margin: 0; }
         <div class="kpi"><b class="num" style="color:var(--ferrugem)">${aAgendar}</b><span>${aAgendar === 1 ? 'pedido a agendar' : 'pedidos a agendar'}</span></div>
         <div class="kpi"><b class="num">${S.galoes.filter(x => x.status === 'estoque').length}</b><span>galões em estoque</span></div>
       </div>
-      ${offline.length ? `<div class="aviso coleta"><strong>${offline.length === 1 ? '1 sensor sem comunicação' : `${offline.length} sensores sem comunicação`}</strong><p>Peça ao responsável para conferir o Wi-Fi do local e se o ESP32 está ligado.</p><div class="acoes">${offline.filter(d => galao(d.galao).local).map(d => `<button class="btn secundario pequeno" data-acao="ver-galao" data-galao="${d.galao}">${d.cod} · ${esc(local(galao(d.galao).local).nome)}, ${relS(d.contato)}</button>`).join('')}</div></div>` : ''}
+      ${offline.length ? `<div class="aviso coleta"><strong>${offline.length === 1 ? '1 sensor sem comunicação' : `${offline.length} sensores sem comunicação`}</strong><p>Peça ao responsável para conferir o Wi-Fi do local e se o ESP32 está ligado.</p><div class="acoes">${offline.filter(d => galao(d.galao).local).map(d => `<button class="btn secundario pequeno" data-acao="ver-galao" data-galao="${d.galao}">${d.cod} · ${esc(local(galao(d.galao).local).nome)} · ${relS(d.contato)}</button>`).join('')}</div></div>` : ''}
       <div class="so-celular" style="display:grid;gap:12px">
         <h2 class="secao">Galões por nível</h2>
         <div class="lista">${inst.map(gl => `<button class="item linha-galao" style="text-align:left" data-acao="ver-galao" data-galao="${gl.cod}">
-          <span><span class="titulo">${esc(local(gl.local).nome)}</span><br><span class="meta mono">${gl.cod} · ${gl.ultima ? relS(gl.ultima) : 'sem leitura'}</span></span>
-          <b class="num" style="color:${corFase(gl.nivel)}">${f0(gl.nivel)}%</b>
+          <span><span class="titulo">${esc(local(gl.local).nome)}</span><br><span class="meta mono">${gl.cod} · ${gl.ultima ? relS(gl.ultima) : 'sem leitura'}${velho(gl) ? ' · sem sinal' : ''}</span></span>
+          <b class="num" style="color:${corGalao(gl)}">${f0(gl.nivel)}%</b>
           ${barra(gl)}
         </button>`).join('')}</div>
       </div>
@@ -971,12 +976,16 @@ p.meta { margin: 0; }
       ${p.status === 'cancelada' ? `<div class="meta">Cancelado ${p.canceladoPor === 'empresa' ? 'pela equipe' : 'pelo cliente'}</div>` : ''}
       ${p.litros ? `<div class="meta num">${f1(p.litros)} L para reciclagem · ${brl(p.litros * S.cfg.valorLitro)}</div>` : ''}
       ${p.obs ? `<div class="meta">“${esc(p.obs)}”</div>` : ''}
-      ${aberto(p) ? `<button class="btn primario largo" data-acao="concluir" data-pedido="${p.id}">${p.tipo === 'entrega' ? 'Concluir entrega' : 'Concluir troca'}</button>
+      ${aberto(p) ? `${p.status === 'pendente'
+          ? `<button class="btn primario largo" data-acao="agendar" data-pedido="${p.id}">Agendar ${p.tipo === 'entrega' ? 'entrega' : 'troca'}</button>`
+          : `<button class="btn primario largo" data-acao="concluir" data-pedido="${p.id}">${p.tipo === 'entrega' ? 'Concluir entrega' : 'Concluir troca'}</button>`}
         <div class="acoes">
           <a class="btn secundario pequeno" href="${mapa}" target="_blank" rel="noopener">${icone('mapa', 18)}Mapa</a>
           <a class="btn secundario pequeno" href="tel:+55${l.tel.replace(/\D/g, '')}" aria-label="Ligar para ${esc(l.resp)}, ${esc(l.tel)}">${icone('telefone', 18)}Ligar</a>
           <details class="mais"><summary>Mais opções</summary><div class="mais-menu">
-            <button class="btn secundario pequeno" data-acao="agendar" data-pedido="${p.id}">${p.status === 'agendada' ? 'Reagendar' : 'Agendar'}</button>
+            ${p.status === 'pendente'
+              ? `<button class="btn secundario pequeno" data-acao="concluir" data-pedido="${p.id}">Concluir sem agendar</button>`
+              : `<button class="btn secundario pequeno" data-acao="agendar" data-pedido="${p.id}">Reagendar</button>`}
             <button class="btn perigo pequeno" data-acao="cancelar" data-pedido="${p.id}">Cancelar pedido</button>
           </div></details>
         </div>` : ''}
@@ -1035,7 +1044,7 @@ p.meta { margin: 0; }
           <div class="linha1"><span class="titulo mono">${d.cod}</span><span class="meta"><span class="ponto ${d.contato ? (on ? 'online' : 'offline') : ''}"></span>${d.contato ? (on ? 'Conectado' : 'Sem sinal') : (d.galao ? 'Aguardando 1ª leitura' : 'Nunca conectou')}</span></div>
           <div class="meta">${gl ? `Galão <b class="mono">${gl.cod}</b>${gl.local ? ` · ${esc(local(gl.local).nome)}` : ''}` : 'Sem galão vinculado'} · última leitura ${d.contato ? relS(d.contato) : '—'}</div>
           <div class="acoes">
-            <button class="btn secundario pequeno" data-acao="vincular" data-disp="${d.cod}">${gl ? 'Trocar galão' : 'Vincular a um galão'}</button>
+            <button class="btn secundario pequeno" data-acao="vincular" data-disp="${d.cod}">${gl ? 'Mudar de galão' : 'Vincular a um galão'}</button>
             <button class="btn secundario pequeno" data-acao="gerar-chave" data-disp="${d.cod}">Gerar chave</button>
           </div>
         </article>`;
@@ -1272,7 +1281,7 @@ p.meta { margin: 0; }
         <div class="linha1"><span class="titulo">${titulo(a)}</span>${a.lido ? '' : '<span class="chip coleta sem-ponto">Novo</span>'}</div>
         <div class="meta">${situacao(a)} · ${rel(a.criado)}</div>
       </article>`).join('') : '<div class="vazio"><span>Nenhum aviso por enquanto. Avisamos aqui quando o galão passar de ' + S.cfg.atencao + '%.</span></div>'}</div>
-      ${as.some(a => !a.lido) ? '<button class="btn primario" data-acao="marcar-lidos">Marcar todos como lidos</button>' : ''}`);
+      ${as.some(a => !a.lido) ? '<button class="btn secundario" data-acao="marcar-lidos">Marcar todos como lidos</button>' : ''}`);
     },
     ajuda() {
       abrirFolha('Falar com a cOillect', `<p style="margin:0">A mensagem vai para a equipe cOillect com o nome do seu local.</p>
