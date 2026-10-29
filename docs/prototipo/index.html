@@ -32,6 +32,7 @@
   --oleo-texto: #82560A;   /* texto âmbar sobre fundo âmbar-suave (≥4,5:1) */
   --logo-oil: #5E7F22;
   --badge-texto: #FFFFFF;
+  --ferrugem-texto: #9A3913;  /* texto vermelho sobre fundo vermelho-suave (≥4,5:1) */
   --destaque-fundo: #1E231D;
   --destaque-texto: #EEF1E9;
   --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
@@ -46,7 +47,7 @@
     --grafite: #E8ECE3; --texto-2: #A4AD9D;
     --salvia: #151913; --superficie: #1F241D; --linha: #343D30;
     --mesa: #0D100C; --moldura: #2C3329; --galao: #262C23; --galao-borda: #6E7868;
-    --folha-texto: #A9C765; --oleo-texto: #EDB540; --logo-oil: #8BA64B; --badge-texto: #151913; --destaque-fundo: #2A3420; --destaque-texto: #E8ECE3;
+    --folha-texto: #A9C765; --oleo-texto: #EDB540; --logo-oil: #8BA64B; --badge-texto: #151913; --destaque-fundo: #2A3420; --destaque-texto: #E8ECE3; --ferrugem-texto: #EC7447;
     color-scheme: dark;
   }
 }
@@ -57,7 +58,7 @@
   --grafite: #E8ECE3; --texto-2: #A4AD9D;
   --salvia: #151913; --superficie: #1F241D; --linha: #343D30;
   --mesa: #0D100C; --moldura: #2C3329; --galao: #262C23; --galao-borda: #6E7868;
-  --folha-texto: #A9C765; --oleo-texto: #EDB540; --logo-oil: #8BA64B; --badge-texto: #151913; --destaque-fundo: #2A3420; --destaque-texto: #E8ECE3;
+  --folha-texto: #A9C765; --oleo-texto: #EDB540; --logo-oil: #8BA64B; --badge-texto: #151913; --destaque-fundo: #2A3420; --destaque-texto: #E8ECE3; --ferrugem-texto: #EC7447;
   color-scheme: dark;
 }
 
@@ -73,6 +74,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--oleo); outline-offset: 2px; }
 .num { font-variant-numeric: tabular-nums; }
+.cod { white-space: nowrap; }
 .mono { font-family: var(--mono); font-size: .86em; }
 
 /* ---------- Página ---------- */
@@ -137,15 +139,16 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .medida .pct { font: 800 64px/.9 var(--display); letter-spacing: -.04em; display: flex; align-items: flex-start; }
 .medida .pct small { font-size: 26px; margin-top: 6px; }
 .medida .litros { font-weight: 700; margin-top: 6px; }
-.medida .det { color: var(--texto-2); font-size: 12.5px; margin-top: 10px; display: grid; gap: 2px; }
+.medida .det { color: var(--texto-2); font-size: 13.5px; margin-top: 10px; display: grid; gap: 2px; }
 .medida .codigo { font-family: var(--mono); font-size: 12px; color: var(--texto-2); }
 
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
 .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .chip.ok { background: var(--folha-suave); color: var(--folha-texto); }
 .chip.atencao { background: var(--oleo-suave); color: var(--oleo-texto); }
-.chip.coleta { background: var(--ferrugem-suave); color: var(--ferrugem); }
+.chip.coleta { background: var(--ferrugem-suave); color: var(--ferrugem-texto); }
 .chip.neutro { background: var(--salvia); color: var(--texto-2); }
+.chip.agendado { background: var(--superficie); color: var(--grafite); box-shadow: inset 0 0 0 1px var(--linha); }
 .chip.sem-ponto::before { display: none; }
 
 .aviso { border-radius: 16px; padding: 14px 16px; display: grid; gap: 3px; border: 1px solid transparent; }
@@ -153,7 +156,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .aviso p { margin: 0; font-size: 13.5px; }
 .aviso.ok { background: var(--folha-suave); color: var(--folha-texto); }
 .aviso.atencao { background: var(--oleo-suave); color: var(--oleo-texto); border-color: color-mix(in srgb, var(--oleo) 40%, transparent); }
-.aviso.coleta { background: var(--ferrugem-suave); color: var(--ferrugem); border-color: color-mix(in srgb, var(--ferrugem) 35%, transparent); }
+.aviso.coleta { background: var(--ferrugem-suave); color: var(--ferrugem-texto); border-color: color-mix(in srgb, var(--ferrugem) 35%, transparent); }
 
 .botoes { display: flex; gap: 10px; flex-wrap: wrap; }
 .btn { border: 0; border-radius: 14px; padding: 13px 16px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; }
@@ -162,6 +165,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .btn.perigo { background: transparent; color: var(--ferrugem); border: 1px solid color-mix(in srgb, var(--ferrugem) 40%, transparent); }
 .btn.pequeno { min-height: 44px; padding: 8px 12px; border-radius: 11px; font-size: 13.5px; }
 .btn.largo { width: 100%; }
+a.btn { text-decoration: none; }
 .btn.flex { flex: 1; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .link { background: none; border: 0; padding: 0; color: var(--folha); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
@@ -176,11 +180,16 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .rastreio li.feita::before { background: var(--folha); }
 .rastreio .marco { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--linha); background: var(--superficie); position: relative; z-index: 1; }
 .rastreio li.feita .marco { background: var(--folha); border-color: var(--folha); }
-.rastreio li.atual .marco { border-color: var(--oleo-fundo); background: var(--oleo-fundo); box-shadow: inset 0 0 0 3px var(--superficie); }
+.rastreio li.atual .marco { border-color: var(--folha); background: var(--folha); box-shadow: inset 0 0 0 4px var(--superficie); }
+.rastreio .quase { border-top: 1px solid var(--linha); padding-top: 12px; display: grid; gap: 10px; justify-items: start; }
+.rastreio .quase p { margin: 0; font-size: 14px; }
 .rastreio b { display: block; font-size: 14px; }
 .rastreio small { display: block; color: var(--texto-2); font-size: 12.5px; }
 .rastreio li:not(.feita):not(.atual) b { color: var(--texto-2); font-weight: 400; }
-.detalhes summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--texto-2); padding: 2px; width: max-content; }
+.detalhes summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--texto-2); min-height: 44px; display: flex; align-items: center; width: max-content; }
+.detalhes summary::-webkit-details-marker { display: none; }
+.detalhes summary::before { content: ""; border-left: 6px solid currentColor; border-top: 4px solid transparent; border-bottom: 4px solid transparent; margin-right: 8px; transition: transform .15s; }
+.detalhes[open] summary::before { transform: rotate(90deg); }
 .detalhes .resumo { margin-top: 8px; }
 .centro { text-align: center; margin: 0; }
 .legenda { margin: 6px 0 0; color: var(--texto-2); font-size: 12.5px; }
@@ -191,7 +200,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .item { background: var(--superficie); border: 1px solid var(--linha); border-radius: 16px; padding: 14px; display: grid; gap: 8px; }
 .item .linha1 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; align-items: flex-start; }
 .item .titulo { font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
-.item .meta { color: var(--texto-2); font-size: 13px; }
+.item .meta { color: var(--texto-2); font-size: 13.5px; }
 .item .acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
 .barra { height: 8px; border-radius: 6px; background: var(--salvia); overflow: hidden; position: relative; }
 .barra i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--folha-viva); }
@@ -291,8 +300,9 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .mais summary::-webkit-details-marker { display: none; }
 .mais[open] summary { border-color: var(--texto-2); }
 .mais .mais-menu { margin-top: 8px; display: grid; gap: 8px; }
+.aviso .acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
 
-.meta { color: var(--texto-2); font-size: 13px; }
+.meta { color: var(--texto-2); font-size: 13.5px; }
 p.meta { margin: 0; }
 .meta a, .resumo a { color: var(--folha); font-weight: 700; text-underline-offset: 3px; }
 
@@ -438,6 +448,8 @@ p.meta { margin: 0; }
   const diaMes = t => { const d = new Date(t); return `${SEMANA[d.getDay()]} ${dois(d.getDate())}/${dois(d.getMonth() + 1)}`; };
   const diaHora = t => { const d = new Date(t); return `${diaMes(t)} às ${dois(d.getHours())}:${dois(d.getMinutes())}`; };
   const relS = t => `<span data-rel="${t}">${rel(t)}</span>`; // tempo relativo que se atualiza sem redesenhar a tela
+  // Aceita "46,5" ou "46.5"; com vírgula, pontos são separadores de milhar.
+  const numBR = t => { t = String(t).trim(); return Number(t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t); };
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
   const data = t => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
   const TIPOS_LOCAL = { condominio: 'Condomínio', restaurante: 'Restaurante', lanchonete: 'Lanchonete', outro: 'Outro' };
@@ -679,6 +691,8 @@ p.meta { margin: 0; }
     sensores: '<path d="M5 9.5a10 10 0 0 1 14 0M8 12.5a5.5 5.5 0 0 1 8 0"/><circle cx="12" cy="16" r="1.6"/><path d="M9 20h6"/>',
     ajustes: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
     seta: '<path d="m7 10 5 5 5-5"/>',
+    mapa: '<path d="M12 21s-6-5.6-6-10a6 6 0 0 1 12 0c0 4.4-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',
+    telefone: '<path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>',
     sino: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
   };
   const icone = (n, size = 22) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
@@ -689,14 +703,19 @@ p.meta { margin: 0; }
   // ------------------------------------------------------------------
   // O mesmo status, escrito do ponto de vista de quem lê.
   const STATUS = {
-    cliente: { pendente: ['Aguardando a equipe', 'neutro'], agendada: ['Agendado', 'atencao'], concluida: ['Concluído', 'ok'], cancelada: ['Cancelado', 'neutro'] },
-    empresa: { pendente: ['A agendar', 'neutro'], agendada: ['Agendado', 'atencao'], concluida: ['Concluído', 'ok'], cancelada: ['Cancelado', 'neutro'] },
+    cliente: { pendente: ['Aguardando a equipe', 'neutro'], agendada: ['Agendado', 'agendado'], concluida: ['Concluído', 'ok'], cancelada: ['Cancelado', 'neutro'] },
+    empresa: { pendente: ['A agendar', 'neutro'], agendada: ['Agendado', 'agendado'], concluida: ['Concluído', 'ok'], cancelada: ['Cancelado', 'neutro'] },
   };
   const chipStatus = p => { const [t, c] = STATUS[S.perfil][p.status]; return `<span class="chip ${c}">${t}</span>`; };
   const tituloPedido = p => p.tipo === 'entrega' ? 'Entrega de galão' : `Troca do galão ${p.galao}`;
   const origemPedido = p => p.origem === 'automatica' ? `Pedido automático ao chegar a ${S.cfg.coleta}%` : (S.perfil === 'cliente' ? 'Pedido por você' : 'Pedido pelo cliente');
   const FASE_TXT = { ok: 'Nível normal', atencao: 'Atenção', coleta: 'Troca necessária' };
   const chipFase = n => { const f = faseDe(n); return `<span class="chip ${f}">${FASE_TXT[f]}</span>`; };
+  // Para o cliente, o selo do galão acompanha o pedido: depois de pedida, a troca não é tarefa dele.
+  const chipCliente = gl => {
+    const t = S.pedidos.find(p => p.galao === gl.cod && p.tipo === 'coleta' && aberto(p));
+    return t ? `<span class="chip ${t.status === 'agendada' ? 'agendado' : 'coleta'}">${t.status === 'agendada' ? 'Troca agendada' : 'Troca pedida'}</span>` : chipFase(gl.nivel);
+  };
 
   // ------------------------------------------------------------------
   // Telas do cliente
@@ -716,6 +735,9 @@ p.meta { margin: 0; }
   // Andamento de um pedido em aberto: pedido → agendado → concluído.
   function rastreio(p) {
     const entrega = p.tipo === 'entrega';
+    const gl = !entrega && galao(p.galao);
+    const sobra = gl ? Math.max(0, r1(gl.cap * (100 - gl.nivel) / 100)) : 0;
+    const quase = gl && gl.status === 'instalado' && gl.nivel >= S.cfg.coleta;
     const etapas = [
       { nome: entrega ? 'Galão pedido' : 'Troca pedida', det: p.origem === 'automatica' ? `Automático, ao chegar a ${S.cfg.coleta}%` : `Por você, ${data(p.criado)}` },
       { nome: entrega ? 'Entrega agendada' : 'Troca agendada', det: p.status === 'agendada' ? diaHora(p.agendada) : 'A equipe cOillect vai agendar o dia' },
@@ -724,10 +746,11 @@ p.meta { margin: 0; }
     const atual = p.status === 'agendada' ? 2 : 1;
     const titulo = p.status === 'agendada'
       ? `${entrega ? 'Entrega' : 'Troca'} agendada para ${diaHora(p.agendada)}`
-      : (entrega ? 'Seu galão está a caminho' : 'Troca pedida');
+      : (entrega ? 'Seu galão está a caminho' : 'A troca do seu galão está a caminho');
     return `<section class="rastreio" aria-label="Andamento do pedido">
       <strong>${titulo}</strong>
       <ol>${etapas.map((e, i) => `<li class="${i < atual ? 'feita' : i === atual ? 'atual' : ''}"${i === atual ? ' aria-current="step"' : ''}><span class="marco" aria-hidden="true"></span><span><b>${e.nome}</b><small>${e.det}</small></span></li>`).join('')}</ol>
+      ${quase ? `<div class="quase"><p>${sobra > 0 ? `Cabem mais cerca de ${f1(sobra)} L.` : 'O galão está cheio.'} Se encher antes da troca, pare de despejar e guarde o óleo frio numa garrafa PET fechada.</p><button class="btn secundario pequeno" data-acao="ajuda">Falar com a cOillect</button></div>` : ''}
     </section>`;
   }
 
@@ -735,7 +758,7 @@ p.meta { margin: 0; }
     const troca = S.pedidos.find(p => p.galao === gl.cod && p.tipo === 'coleta' && aberto(p));
     if (troca) return rastreio(troca);
     const recente = S.pedidos.find(p => p.tipo === 'coleta' && p.status === 'concluida' && p.entregue === gl.cod && agora() - (p.concluida || 0) < D);
-    if (recente && gl.nivel < S.cfg.atencao) return `<div class="aviso ok"><strong>Galão trocado ${relS(recente.concluida)}</strong><p>${f1(recente.litros)} L do seu óleo seguiram para a reciclagem. O ${gl.cod} já está medindo.</p></div>`;
+    if (recente && gl.nivel < S.cfg.atencao) return `<div class="aviso ok"><strong>Galão trocado ${relS(recente.concluida)}</strong><p>${f1(recente.litros)} L do seu óleo seguiram para a reciclagem. O <span class="cod">${gl.cod}</span> já está medindo.</p></div>`;
     if (faseDe(gl.nivel) === 'atencao') return `<div class="aviso atencao"><strong>O galão passou de ${S.cfg.atencao}%</strong><p>Quando chegar a ${S.cfg.coleta}%, pedimos a troca para você.</p></div>`;
     return `<div class="aviso ok"><strong>Tudo certo</strong><p>Cabem mais ${f1(gl.cap * (S.cfg.atencao - gl.nivel) / 100)} L até o aviso de ${S.cfg.atencao}%.</p></div>`;
   }
@@ -749,7 +772,7 @@ p.meta { margin: 0; }
         <div class="codigo">Galão ${gl.cod}</div>
         <div class="pct num">${f0(gl.nivel)}<small>%</small></div>
         <div class="litros num">${f1(litrosDe(gl))} L de ${f0(gl.cap)} L</div>
-        <div style="margin-top:8px">${chipFase(gl.nivel)}</div>
+        <div style="margin-top:8px">${chipCliente(gl)}</div>
         <div class="det"><span>${d ? (gl.ultima ? `Atualizado ${relS(gl.ultima)}` : 'Aguardando a primeira leitura') : 'Sem sensor instalado'}</span></div>
       </div>
     </section>
@@ -772,7 +795,7 @@ p.meta { margin: 0; }
       corpo = gs.map(gl => {
         const troca = S.pedidos.some(p => p.galao === gl.cod && p.tipo === 'coleta' && aberto(p));
         return `${cartaoGalao(gl)}${avisoFase(gl)}
-          ${troca ? '' : `<button class="btn secundario largo" data-acao="pedir-troca" data-galao="${gl.cod}">Pedir troca agora</button>`}`;
+          ${troca ? '' : `<button class="btn secundario largo" data-acao="pedir-troca" data-galao="${gl.cod}">Antecipar a troca</button>`}`;
       }).join('') + (entrega ? rastreio(entrega) : `<p class="centro"><button class="link" data-acao="pedir-galao">Pedir mais um galão</button></p>`);
     }
     return `${topoCliente()}${corpo}
@@ -921,7 +944,7 @@ p.meta { margin: 0; }
         <div class="kpi"><b class="num" style="color:var(--ferrugem)">${aAgendar}</b><span>${aAgendar === 1 ? 'pedido a agendar' : 'pedidos a agendar'}</span></div>
         <div class="kpi"><b class="num">${S.galoes.filter(x => x.status === 'estoque').length}</b><span>galões em estoque</span></div>
       </div>
-      ${offline.length ? `<div class="aviso coleta"><strong>${offline.length === 1 ? '1 sensor sem comunicação' : `${offline.length} sensores sem comunicação`}</strong><p>${offline.map(d => `${d.cod} (galão ${d.galao}, ${relS(d.contato)})`).join(', ')}. Verifique o Wi-Fi do local.</p></div>` : ''}
+      ${offline.length ? `<div class="aviso coleta"><strong>${offline.length === 1 ? '1 sensor sem comunicação' : `${offline.length} sensores sem comunicação`}</strong><p>Peça ao responsável para conferir o Wi-Fi do local e se o ESP32 está ligado.</p><div class="acoes">${offline.filter(d => galao(d.galao).local).map(d => `<button class="btn secundario pequeno" data-acao="ver-galao" data-galao="${d.galao}">${d.cod} · ${esc(local(galao(d.galao).local).nome)}, ${relS(d.contato)}</button>`).join('')}</div></div>` : ''}
       <div class="so-celular" style="display:grid;gap:12px">
         <h2 class="secao">Galões por nível</h2>
         <div class="lista">${inst.map(gl => `<button class="item linha-galao" style="text-align:left" data-acao="ver-galao" data-galao="${gl.cod}">
@@ -942,17 +965,20 @@ p.meta { margin: 0; }
     const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.end)}`;
     return `<article class="item">
       <div class="linha1"><span class="titulo">${tituloPedido(p)}</span>${chipStatus(p)}</div>
-      <div class="meta"><b>${esc(l.nome)}</b> · ${esc(l.end)} · <a href="${mapa}" target="_blank" rel="noopener">Abrir no mapa</a></div>
+      <div class="meta"><b>${esc(l.nome)}</b> · ${esc(l.end)}</div>
       <div class="meta">${origemPedido(p)} · ${relS(p.criado)}${gl && gl.status === 'instalado' ? ` · nível <b class="num">${f1(gl.nivel)}%</b>` : ''}</div>
       ${p.status === 'agendada' ? `<div class="meta">Agendado para <b>${diaHora(p.agendada)}</b></div>` : ''}
       ${p.status === 'cancelada' ? `<div class="meta">Cancelado ${p.canceladoPor === 'empresa' ? 'pela equipe' : 'pelo cliente'}</div>` : ''}
       ${p.litros ? `<div class="meta num">${f1(p.litros)} L para reciclagem · ${brl(p.litros * S.cfg.valorLitro)}</div>` : ''}
       ${p.obs ? `<div class="meta">“${esc(p.obs)}”</div>` : ''}
-      ${aberto(p) ? `<div class="meta">${esc(l.resp)} · <a href="tel:+55${l.tel.replace(/\D/g, '')}" class="num">${esc(l.tel)}</a></div>
-        <button class="btn primario largo" data-acao="concluir" data-pedido="${p.id}">${p.tipo === 'entrega' ? 'Concluir entrega' : 'Concluir troca'}</button>
+      ${aberto(p) ? `<button class="btn primario largo" data-acao="concluir" data-pedido="${p.id}">${p.tipo === 'entrega' ? 'Concluir entrega' : 'Concluir troca'}</button>
         <div class="acoes">
-          <button class="btn secundario pequeno" data-acao="agendar" data-pedido="${p.id}">${p.status === 'agendada' ? 'Reagendar' : 'Agendar'}</button>
-          <details class="mais"><summary>Mais opções</summary><div class="mais-menu"><button class="btn perigo pequeno" data-acao="cancelar" data-pedido="${p.id}">Cancelar pedido</button></div></details>
+          <a class="btn secundario pequeno" href="${mapa}" target="_blank" rel="noopener">${icone('mapa', 18)}Mapa</a>
+          <a class="btn secundario pequeno" href="tel:+55${l.tel.replace(/\D/g, '')}" aria-label="Ligar para ${esc(l.resp)}, ${esc(l.tel)}">${icone('telefone', 18)}Ligar</a>
+          <details class="mais"><summary>Mais opções</summary><div class="mais-menu">
+            <button class="btn secundario pequeno" data-acao="agendar" data-pedido="${p.id}">${p.status === 'agendada' ? 'Reagendar' : 'Agendar'}</button>
+            <button class="btn perigo pequeno" data-acao="cancelar" data-pedido="${p.id}">Cancelar pedido</button>
+          </div></details>
         </div>` : ''}
     </article>`;
   }
@@ -1024,7 +1050,7 @@ p.meta { margin: 0; }
           <div class="campo"><label for="cfg-atencao">Aviso de atenção (%)</label><input id="cfg-atencao" type="number" min="10" max="95" value="${S.cfg.atencao}" required></div>
           <div class="campo"><label for="cfg-coleta">Troca automática (%)</label><input id="cfg-coleta" type="number" min="20" max="100" value="${S.cfg.coleta}" required></div>
         </div>
-        <div class="campo"><label for="cfg-valor">Valor pago por litro na reciclagem (R$)</label><input id="cfg-valor" type="number" min="0" step="0.05" value="${S.cfg.valorLitro.toFixed(2)}" required><span class="ajuda">Usado para estimar a receita de cada troca.</span></div>
+        <div class="campo"><label for="cfg-valor">Valor pago por litro na reciclagem (R$)</label><input id="cfg-valor" type="text" inputmode="decimal" autocomplete="off" value="${S.cfg.valorLitro.toFixed(2).replace('.', ',')}" required><span class="ajuda">Usado para estimar a receita de cada troca.</span></div>
         <div class="erro" id="erro-ajustes" hidden></div>
         <button class="btn primario" type="submit">Salvar ajustes</button>
       </form>
@@ -1279,7 +1305,7 @@ p.meta { margin: 0; }
     },
     'pedir-troca'(_, el) {
       const cod = el.dataset.galao, gl = galao(cod);
-      abrirFolha('Pedir troca agora', `<p style="margin:0">O galão ${cod} está com ${f1(gl.nivel)}%. A troca é pedida sozinha em ${S.cfg.coleta}%, mas você pode antecipar, por exemplo antes de um evento.</p>
+      abrirFolha('Antecipar a troca', `<p style="margin:0">O galão ${cod} está com ${f1(gl.nivel)}%. A troca é pedida sozinha em ${S.cfg.coleta}%, mas você pode antecipar, por exemplo antes de um evento.</p>
         <form class="form" id="f-troca"><div class="campo"><label for="pt-obs">Observação (opcional)</label><textarea id="pt-obs" placeholder="Ex.: festa no salão no sábado"></textarea></div>
         <button class="btn primario" type="submit">Pedir troca</button></form>`, el2 => {
         $('#f-troca', el2).addEventListener('submit', e => {
@@ -1360,13 +1386,13 @@ p.meta { margin: 0; }
           </div>
           <form class="form" id="f-col">
             <div class="campo"><label for="cc-galao">Galão vazio instalado</label><select id="cc-galao">${opcoesEstoque()}</select></div>
-            <div class="campo"><label for="cc-litros">Litros retirados</label><input id="cc-litros" type="number" inputmode="decimal" min="0.1" max="${antigo.cap}" step="0.1" value="${est}" required>
+            <div class="campo"><label for="cc-litros">Litros retirados</label><input id="cc-litros" type="text" inputmode="decimal" autocomplete="off" value="${f1(est)}" required>
               <span class="ajuda">O sensor estimou ${f1(est)} L. Corrija se o galão tiver outro volume.</span></div>
             <div class="erro" hidden></div>
             <button class="btn primario" type="submit">Concluir troca</button></form>`, el2 => {
           $('#f-col', el2).addEventListener('submit', e => {
             e.preventDefault();
-            const litros = r1(Number($('#cc-litros', el2).value));
+            const litros = r1(numBR($('#cc-litros', el2).value));
             if (!(litros > 0 && litros <= antigo.cap)) {
               const x = $('.erro', el2); x.textContent = `Informe um volume entre 0,1 e ${f0(antigo.cap)} L.`; x.hidden = false; return;
             }
@@ -1377,9 +1403,12 @@ p.meta { margin: 0; }
     },
     'ver-galao'(_, el) {
       const gl = galao(el.dataset.galao), l = local(gl.local), p = S.pedidos.find(x => x.galao === gl.cod && aberto(x));
+      const d = dispDoGalao(gl.cod), semSinal = d && d.contato && agora() - d.contato > 10 * MIN;
       abrirFolha(l.nome, `<div class="cartao cartao-galao">${svgGalao(gl, { tamanho: 130 })}<div class="medida"><div class="codigo">${gl.cod}</div><div class="pct num">${f0(gl.nivel)}<small>%</small></div><div class="litros num">${f1(litrosDe(gl))} L</div><div style="margin-top:8px">${chipFase(gl.nivel)}</div></div></div>
         <div class="resumo"><div><span>Responsável</span><span>${esc(l.resp)}</span></div><div><span>Telefone</span><a class="num" href="tel:+55${l.tel.replace(/\D/g, '')}">${esc(l.tel)}</a></div><div><span>Endereço</span><span style="text-align:right">${esc(l.end)}<br><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.end)}" target="_blank" rel="noopener">Abrir no mapa</a></span></div><div><span>Instalado</span><span>${gl.instalado ? data(gl.instalado) : '—'}</span></div></div>
-        ${p ? `<button class="btn primario" data-acao="ir-pedidos">Ver pedido em aberto</button>` : ''}`, el2 => animarFolha(el2));
+        ${semSinal ? `<div class="aviso coleta"><strong>${d.cod} sem sinal ${relS(d.contato)}</strong><p>Peça para conferir se o ESP32 está ligado na tomada e se o Wi-Fi do local mudou de senha.</p></div>` : ''}
+        <a class="btn primario" href="tel:+55${l.tel.replace(/\D/g, '')}">${icone('telefone', 18)}Ligar para ${esc(l.resp.split(' ')[0])}</a>
+        ${p ? `<button class="btn secundario" data-acao="ir-pedidos">Ver pedido em aberto</button>` : ''}`, el2 => animarFolha(el2));
     },
     'ir-pedidos'() { S.tela.empresa = 'pedidos'; S.filtroPedidos = 'abertos'; fecharFolha(); },
 
@@ -1456,9 +1485,10 @@ p.meta { margin: 0; }
         <figure class="sai">${svgGalao(antigo, { tamanho: 96, mostrarSensor: false })}<figcaption>${antigo.cod} · reciclagem</figcaption></figure>
         <figure class="entra">${svgGalao(novo, { tamanho: 96 })}<figcaption>${novo.cod} · instalado</figcaption></figure>
       </div>
-      <p style="margin:0"><b class="num">${f1(r.litros)} L</b> de óleo de ${esc(local(r.local).nome)} seguem para a reciclagem.${r.disp ? ` O ${r.disp} já está medindo o ${novo.cod}.` : ''}</p>
+      <p style="margin:0"><b class="num">${f1(r.litros)} L</b> de óleo de ${esc(local(r.local).nome)} seguem para a reciclagem.${r.disp ? ` O <span class="cod">${r.disp}</span> já está medindo o <span class="cod">${novo.cod}</span>.` : ''}</p>
       <div class="resumo"><div><span>Receita estimada</span><span class="num"><b>${brl(r.valor)}</b></span></div></div>
-      <div class="botoes"><button class="btn secundario flex" data-acao="desfazer-troca">Desfazer troca</button><button class="btn primario flex" data-acao="fechar">Pronto</button></div>`, el => { animarFolha(el); $('.btn.primario[data-acao="fechar"]', el).focus(); });
+      <button class="btn primario largo" data-acao="fechar">Pronto</button>
+      <p class="centro"><button class="link" data-acao="desfazer-troca">Desfazer troca</button></p>`, el => { animarFolha(el); $('.btn.primario[data-acao="fechar"]', el).focus(); });
     anunciar(`Troca concluída. ${f1(r.litros)} litros para a reciclagem.`);
   }
 
@@ -1492,9 +1522,10 @@ p.meta { margin: 0; }
       render(); toast('Conta criada. Agora é só pedir o seu galão.');
     } else if (f.id === 'form-ajustes') {
       e.preventDefault();
-      const a = +$('#cfg-atencao').value, c = +$('#cfg-coleta').value, v = +$('#cfg-valor').value;
+      const a = +$('#cfg-atencao').value, c = +$('#cfg-coleta').value, v = numBR($('#cfg-valor').value);
       const erro = $('#erro-ajustes');
       if (a >= c) { erro.textContent = 'O aviso de atenção precisa ser menor que o nível da troca automática.'; erro.hidden = false; return; }
+      if (!(v >= 0)) { erro.textContent = 'Informe o valor por litro em reais, por exemplo 2,00.'; erro.hidden = false; return; }
       S.cfg = { atencao: a, coleta: c, valorLitro: v }; render(); toast('Ajustes salvos.');
     }
   });
