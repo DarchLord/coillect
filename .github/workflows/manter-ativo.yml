@@ -1,0 +1,21 @@
+# Consulta o banco uma vez por dia para o projeto do plano gratuito do Supabase
+# não ser pausado por inatividade (pausa após 7 dias sem uso).
+# Usa apenas a chave pública ("publishable"), feita para ficar exposta no navegador.
+name: Manter Supabase ativo
+
+on:
+  schedule:
+    - cron: '17 11 * * *'   # todo dia, 08:17 em Brasília
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar o banco
+        env:
+          SUPABASE_URL: https://sshzfagqjzydgesrmiyf.supabase.co
+          SUPABASE_PUBLISHABLE_KEY: sb_publishable_nJxH-HpmNViYKsKi6XtJgg_yshKgKlK
+        run: |
+          curl --fail --silent --show-error -X POST "$SUPABASE_URL/rest/v1/rpc/ping" \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" -H "Content-Type: application/json" -d '{}'
