@@ -158,6 +158,25 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .link { background: none; border: 0; padding: 0; color: var(--folha); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
+.rastreio { background: var(--superficie); border: 1px solid var(--linha); border-radius: 16px; padding: 14px 16px; display: grid; gap: 12px; }
+.rastreio > strong { font-size: 15px; text-wrap: balance; }
+.rastreio ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.rastreio li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; position: relative; padding-bottom: 14px; }
+.rastreio li:last-child { padding-bottom: 0; }
+.rastreio li::before { content: ""; position: absolute; left: 8px; top: 18px; bottom: 0; width: 2px; background: var(--linha); }
+.rastreio li:last-child::before { display: none; }
+.rastreio li.feita::before { background: var(--folha); }
+.rastreio .marco { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--linha); background: var(--superficie); position: relative; z-index: 1; }
+.rastreio li.feita .marco { background: var(--folha); border-color: var(--folha); }
+.rastreio li.atual .marco { border-color: var(--oleo-fundo); background: var(--oleo-fundo); box-shadow: inset 0 0 0 3px var(--superficie); }
+.rastreio b { display: block; font-size: 14px; }
+.rastreio small { display: block; color: var(--texto-2); font-size: 12.5px; }
+.rastreio li:not(.feita):not(.atual) b { color: var(--texto-2); font-weight: 400; }
+.detalhes summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--texto-2); padding: 2px; width: max-content; }
+.detalhes .resumo { margin-top: 8px; }
+.centro { text-align: center; margin: 0; }
+.legenda { margin: 6px 0 0; color: var(--texto-2); font-size: 12.5px; }
+.impacto small { color: color-mix(in srgb, var(--salvia) 70%, transparent); font-size: 12px; }
 .dica { font-size: 13px; color: var(--texto-2); display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 12px 14px; border: 1px dashed var(--linha); border-radius: 14px; }
 
 .lista { display: grid; gap: 10px; }
@@ -323,7 +342,11 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     const d = Math.round(s / 86400);
     return `há ${d} dia${d > 1 ? 's' : ''}`;
   }
-  const dataHora = t => new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const SEMANA = ['dom.', 'seg.', 'ter.', 'qua.', 'qui.', 'sex.', 'sáb.'];
+  const dois = n => String(n).padStart(2, '0');
+  const diaMes = t => { const d = new Date(t); return `${SEMANA[d.getDay()]} ${dois(d.getDate())}/${dois(d.getMonth() + 1)}`; };
+  const diaHora = t => { const d = new Date(t); return `${diaMes(t)} às ${dois(d.getHours())}:${dois(d.getMinutes())}`; };
+  const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
   const data = t => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
   const TIPOS_LOCAL = { condominio: 'Condomínio', restaurante: 'Restaurante', lanchonete: 'Lanchonete', outro: 'Outro' };
 
@@ -466,7 +489,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     Object.assign(novo, { status: 'instalado', local: p.local, nivel: 0, instalado: agora(), ultima: agora() });
     const d = dispDoGalao(antigo.cod);
     if (d) d.galao = novo.cod;
-    S.alertas.forEach(a => { if (a.galao === antigo.cod) a.resolvido = true; });
+    S.alertas.forEach(a => { if (a.galao === antigo.cod && !a.resolvido) Object.assign(a, { resolvido: true, resolvidoEm: agora() }); });
     S.recic.unshift({ pedido: p.id, galao: antigo.cod, local: p.local, litros, valorLitro: S.cfg.valorLitro, data: agora() });
     Object.assign(p, { status: 'concluida', entregue: novo.cod, litros, concluida: agora() });
     if (d && d.cod === 'ESP32-01') { S.sim.distancia = 39.5; S.sim.auto = false; }
@@ -547,10 +570,14 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
   // ------------------------------------------------------------------
   // Textos de status
   // ------------------------------------------------------------------
-  const STATUS = { pendente: ['Aguardando agendamento', 'neutro'], agendada: ['Agendado', 'atencao'], concluida: ['Concluído', 'ok'], cancelada: ['Cancelado', 'neutro'] };
-  const chipStatus = p => { const [t, c] = STATUS[p.status]; return `<span class="chip ${c}">${t}</span>`; };
+  // O mesmo status, escrito do ponto de vista de quem lê.
+  const STATUS = {
+    cliente: { pendente: ['Aguardando a equipe', 'neutro'], agendada: ['Agendado', 'atencao'], concluida: ['Concluído', 'ok'], cancelada: ['Cancelado', 'neutro'] },
+    empresa: { pendente: ['A agendar', 'neutro'], agendada: ['Agendado', 'atencao'], concluida: ['Concluído', 'ok'], cancelada: ['Cancelado', 'neutro'] },
+  };
+  const chipStatus = p => { const [t, c] = STATUS[S.perfil][p.status]; return `<span class="chip ${c}">${t}</span>`; };
   const tituloPedido = p => p.tipo === 'entrega' ? 'Entrega de galão' : `Troca do galão ${p.galao}`;
-  const origemPedido = p => p.origem === 'automatica' ? `Pedido automático ao atingir ${S.cfg.coleta}%` : 'Pedido pelo cliente';
+  const origemPedido = p => p.origem === 'automatica' ? `Pedido automático ao chegar a ${S.cfg.coleta}%` : (S.perfil === 'cliente' ? 'Pedido por você' : 'Pedido pelo cliente');
   const FASE_TXT = { ok: 'Nível normal', atencao: 'Atenção', coleta: 'Troca necessária' };
   const chipFase = n => { const f = faseDe(n); return `<span class="chip ${f}">${FASE_TXT[f]}</span>`; };
 
@@ -569,14 +596,28 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     </header>`;
   }
 
+  // Andamento de um pedido em aberto: pedido → agendado → concluído.
+  function rastreio(p) {
+    const entrega = p.tipo === 'entrega';
+    const etapas = [
+      { nome: entrega ? 'Galão pedido' : 'Troca pedida', det: p.origem === 'automatica' ? `Automático, ao chegar a ${S.cfg.coleta}%` : `Por você, ${data(p.criado)}` },
+      { nome: entrega ? 'Entrega agendada' : 'Troca agendada', det: p.status === 'agendada' ? diaHora(p.agendada) : 'A equipe cOillect vai agendar o dia' },
+      { nome: entrega ? 'Galão instalado' : 'Galão trocado', det: entrega ? 'O nível do galão aparece aqui' : 'Levamos o cheio e deixamos um vazio' },
+    ];
+    const atual = p.status === 'agendada' ? 2 : 1;
+    const titulo = p.status === 'agendada'
+      ? `${entrega ? 'Entrega' : 'Troca'} agendada para ${diaHora(p.agendada)}`
+      : (entrega ? 'Seu galão está a caminho' : 'Troca pedida');
+    return `<section class="rastreio" aria-label="Andamento do pedido">
+      <strong>${titulo}</strong>
+      <ol>${etapas.map((e, i) => `<li class="${i < atual ? 'feita' : i === atual ? 'atual' : ''}"${i === atual ? ' aria-current="step"' : ''}><span class="marco" aria-hidden="true"></span><span><b>${e.nome}</b><small>${e.det}</small></span></li>`).join('')}</ol>
+    </section>`;
+  }
+
   function avisoFase(gl) {
-    const f = faseDe(gl.nivel);
     const troca = S.pedidos.find(p => p.galao === gl.cod && p.tipo === 'coleta' && aberto(p));
-    if (troca) {
-      return `<div class="aviso coleta"><strong>${troca.status === 'agendada' ? `Troca agendada para ${dataHora(troca.agendada)}` : 'Troca pedida'}</strong>
-        <p>${troca.status === 'agendada' ? 'A equipe cOillect vai retirar o galão cheio e deixar um vazio.' : 'A equipe cOillect já foi avisada e vai agendar a retirada.'}</p></div>`;
-    }
-    if (f === 'atencao') return `<div class="aviso atencao"><strong>O galão passou de ${S.cfg.atencao}%</strong><p>Ao chegar em ${S.cfg.coleta}%, a troca é pedida automaticamente.</p></div>`;
+    if (troca) return rastreio(troca);
+    if (faseDe(gl.nivel) === 'atencao') return `<div class="aviso atencao"><strong>O galão passou de ${S.cfg.atencao}%</strong><p>Quando chegar a ${S.cfg.coleta}%, pedimos a troca para você.</p></div>`;
     return `<div class="aviso ok"><strong>Tudo certo</strong><p>Cabem mais ${f1(gl.cap * (S.cfg.atencao - gl.nivel) / 100)} L até o aviso de ${S.cfg.atencao}%.</p></div>`;
   }
 
@@ -590,12 +631,14 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
         <div class="pct num">${f0(gl.nivel)}<small>%</small></div>
         <div class="litros num">${f1(litrosDe(gl))} L de ${f0(gl.cap)} L</div>
         <div style="margin-top:8px">${chipFase(gl.nivel)}</div>
-        <div class="det">
-          ${d ? `<span>Sensor ${d.cod} · ${gl.ultima ? rel(gl.ultima) : 'sem leitura'}</span>` : '<span>Sem sensor instalado</span>'}
-          ${ult ? `<span class="num">Medição: ${f1(ult.dist)} cm até o óleo</span>` : ''}
-        </div>
+        <div class="det"><span>${d ? (gl.ultima ? `Atualizado ${rel(gl.ultima)}` : 'Aguardando a primeira leitura') : 'Sem sensor instalado'}</span></div>
       </div>
-    </section>`;
+    </section>
+    ${d ? `<details class="detalhes"><summary>Detalhes do sensor</summary><div class="resumo">
+      <div><span>Sensor</span><span class="mono">${d.cod}</span></div>
+      <div><span>Última medição</span><span class="num">${ult ? `${f1(ult.dist)} cm até o óleo` : '—'}</span></div>
+      <div><span>Capacidade do galão</span><span class="num">${f0(gl.cap)} L</span></div>
+    </div></details>` : ''}`;
   }
 
   function telaInicioCliente() {
@@ -604,17 +647,14 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     let corpo;
     if (!gs.length) {
       corpo = entrega
-        ? `<section class="cartao vazio"><strong>Seu galão está a caminho</strong><span>${entrega.status === 'agendada' ? `Entrega agendada para ${dataHora(entrega.agendada)}.` : 'A equipe cOillect vai agendar a entrega.'}</span></section>`
+        ? rastreio(entrega)
         : `<section class="cartao vazio"><strong>Você ainda não tem um galão</strong><span>Peça um galão com sensor. Nós levamos até você e instalamos.</span><button class="btn primario" data-acao="pedir-galao">Pedir galão</button></section>`;
     } else {
       corpo = gs.map(gl => {
         const troca = S.pedidos.some(p => p.galao === gl.cod && p.tipo === 'coleta' && aberto(p));
         return `${cartaoGalao(gl)}${avisoFase(gl)}
-          <div class="botoes">
-            <button class="btn secundario flex" data-acao="pedir-troca" data-galao="${gl.cod}" ${troca ? 'disabled' : ''}>Pedir troca agora</button>
-            <button class="btn secundario flex" data-acao="pedir-galao" ${entrega ? 'disabled' : ''}>${entrega ? 'Galão extra pedido' : 'Pedir outro galão'}</button>
-          </div>`;
-      }).join('');
+          ${troca ? '' : `<button class="btn secundario largo" data-acao="pedir-troca" data-galao="${gl.cod}">Pedir troca agora</button>`}`;
+      }).join('') + (entrega ? rastreio(entrega) : `<p class="centro"><button class="link" data-acao="pedir-galao">Pedir mais um galão</button></p>`);
     }
     return `${topoCliente()}${corpo}
       <div class="dica"><svg viewBox="0 0 24 24" width="20" height="20" fill="var(--oleo)" aria-hidden="true"><path d="M12 3c3.5 4.4 6 7.9 6 11a6 6 0 0 1-12 0c0-3.1 2.5-6.6 6-11z"/></svg><span>Despeje o óleo já frio e coado, pelo funil. Não misture água, detergente ou restos de comida.</span></div>`;
@@ -624,14 +664,16 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     const ps = S.pedidos.filter(p => p.local === S.clienteLocal);
     const entrega = ps.find(p => p.tipo === 'entrega' && aberto(p));
     return `<h1>Pedidos</h1><p class="lead">Entregas e trocas de galão do seu local.</p>
-      <button class="btn primario largo" data-acao="pedir-galao" ${entrega ? 'disabled' : ''}>${entrega ? 'Pedido de galão em andamento' : 'Pedir galão'}</button>
       <div class="lista">${ps.length ? ps.map(p => `<article class="item">
         <div class="linha1"><span class="titulo">${tituloPedido(p)}</span>${chipStatus(p)}</div>
-        <div class="meta">${origemPedido(p)} · ${data(p.criado)}${p.agendada && p.status === 'agendada' ? ` · <b>${dataHora(p.agendada)}</b>` : ''}</div>
+        <div class="meta">${origemPedido(p)} · ${data(p.criado)}</div>
+        ${p.status === 'agendada' ? `<div class="meta">Agendado para <b>${diaHora(p.agendada)}</b></div>` : ''}
+        ${p.status === 'cancelada' && p.canceladoPor === 'empresa' ? '<div class="meta">Cancelado pela equipe cOillect</div>' : ''}
         ${p.litros ? `<div class="meta num">${f1(p.litros)} L enviados para reciclagem</div>` : ''}
         ${p.obs ? `<div class="meta">“${esc(p.obs)}”</div>` : ''}
         ${p.origem === 'cliente' && aberto(p) ? `<div class="acoes"><button class="btn perigo pequeno" data-acao="cancelar" data-pedido="${p.id}">Cancelar pedido</button></div>` : ''}
-      </article>`).join('') : `<div class="vazio"><strong>Nenhum pedido ainda</strong><span>Seus pedidos de galão e de troca aparecem aqui.</span></div>`}</div>`;
+      </article>`).join('') : `<div class="vazio"><strong>Nenhum pedido ainda</strong><span>Seus pedidos de galão e de troca aparecem aqui.</span></div>`}</div>
+      ${entrega ? '' : `<button class="btn secundario largo" data-acao="pedir-galao">${meusGaloes().length ? 'Pedir mais um galão' : 'Pedir galão'}</button>`}`;
   }
 
   function grafico(localId) {
@@ -659,13 +701,16 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
   function telaHistoricoCliente() {
     const rs = S.recic.filter(r => r.local === S.clienteLocal);
     const total = rs.reduce((a, r) => a + r.litros, 0);
+    const ls = S.leituras.filter(l => l.local === S.clienteLocal && l.ts > agora() - 10 * D);
+    const houveTroca = ls.some((l, i) => i > 0 && ls[i - 1].nivel - l.nivel > 40);
     return `<h1>Histórico</h1><p class="lead">Como o seu galão enche e o que já foi reciclado.</p>
       <section class="impacto">
         <span>Óleo enviado para reciclagem</span>
         <b class="num">${f1(total)} L</b>
-        <p>Cada litro descartado na pia pode contaminar até 25 mil litros de água. Esse óleo deixou de contaminar até ${f1(total * 25 / 1000)} milhões de litros.</p>
+        <p>Pela estimativa da Sabesp, cada litro de óleo jogado na pia pode contaminar até 25 mil litros de água. Por essa conta, esse óleo deixou de contaminar até ${f1(total * 25 / 1000)} milhões de litros.</p>
+        <small>Fonte: Sabesp (estimativa).</small>
       </section>
-      <section class="cartao grafico"><h2 class="secao" style="margin:0 0 8px">Nível do galão nos últimos dias</h2>${grafico(S.clienteLocal)}<p class="meta" style="margin:6px 0 0;color:var(--texto-2);font-size:12.5px">Cada queda até perto de 0% é uma troca de galão.</p></section>
+      <section class="cartao grafico"><h2 class="secao" style="margin:0 0 8px">Nível do galão nos últimos 10 dias</h2>${grafico(S.clienteLocal)}${houveTroca ? '<p class="legenda">A queda para perto de 0% marca uma troca de galão.</p>' : ''}</section>
       <h2 class="secao">Trocas realizadas</h2>
       <div class="lista">${rs.length ? rs.map(r => `<article class="item"><div class="linha1"><span class="titulo">Galão ${r.galao}</span><span class="num"><b>${f1(r.litros)} L</b></span></div><div class="meta">${data(r.data)} · ${r.pedido}</div></article>`).join('') : `<div class="vazio"><span>A primeira troca aparece aqui depois que o galão encher.</span></div>`}</div>`;
   }
@@ -685,6 +730,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
         <div><span>Nome</span><span>${esc(l.nome)}</span></div>
         <div><span>Endereço</span><span style="text-align:right">${esc(l.end)}</span></div>
       </section>
+      <button class="btn secundario largo" data-acao="ajuda">Falar com a cOillect</button>
       <button class="btn secundario largo" data-acao="sair">Sair da conta</button>`;
   }
 
@@ -694,7 +740,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
   function telaPainel() {
     const inst = S.galoes.filter(x => x.status === 'instalado').sort((a, b) => b.nivel - a.nivel);
     const acima = inst.filter(x => x.nivel >= S.cfg.atencao).length;
-    const abertos = S.pedidos.filter(aberto).length;
+    const aAgendar = S.pedidos.filter(p => p.status === 'pendente').length;
     const mes = S.recic.filter(r => r.data > agora() - 30 * D);
     const litros = mes.reduce((a, r) => a + r.litros, 0), valor = mes.reduce((a, r) => a + r.litros * r.valorLitro, 0);
     const offline = S.disp.filter(d => d.galao && d.contato && agora() - d.contato > 10 * MIN);
@@ -703,7 +749,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
         <div class="kpi destaque"><div><span>Reciclado nos últimos 30 dias</span><b class="num">${f1(litros)} L</b></div><div style="text-align:right"><span>Receita estimada</span><b class="num" style="font-size:22px">${brl(valor)}</b></div></div>
         <div class="kpi"><b class="num">${inst.length}</b><span>galões instalados</span></div>
         <div class="kpi"><b class="num" style="color:var(--oleo-fundo)">${acima}</b><span>acima de ${S.cfg.atencao}%</span></div>
-        <div class="kpi"><b class="num" style="color:var(--ferrugem)">${abertos}</b><span>pedidos em aberto</span></div>
+        <div class="kpi"><b class="num" style="color:var(--ferrugem)">${aAgendar}</b><span>${aAgendar === 1 ? 'pedido a agendar' : 'pedidos a agendar'}</span></div>
         <div class="kpi"><b class="num">${S.galoes.filter(x => x.status === 'estoque').length}</b><span>galões em estoque</span></div>
       </div>
       ${offline.length ? `<div class="aviso coleta"><strong>${offline.length} sensor${offline.length > 1 ? 'es' : ''} sem comunicação</strong><p>${offline.map(d => `${d.cod} (galão ${d.galao}, ${rel(d.contato)})`).join(', ')}. Verifique o Wi-Fi do local.</p></div>` : ''}
@@ -728,7 +774,8 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
           <div class="linha1"><span class="titulo">${tituloPedido(p)}</span>${chipStatus(p)}</div>
           <div class="meta"><b>${esc(l.nome)}</b> · ${esc(l.end)}</div>
           <div class="meta">${origemPedido(p)} · ${rel(p.criado)}${gl && gl.status === 'instalado' ? ` · nível <b class="num">${f1(gl.nivel)}%</b>` : ''}</div>
-          ${p.status === 'agendada' ? `<div class="meta">Agendado para <b>${dataHora(p.agendada)}</b></div>` : ''}
+          ${p.status === 'agendada' ? `<div class="meta">Agendado para <b>${diaHora(p.agendada)}</b></div>` : ''}
+          ${p.status === 'cancelada' ? `<div class="meta">Cancelado ${p.canceladoPor === 'empresa' ? 'pela equipe' : 'pelo cliente'}</div>` : ''}
           ${p.litros ? `<div class="meta num">${f1(p.litros)} L para reciclagem · ${brl(p.litros * S.cfg.valorLitro)}</div>` : ''}
           ${p.obs ? `<div class="meta">“${esc(p.obs)}”</div>` : ''}
           ${aberto(p) ? `<div class="acoes">
@@ -795,7 +842,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
       <div class="lista">${S.locais.map(l => `<article class="item">
         <div class="linha1"><span class="titulo">${esc(l.nome)}</span><span class="chip neutro sem-ponto">${TIPOS_LOCAL[l.tipo]}</span></div>
         <div class="meta">${esc(l.end)}</div>
-        <div class="meta">${esc(l.resp)} · <span class="num">${esc(l.tel)}</span> · ${S.galoes.filter(x => x.local === l.id).length} galão(ões)</div>
+        <div class="meta">${esc(l.resp)} · <span class="num">${esc(l.tel)}</span> · ${plural(S.galoes.filter(x => x.local === l.id).length, 'galão', 'galões')}</div>
       </article>`).join('')}</div>
       <button class="btn secundario largo" data-acao="sair">Sair da conta</button>`;
   }
@@ -807,7 +854,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     return `<div class="auth-marca">${logo()}<div><h1>Entrar</h1><p class="lead" style="margin-top:6px">Acompanhe o galão de óleo do seu condomínio ou estabelecimento.</p></div></div>
       <form class="form" id="form-entrar">
         <div class="campo"><label for="ent-email">E-mail</label><input id="ent-email" type="email" autocomplete="email" value="${S.perfil === 'empresa' ? 'equipe@coillect.com.br' : 'sindico@aurora.com.br'}" required></div>
-        <div class="campo"><label for="ent-senha">Senha</label><input id="ent-senha" type="password" value="demonstracao" required></div>
+        <div class="campo"><label for="ent-senha">Senha</label><input id="ent-senha" type="password" value="demonstracao" required><button type="button" class="link" data-acao="esqueci" style="justify-self:start;font-size:13.5px">Esqueci minha senha</button></div>
         <div class="alternar" role="group" aria-label="Entrar como">
           <button type="button" data-acao="entrar-como" data-valor="cliente" aria-pressed="${S.perfil === 'cliente'}">Cliente</button>
           <button type="button" data-acao="entrar-como" data-valor="empresa" aria-pressed="${S.perfil === 'empresa'}">Equipe cOillect</button>
@@ -831,7 +878,8 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
   }
 
   function telaNovoLocal() {
-    return `<h1>Seu local</h1><p class="lead">Passo 2 de 2 · onde o galão será instalado</p>
+    return `<div><button class="link" data-acao="ir-cadastro">← Voltar</button></div>
+      <h1>Seu local</h1><p class="lead">Passo 2 de 2 · onde o galão será instalado</p>
       <form class="form" id="form-local">
         <fieldset class="campo" style="border:0;padding:0;margin:0"><legend style="font-weight:700;font-size:13.5px;margin-bottom:6px">Tipo</legend>
           <div class="tipos">${Object.entries(TIPOS_LOCAL).map(([k, v]) => `<label><input type="radio" name="tipo" value="${k}" ${k === 'restaurante' ? 'checked' : ''}> ${v}</label>`).join('')}</div>
@@ -941,11 +989,34 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 
     avisos() {
       const as = S.alertas.filter(a => a.local === S.clienteLocal);
+      // O texto acompanha o estado atual, não o do momento em que o aviso nasceu.
+      const titulo = a => a.tipo === 'cancelado' ? a.titulo : a.tipo === 'coleta' ? `Galão ${a.galao} chegou a ${f0(a.nivel)}%` : `Galão ${a.galao} passou de ${S.cfg.atencao}%`;
+      const situacao = a => {
+        if (a.tipo === 'cancelado') return a.texto;
+        if (a.resolvido) return `Galão trocado em ${data(a.resolvidoEm || a.criado)}.`;
+        if (a.tipo === 'coleta') return 'Pedimos a troca para você.';
+        return S.pedidos.some(p => p.galao === a.galao && p.tipo === 'coleta' && aberto(p)) ? 'A troca já foi pedida.' : `Quando chegar a ${S.cfg.coleta}%, pedimos a troca para você.`;
+      };
       abrirFolha('Avisos', `<div class="lista">${as.length ? as.map(a => `<article class="item">
-        <div class="linha1"><span class="titulo">${a.tipo === 'coleta' ? `Galão ${a.galao} chegou a ${f0(a.nivel)}%` : `Galão ${a.galao} passou de ${S.cfg.atencao}%`}</span>${a.lido ? '' : '<span class="chip coleta sem-ponto">Novo</span>'}</div>
-        <div class="meta">${a.tipo === 'coleta' ? 'Pedimos a troca automaticamente.' : `A troca será pedida em ${S.cfg.coleta}%.`} · ${rel(a.criado)}${a.resolvido ? ' · resolvido' : ''}</div>
-      </article>`).join('') : '<div class="vazio"><span>Nenhum aviso por enquanto.</span></div>'}</div>
+        <div class="linha1"><span class="titulo">${titulo(a)}</span>${a.lido ? '' : '<span class="chip coleta sem-ponto">Novo</span>'}</div>
+        <div class="meta">${situacao(a)} · ${rel(a.criado)}</div>
+      </article>`).join('') : '<div class="vazio"><span>Nenhum aviso por enquanto. Avisamos aqui quando o galão passar de ' + S.cfg.atencao + '%.</span></div>'}</div>
       ${as.some(a => !a.lido) ? '<button class="btn primario" data-acao="marcar-lidos">Marcar todos como lidos</button>' : ''}`);
+    },
+    ajuda() {
+      abrirFolha('Falar com a cOillect', `<p style="margin:0">A mensagem vai para a equipe cOillect com o nome do seu local.</p>
+        <form class="form" id="f-ajuda"><div class="campo"><label for="aj-msg">Mensagem</label><textarea id="aj-msg" required placeholder="Ex.: o galão foi tirado do lugar e o sensor parou"></textarea></div>
+        <button class="btn primario" type="submit">Enviar mensagem</button></form>`, el => {
+        $('#f-ajuda', el).addEventListener('submit', e => { e.preventDefault(); fecharFolha(); toast('Mensagem enviada para a equipe cOillect.'); });
+      });
+    },
+    esqueci() {
+      const email = $('#ent-email')?.value || '';
+      abrirFolha('Criar uma nova senha', `<p style="margin:0">Enviamos um link para o seu e-mail. Pelo link, você cria a nova senha.</p>
+        <form class="form" id="f-esqueci"><div class="campo"><label for="es-email">E-mail da conta</label><input id="es-email" type="email" autocomplete="email" value="${esc(email)}" required></div>
+        <button class="btn primario" type="submit">Enviar link</button></form>`, el => {
+        $('#f-esqueci', el).addEventListener('submit', e => { e.preventDefault(); fecharFolha(); toast('Se houver uma conta com esse e-mail, o link chega em alguns minutos.'); });
+      });
     },
     'marcar-lidos'() { S.alertas.forEach(a => { if (a.local === S.clienteLocal) a.lido = true; }); fecharFolha(); toast('Avisos marcados como lidos.'); },
 
@@ -969,28 +1040,53 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
         $('#f-troca', el2).addEventListener('submit', e => {
           e.preventDefault();
           const erro = solicitar(S.clienteLocal, 'coleta', cod, $('#pt-obs', el2).value.trim());
-          fecharFolha(); toast(erro || 'Troca pedida. Você será avisado do agendamento.');
+          fecharFolha(); toast(erro || 'Troca pedida. O dia agendado aparece no Início.');
         });
       });
     },
     cancelar(_, el) {
       const p = S.pedidos.find(x => x.id === el.dataset.pedido);
-      abrirFolha('Cancelar pedido', `<p style="margin:0">Cancelar “${tituloPedido(p)}” de ${esc(local(p.local).nome)}?</p>
+      const oQue = p.tipo === 'entrega' ? 'a entrega de galão' : `a troca do galão ${p.galao}`;
+      const efeito = S.perfil === 'empresa'
+        ? 'O cliente vê um aviso no app.'
+        : (p.tipo === 'entrega' ? 'A equipe não vai mais levar o galão.' : 'A equipe não vai mais ao local para esta troca.');
+      abrirFolha('Cancelar pedido', `<p style="margin:0"><b>Cancelar ${oQue}?</b></p>
+        <p style="margin:0">${esc(local(p.local).nome)}. ${efeito}</p>
         <div class="botoes"><button class="btn secundario flex" data-acao="fechar">Manter pedido</button><button class="btn perigo flex" data-acao="confirmar-cancelar" data-pedido="${p.id}">Cancelar pedido</button></div>`);
     },
-    'confirmar-cancelar'(_, el) { S.pedidos.find(x => x.id === el.dataset.pedido).status = 'cancelada'; fecharFolha(); toast('Pedido cancelado.'); },
+    'confirmar-cancelar'(_, el) {
+      const p = S.pedidos.find(x => x.id === el.dataset.pedido);
+      p.status = 'cancelada';
+      p.canceladoPor = S.perfil;
+      if (S.perfil === 'empresa') {
+        S.alertas.unshift({ id: 'A' + S.seq.alerta++, galao: p.galao, local: p.local, tipo: 'cancelado', nivel: 0, criado: agora(), lido: false, resolvido: true,
+          titulo: `${tituloPedido(p)} cancelada`, texto: 'A equipe cOillect cancelou este pedido. Se ainda precisar, peça de novo pelo app.' });
+      }
+      fecharFolha(); toast(S.perfil === 'empresa' ? 'Pedido cancelado. O cliente vê um aviso no app.' : 'Pedido cancelado.');
+    },
 
     agendar(_, el) {
       const p = S.pedidos.find(x => x.id === el.dataset.pedido);
-      const d = new Date(p.agendada || agora() + D); if (!p.agendada) d.setHours(9, 0, 0, 0);
-      const v = new Date(d.getTime() - d.getTimezoneOffset() * MIN).toISOString().slice(0, 16);
+      // Dia e horário em listas pt-BR: evita o formato de data do navegador e digitação em campo.
+      const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+      const dias = Array.from({ length: 8 }, (_, i) => hoje.getTime() + i * D);
+      const base = p.agendada && new Date(p.agendada);
+      const diaSel = base ? new Date(p.agendada).setHours(0, 0, 0, 0) : dias[1];
+      const horaSel = base ? base.getHours() : 9;
+      const rotulo = (t, i) => `${i === 0 ? 'Hoje, ' : i === 1 ? 'Amanhã, ' : ''}${diaMes(t)}`;
+      const servico = p.tipo === 'entrega' ? 'Entrega' : 'Troca';
       abrirFolha(p.status === 'agendada' ? 'Reagendar' : 'Agendar', `<div class="resumo"><div><span>Local</span><span>${esc(local(p.local).nome)}</span></div><div><span>Serviço</span><span>${tituloPedido(p)}</span></div></div>
-        <form class="form" id="f-agendar"><div class="campo"><label for="ag-data">Data e horário</label><input id="ag-data" type="datetime-local" value="${v}" required></div>
-        <button class="btn primario" type="submit">${p.status === 'agendada' ? 'Salvar novo horário' : 'Agendar'}</button></form>`, el2 => {
+        <form class="form" id="f-agendar">
+          <div class="duas">
+            <div class="campo"><label for="ag-dia">Dia</label><select id="ag-dia">${dias.map((t, i) => `<option value="${t}" ${t === diaSel ? 'selected' : ''}>${rotulo(t, i)}</option>`).join('')}</select></div>
+            <div class="campo"><label for="ag-hora">Horário</label><select id="ag-hora">${Array.from({ length: 11 }, (_, i) => i + 8).map(h => `<option value="${h}" ${h === horaSel ? 'selected' : ''}>${dois(h)}:00</option>`).join('')}</select></div>
+          </div>
+          <span class="ajuda">O cliente vê o dia e o horário no app.</span>
+          <button class="btn primario" type="submit">${p.status === 'agendada' ? 'Salvar novo horário' : `Agendar ${servico.toLowerCase()}`}</button></form>`, el2 => {
         $('#f-agendar', el2).addEventListener('submit', e => {
           e.preventDefault();
-          Object.assign(p, { status: 'agendada', agendada: new Date($('#ag-data', el2).value).getTime() });
-          fecharFolha(); toast(`Agendado para ${dataHora(p.agendada)}. O cliente foi avisado.`);
+          Object.assign(p, { status: 'agendada', agendada: Number($('#ag-dia', el2).value) + Number($('#ag-hora', el2).value) * H });
+          fecharFolha(); toast(`${servico} agendada para ${diaHora(p.agendada)}.`);
         });
       });
     },
