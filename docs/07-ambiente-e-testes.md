@@ -42,6 +42,36 @@ Usa a API pública como o app e o sensor usam e verifica 20 comportamentos: cál
 nível, alertas de 70% e 90%, coleta automática, agendamento, troca do galão,
 transferência do sensor, desfazer troca, litros informados, registro da reciclagem, cancelamento visível ao cliente e as regras de acesso entre perfis.
 
+## Aplicativo
+
+```bash
+cd app && cp .env.example .env.local && npm install && npm run dev
+```
+
+Detalhes em [`app/README.md`](../app/README.md).
+
+## Cenário de apresentação
+
+```bash
+node tools/seed/apresentacao.mjs > apresentacao.txt
+```
+
+Recria o mesmo cenário do protótipo: empresa e 4 clientes (Residencial Aurora, Restaurante
+Sabor da Granja, Lanchonete Ponto 7, Condomínio Vila Verde), galões em 58%, 91%, 74% (sensor
+sem sinal) e 19%, pedidos em aberto, alertas, 9 dias de leituras, trocas antigas e uma
+mensagem de cliente. A saída traz as senhas (fixe com `DEMO_SENHA`) e a chave do ESP32-01.
+O teste de ponta a ponta usa outro seed (`demo.mjs`); rode a apresentação depois dele.
+
+## Simulador do sensor
+
+```bash
+node tools/simulador/simulador.mjs --chave <CHAVE_ESP32-01> --distancia 15   # uma leitura
+node tools/simulador/simulador.mjs --chave <CHAVE_ESP32-01> --encher         # despeja aos poucos
+```
+
+Usa o mesmo endpoint e a mesma chave do ESP32: serve para testar e como plano B na
+apresentação.
+
 ## Design: Impeccable
 
 O projeto usa a skill [Impeccable](https://impeccable.style) (v4.8.0) no Claude Code, em

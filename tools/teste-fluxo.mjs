@@ -80,9 +80,13 @@ const coleta = r.dados[0];
 passo('94,3% gera alerta de coleta e solicitação automática para a empresa');
 
 // --- Segurança --------------------------------------------------------------
-r = await chamar('/rest/v1/dispositivos?select=*', { token: cliente });
-assert.deepEqual(r.dados, []);
-passo('cliente não enxerga dispositivos nem chaves');
+r = await chamar('/rest/v1/dispositivos?select=codigo', { token: cliente });
+assert.deepEqual(r.dados, [{ codigo: 'ESP32-01' }]);
+r = await chamar('/rest/v1/dispositivos?select=chave_hash', { token: cliente });
+assert.notEqual(r.status, 200);
+r = await chamar('/rest/v1/dispositivos?select=chave_hash', { token: empresa });
+assert.notEqual(r.status, 200);
+passo('cliente vê só o sensor do seu galão; ninguém lê o hash da chave pela API');
 
 const meuPerfil = (await chamar('/rest/v1/perfis?select=id', { token: cliente })).dados[0];
 r = await chamar(`/rest/v1/perfis?id=eq.${meuPerfil.id}`, { token: cliente, method: 'PATCH', body: { papel: 'empresa' } });
