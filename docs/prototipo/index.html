@@ -311,22 +311,22 @@ p.meta { margin: 0; }
 
 /* tabela operacional (escritório) */
 .rolagem { overflow-x: auto; }
-.tabela { width: 100%; border-collapse: collapse; font-size: 14px; color: var(--grafite); }
+.tabela { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; color: var(--grafite); }
 .tabela th { text-align: left; font-size: 12px; font-weight: 700; color: var(--texto-2); padding: 10px 12px; border-bottom: 1px solid var(--linha); white-space: nowrap; }
 .tabela th button { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
 .tabela th[aria-sort] button { color: var(--grafite); }
-.tabela td .mono, .tabela td.num { white-space: nowrap; }
+.tabela td .mono { white-space: nowrap; }
+.tabela td { overflow-wrap: anywhere; }
 .tabela td { padding: 10px 12px; border-bottom: 1px solid var(--linha); vertical-align: middle; }
 .tabela tr:last-child td { border-bottom: 0; }
 .tabela tbody tr:hover td { background: color-mix(in srgb, var(--salvia) 70%, transparent); }
-.tabela .nivel { display: grid; grid-template-columns: minmax(70px, 1fr) 42px; gap: 8px; align-items: center; min-width: 120px; }
-.tabela td:first-child { min-width: 170px; }
+.tabela .nivel { display: grid; grid-template-columns: minmax(40px, 1fr) 42px; gap: 8px; align-items: center; }
 .tabela .nivel b { font: 800 16px/1 var(--display); text-align: right; }
 .tabela .btn.pequeno { min-height: 36px; white-space: nowrap; }
-.painel-pc { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 20px; align-items: start; }
+.painel-pc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
 .painel-pc > section { min-width: 0; }
 .cartao.sem-padding { padding: 0; overflow: hidden; }
-.fila { display: grid; gap: 8px; }
+.fila { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); align-items: start; }
 .fila .item { padding: 12px; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -340,6 +340,10 @@ p.meta { margin: 0; }
 .celular.pc::before { display: none; }
 
 .app { container: app / inline-size; }
+@container app (min-width: 1250px) {
+  .painel-pc { grid-template-columns: minmax(0, 1fr) 280px; }
+  .fila { grid-template-columns: minmax(0, 1fr); }
+}
 @container app (min-width: 860px) {
   .so-pc { display: block !important; }
   .so-celular { display: none !important; }
@@ -901,13 +905,14 @@ p.meta { margin: 0; }
     const th = (k, rot) => `<th scope="col"${campo === k ? ` aria-sort="${desc ? 'descending' : 'ascending'}"` : ''}><button data-acao="ordenar" data-valor="${k}">${rot}${campo === k ? `<span style="display:inline-flex;transform:rotate(${desc ? 0 : 180}deg)">${icone('seta', 14)}</span>` : ''}</button></th>`;
     return `<div class="rolagem"><table class="tabela">
       <caption class="sr">Galões instalados. Use o título de uma coluna para ordenar.</caption>
+      <colgroup><col style="width:34%"><col style="width:24%"><col style="width:20%"><col style="width:22%"></colgroup>
       <thead><tr>${th('local', 'Local')}${th('nivel', 'Nível')}${th('leitura', 'Última leitura')}<th scope="col">Próxima ação</th></tr></thead>
       <tbody>${lista.map(gl => {
         const p = pedidoAberto(gl.cod), d = dispDoGalao(gl.cod), on = d && d.contato && agora() - d.contato < 10 * MIN;
         const acao = p
           ? (p.status === 'pendente'
             ? `<button class="btn primario pequeno" data-acao="agendar" data-pedido="${p.id}">Agendar</button>`
-            : `<button class="btn secundario pequeno" data-acao="concluir" data-pedido="${p.id}">Concluir troca</button> <span class="meta">${diaHora(p.agendada)}</span>`)
+            : `<button class="btn secundario pequeno" data-acao="concluir" data-pedido="${p.id}">Concluir troca</button><span class="meta" style="display:block;margin-top:4px">${diaHora(p.agendada)}</span>`)
           : `<button class="btn secundario pequeno" data-acao="ver-galao" data-galao="${gl.cod}">Detalhes</button>`;
         return `<tr>
           <td><b>${esc(local(gl.local).nome)}</b><br><span class="meta">${TIPOS_LOCAL[local(gl.local).tipo]} · <span class="mono">${gl.cod}</span></span></td>
