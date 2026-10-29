@@ -28,6 +28,12 @@
   --moldura: #1E231D;
   --galao: #F4F6F1;
   --galao-borda: #9AA493;
+  --folha-texto: #46611A;  /* texto verde sobre fundo verde-suave (≥4,5:1) */
+  --oleo-texto: #82560A;   /* texto âmbar sobre fundo âmbar-suave (≥4,5:1) */
+  --logo-oil: #5E7F22;
+  --badge-texto: #FFFFFF;
+  --destaque-fundo: #1E231D;
+  --destaque-texto: #EEF1E9;
   --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --texto: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -40,6 +46,7 @@
     --grafite: #E8ECE3; --texto-2: #A4AD9D;
     --salvia: #151913; --superficie: #1F241D; --linha: #343D30;
     --mesa: #0D100C; --moldura: #2C3329; --galao: #262C23; --galao-borda: #6E7868;
+    --folha-texto: #A9C765; --oleo-texto: #EDB540; --logo-oil: #8BA64B; --badge-texto: #151913; --destaque-fundo: #2A3420; --destaque-texto: #E8ECE3;
     color-scheme: dark;
   }
 }
@@ -50,6 +57,7 @@
   --grafite: #E8ECE3; --texto-2: #A4AD9D;
   --salvia: #151913; --superficie: #1F241D; --linha: #343D30;
   --mesa: #0D100C; --moldura: #2C3329; --galao: #262C23; --galao-borda: #6E7868;
+  --folha-texto: #A9C765; --oleo-texto: #EDB540; --logo-oil: #8BA64B; --badge-texto: #151913; --destaque-fundo: #2A3420; --destaque-texto: #E8ECE3;
   color-scheme: dark;
 }
 
@@ -115,9 +123,9 @@ input[type="range"] { width: 100%; accent-color: var(--oleo-fundo); }
 .topo .marca small { display: block; color: var(--texto-2); font-size: 12px; }
 .topo .marca strong { display: block; font: 700 19px/1.15 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .logo { font: 700 22px/1 var(--display); letter-spacing: -.02em; display: inline-flex; align-items: flex-end; gap: 2px; }
-.logo em { font-style: normal; color: var(--folha-viva); }
+.logo em { font-style: normal; color: var(--logo-oil); }
 .sino { position: relative; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--linha); background: var(--superficie); display: grid; place-items: center; }
-.sino .badge { position: absolute; top: -3px; right: -3px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--ferrugem); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+.sino .badge { position: absolute; top: -3px; right: -3px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--ferrugem); color: var(--badge-texto); font-size: 11px; font-weight: 700; display: grid; place-items: center; }
 
 h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .tela h1 { margin: 0; font: 700 26px/1.1 var(--display); letter-spacing: -.02em; text-wrap: balance; }
@@ -134,8 +142,8 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
 .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.chip.ok { background: var(--folha-suave); color: var(--folha); }
-.chip.atencao { background: var(--oleo-suave); color: var(--oleo-fundo); }
+.chip.ok { background: var(--folha-suave); color: var(--folha-texto); }
+.chip.atencao { background: var(--oleo-suave); color: var(--oleo-texto); }
 .chip.coleta { background: var(--ferrugem-suave); color: var(--ferrugem); }
 .chip.neutro { background: var(--salvia); color: var(--texto-2); }
 .chip.sem-ponto::before { display: none; }
@@ -143,8 +151,8 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .aviso { border-radius: 16px; padding: 14px 16px; display: grid; gap: 3px; border: 1px solid transparent; }
 .aviso strong { font-size: 15px; }
 .aviso p { margin: 0; font-size: 13.5px; }
-.aviso.ok { background: var(--folha-suave); color: var(--folha); }
-.aviso.atencao { background: var(--oleo-suave); color: var(--oleo-fundo); border-color: color-mix(in srgb, var(--oleo) 40%, transparent); }
+.aviso.ok { background: var(--folha-suave); color: var(--folha-texto); }
+.aviso.atencao { background: var(--oleo-suave); color: var(--oleo-texto); border-color: color-mix(in srgb, var(--oleo) 40%, transparent); }
 .aviso.coleta { background: var(--ferrugem-suave); color: var(--ferrugem); border-color: color-mix(in srgb, var(--ferrugem) 35%, transparent); }
 
 .botoes { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -152,7 +160,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .btn.primario { background: var(--folha); color: var(--superficie); }
 .btn.secundario { background: var(--superficie); color: var(--grafite); border: 1px solid var(--linha); }
 .btn.perigo { background: transparent; color: var(--ferrugem); border: 1px solid color-mix(in srgb, var(--ferrugem) 40%, transparent); }
-.btn.pequeno { min-height: 38px; padding: 8px 12px; border-radius: 11px; font-size: 13.5px; }
+.btn.pequeno { min-height: 44px; padding: 8px 12px; border-radius: 11px; font-size: 13.5px; }
 .btn.largo { width: 100%; }
 .btn.flex { flex: 1; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
@@ -176,20 +184,22 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .detalhes .resumo { margin-top: 8px; }
 .centro { text-align: center; margin: 0; }
 .legenda { margin: 6px 0 0; color: var(--texto-2); font-size: 12.5px; }
-.impacto small { color: color-mix(in srgb, var(--salvia) 70%, transparent); font-size: 12px; }
+.impacto small { color: var(--destaque-texto); opacity: .75; font-size: 12px; }
 .dica { font-size: 13px; color: var(--texto-2); display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 12px 14px; border: 1px dashed var(--linha); border-radius: 14px; }
 
 .lista { display: grid; gap: 10px; }
 .item { background: var(--superficie); border: 1px solid var(--linha); border-radius: 16px; padding: 14px; display: grid; gap: 8px; }
-.item .linha1 { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
-.item .titulo { font-weight: 700; }
+.item .linha1 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; align-items: flex-start; }
+.item .titulo { font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
 .item .meta { color: var(--texto-2); font-size: 13px; }
 .item .acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
 .barra { height: 8px; border-radius: 6px; background: var(--salvia); overflow: hidden; position: relative; }
 .barra i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--folha-viva); }
 .barra i.atencao { background: var(--oleo); }
 .barra i.coleta { background: var(--ferrugem); }
-.barra::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--m70, 70%); width: 2px; background: var(--superficie); }
+.barra::before, .barra::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--superficie); z-index: 1; }
+.barra::before { left: var(--m70, 70%); }
+.barra::after { left: var(--m90, 90%); }
 .linha-galao { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; }
 .linha-galao .barra { grid-column: 1 / -1; }
 .linha-galao b { font: 800 20px/1 var(--display); }
@@ -198,8 +208,8 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .kpi { background: var(--superficie); border: 1px solid var(--linha); border-radius: 16px; padding: 12px 14px; }
 .kpi b { display: block; font: 800 28px/1.05 var(--display); letter-spacing: -.02em; }
 .kpi span { font-size: 12.5px; color: var(--texto-2); }
-.kpi.destaque { background: var(--grafite); color: var(--salvia); border-color: var(--grafite); grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
-.kpi.destaque span { color: color-mix(in srgb, var(--salvia) 75%, transparent); }
+.kpi.destaque { background: var(--destaque-fundo); color: var(--destaque-texto); border-color: var(--destaque-fundo); grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.kpi.destaque span { color: var(--destaque-texto); opacity: .8; }
 
 .filtros { display: flex; gap: 6px; flex-wrap: wrap; }
 .filtros button { border: 1px solid var(--linha); background: var(--superficie); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 700; white-space: nowrap; color: var(--texto-2); }
@@ -209,9 +219,9 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .vazio strong { color: var(--grafite); font-size: 16px; }
 
 .grafico svg { width: 100%; height: auto; display: block; }
-.impacto { background: var(--grafite); color: var(--salvia); border-radius: 20px; padding: 18px; display: grid; gap: 4px; }
+.impacto { background: var(--destaque-fundo); color: var(--destaque-texto); border-radius: 20px; padding: 18px; display: grid; gap: 4px; }
 .impacto b { font: 800 40px/1 var(--display); letter-spacing: -.03em; }
-.impacto p { margin: 0; color: color-mix(in srgb, var(--salvia) 80%, transparent); font-size: 13.5px; }
+.impacto p { margin: 0; color: var(--destaque-texto); opacity: .85; font-size: 13.5px; }
 
 .ponto { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: var(--texto-2); margin-right: 6px; vertical-align: 1px; }
 .ponto.online { background: var(--folha-viva); box-shadow: 0 0 0 3px var(--folha-suave); }
@@ -235,11 +245,12 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .auth-marca .logo { font-size: 40px; }
 
 /* navegação inferior */
-.nav { position: absolute; left: 0; right: 0; bottom: 0; background: var(--superficie); border-top: 1px solid var(--linha); display: grid; padding: 8px 6px 18px; z-index: 10; }
+.nav { position: absolute; left: 0; right: 0; bottom: 0; background: var(--superficie); border-top: 1px solid var(--linha); display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); padding: 8px 6px 18px; z-index: 10; }
+.nav-marca { display: none; }
 .nav button { border: 0; background: none; display: grid; justify-items: center; gap: 3px; font-size: 11.5px; font-weight: 700; color: var(--texto-2); padding: 6px 2px; border-radius: 10px; position: relative; }
 .nav button svg { width: 23px; height: 23px; }
 .nav button[aria-current="page"] { color: var(--folha); }
-.nav .badge { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 17px; height: 17px; border-radius: 9px; padding: 0 4px; background: var(--ferrugem); color: #fff; font-size: 10.5px; display: grid; place-items: center; }
+.nav .badge { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 17px; height: 17px; border-radius: 9px; padding: 0 4px; background: var(--ferrugem); color: var(--badge-texto); font-size: 10.5px; display: grid; place-items: center; }
 
 /* folha inferior (bottom sheet) e aviso rápido */
 .fundo { position: absolute; inset: 0; background: rgba(15, 20, 12, .45); z-index: 40; display: flex; align-items: flex-end; }
@@ -252,9 +263,9 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .resumo div { display: flex; justify-content: space-between; gap: 12px; }
 .resumo div span:first-child { color: var(--texto-2); }
 .chave { font-family: var(--mono); font-size: 13px; word-break: break-all; background: var(--superficie); border: 1px dashed var(--folha); border-radius: 12px; padding: 12px; user-select: all; }
-.toast { position: absolute; left: 14px; right: 14px; top: 46px; z-index: 50; background: var(--grafite); color: var(--salvia); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; box-shadow: 0 12px 28px -12px rgba(0,0,0,.5); animation: descer .25s ease-out; }
+.toast { position: absolute; left: 14px; right: 14px; bottom: 96px; z-index: 50; background: var(--grafite); color: var(--salvia); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; font-weight: 700; box-shadow: 0 12px 28px -12px rgba(0,0,0,.5); animation: descer .25s ease-out; }
 @keyframes subir { from { transform: translateY(40px); opacity: .4; } }
-@keyframes descer { from { transform: translateY(-14px); opacity: 0; } }
+@keyframes descer { from { transform: translateY(14px); opacity: 0; } }
 
 /* galão (assinatura) */
 .liquido { transition: transform 1.1s cubic-bezier(.3,.7,.2,1); }
@@ -263,9 +274,83 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .feixe { stroke-dasharray: 3 5; animation: feixe 1.2s linear infinite; }
 @keyframes feixe { to { stroke-dashoffset: -16; } }
 
+/* troca do galão: o cheio sai, o vazio entra, o sensor pousa no novo */
+.troca-anim { display: flex; justify-content: center; align-items: flex-end; gap: 18px; padding: 6px 0 2px; }
+.troca-anim figure { margin: 0; display: grid; justify-items: center; gap: 4px; }
+.troca-anim figcaption { font-size: 12px; color: var(--texto-2); }
+.troca-anim .sai { animation: sair .9s .25s cubic-bezier(.3,.7,.2,1) both; }
+.troca-anim .entra { animation: entrar .9s .55s cubic-bezier(.3,.7,.2,1) both; }
+.troca-anim .entra .sensor { transform-box: fill-box; animation: pousar .6s 1.2s cubic-bezier(.3,.7,.2,1) both; }
+@keyframes sair { to { transform: translateX(-10px) scale(.88); opacity: .6; } }
+@keyframes entrar { from { transform: translateX(22px); opacity: 0; } }
+@keyframes pousar { from { transform: translateY(-24px); opacity: 0; } }
+
+/* menu "Mais opções" nos cartões de pedido */
+.mais { position: relative; }
+.mais summary { list-style: none; color: var(--grafite); cursor: pointer; min-height: 44px; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--linha); background: var(--superficie); font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; }
+.mais summary::-webkit-details-marker { display: none; }
+.mais[open] summary { border-color: var(--texto-2); }
+.mais .mais-menu { margin-top: 8px; display: grid; gap: 8px; }
+
+.meta { color: var(--texto-2); font-size: 13px; }
+p.meta { margin: 0; }
+.meta a, .resumo a { color: var(--folha); font-weight: 700; text-underline-offset: 3px; }
+
+/* tabela operacional (escritório) */
+.rolagem { overflow-x: auto; }
+.tabela { width: 100%; border-collapse: collapse; font-size: 14px; color: var(--grafite); }
+.tabela th { text-align: left; font-size: 12px; font-weight: 700; color: var(--texto-2); padding: 10px 12px; border-bottom: 1px solid var(--linha); white-space: nowrap; }
+.tabela th button { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
+.tabela th[aria-sort] button { color: var(--grafite); }
+.tabela td .mono, .tabela td.num { white-space: nowrap; }
+.tabela td { padding: 10px 12px; border-bottom: 1px solid var(--linha); vertical-align: middle; }
+.tabela tr:last-child td { border-bottom: 0; }
+.tabela tbody tr:hover td { background: color-mix(in srgb, var(--salvia) 70%, transparent); }
+.tabela .nivel { display: grid; grid-template-columns: minmax(70px, 1fr) 42px; gap: 8px; align-items: center; min-width: 120px; }
+.tabela td:first-child { min-width: 170px; }
+.tabela .nivel b { font: 800 16px/1 var(--display); text-align: right; }
+.tabela .btn.pequeno { min-height: 36px; white-space: nowrap; }
+.painel-pc { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 20px; align-items: start; }
+.painel-pc > section { min-width: 0; }
+.cartao.sem-padding { padding: 0; overflow: hidden; }
+.fila { display: grid; gap: 8px; }
+.fila .item { padding: 12px; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.so-pc { display: none !important; }
+
+/* moldura de computador (escritório) */
+.mesa.modo-pc { grid-template-columns: minmax(0, 1fr); }
+.mesa.modo-pc .painel { position: static; order: 1; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; max-width: 1140px; justify-self: center; width: 100%; }
+.mesa.modo-pc .painel > div:first-child { grid-column: 1 / -1; }
+.celular.pc { width: min(1140px, 100%); height: 720px; border-width: 10px; border-radius: 16px; justify-self: center; }
+.celular.pc::before { display: none; }
+
+.app { container: app / inline-size; }
+@container app (min-width: 860px) {
+  .so-pc { display: block !important; }
+  .so-celular { display: none !important; }
+  .nav { top: 0; right: auto; width: 208px; border-top: 0; border-right: 1px solid var(--linha); grid-template-columns: 1fr; align-content: start; gap: 2px; padding: 22px 12px; }
+  .nav-marca { display: block; padding: 0 10px 18px; }
+  .nav button { grid-template-columns: 24px 1fr; justify-items: start; align-items: center; gap: 12px; font-size: 14px; padding: 10px; text-align: left; }
+  .nav button[aria-current="page"] { background: var(--salvia); }
+  .nav .badge { position: static; justify-self: end; grid-column: 3; }
+  .nav button:has(.badge) { grid-template-columns: 24px 1fr auto; }
+  .tela { margin-left: 208px; padding: 28px; }
+  .tela.estreita > * { width: 100%; max-width: 620px; align-self: center; }
+  .kpis { grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); }
+  .kpi.destaque { grid-column: auto; flex-direction: column; align-items: flex-start; }
+  .kpi.destaque > div:last-child { text-align: left !important; }
+  .lista.grade { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-items: start; }
+  .fundo { align-items: center; justify-content: center; }
+  .folha { width: min(520px, 92%); border-radius: 20px; max-height: 86%; }
+  .folha .pegador { display: none; }
+  .toast { left: auto; right: 24px; bottom: 24px; width: 380px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .liquido { transition: none; }
-  .onda, .feixe, .folha, .toast { animation: none; }
+  .onda, .feixe, .folha, .toast, .troca-anim *, .troca-anim .sensor { animation: none !important; }
 }
 
 @media (max-width: 900px) {
@@ -284,6 +369,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 <div class="mesa">
   <div class="celular" id="celular">
     <div class="app" id="app"></div>
+    <div class="sr" id="anuncio" aria-live="polite"></div>
   </div>
 
   <aside class="painel" aria-label="Controles do protótipo">
@@ -297,6 +383,11 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
       <div class="alternar" id="alternar-perfil">
         <button type="button" data-perfil="cliente">Síndico</button>
         <button type="button" data-perfil="empresa">Empresa</button>
+      </div>
+      <h2>Tela</h2>
+      <div class="alternar" id="alternar-tela">
+        <button type="button" data-modo="celular">Celular</button>
+        <button type="button" data-modo="pc">Computador</button>
       </div>
     </section>
 
@@ -346,6 +437,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
   const dois = n => String(n).padStart(2, '0');
   const diaMes = t => { const d = new Date(t); return `${SEMANA[d.getDay()]} ${dois(d.getDate())}/${dois(d.getMonth() + 1)}`; };
   const diaHora = t => { const d = new Date(t); return `${diaMes(t)} às ${dois(d.getHours())}:${dois(d.getMinutes())}`; };
+  const relS = t => `<span data-rel="${t}">${rel(t)}</span>`; // tempo relativo que se atualiza sem redesenhar a tela
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
   const data = t => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
   const TIPOS_LOCAL = { condominio: 'Condomínio', restaurante: 'Restaurante', lanchonete: 'Lanchonete', outro: 'Outro' };
@@ -362,6 +454,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
       clienteLocal: 'L1',
       filtroGaloes: 'instalado',
       filtroPedidos: 'abertos',
+      ordem: { campo: 'nivel', desc: true },
       cfg: { atencao: 70, coleta: 90, valorLitro: 2 },
       usuarios: {
         L1: { nome: 'Leonardo Ked', email: 'sindico@aurora.com.br', tel: '(11) 98765-4321' },
@@ -419,6 +512,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     }
     const ult = s.leituras[s.leituras.length - 1];
     Object.assign(s.galoes[0], { nivel: ult.nivel, ultima: t - 8e3 });
+    s.galoes.find(x => x.cod === 'G-003').ultima = t - 3 * H;
     s.sim.distancia = ult.dist;
     return s;
 
@@ -481,19 +575,41 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     Object.assign(p, { status: 'concluida', entregue: gl.cod, concluida: agora() });
   }
 
-  function concluirColeta(pid, codNovo) {
+  let ultimaTroca = null;
+  function concluirColeta(pid, codNovo, litrosInformados) {
     const p = S.pedidos.find(x => x.id === pid);
     const antigo = galao(p.galao), novo = galao(codNovo);
-    const litros = litrosDe(antigo);
+    const d = dispDoGalao(antigo.cod);
+    ultimaTroca = {
+      pedido: structuredClone(p), antigo: structuredClone(antigo), novo: structuredClone(novo), disp: d?.cod,
+      alertas: S.alertas.filter(a => a.galao === antigo.cod && !a.resolvido).map(a => a.id), sim: { ...S.sim },
+    };
+    const litros = litrosInformados ?? litrosDe(antigo);
     Object.assign(antigo, { status: 'reciclagem', local: null, instalado: null });
     Object.assign(novo, { status: 'instalado', local: p.local, nivel: 0, instalado: agora(), ultima: agora() });
-    const d = dispDoGalao(antigo.cod);
     if (d) d.galao = novo.cod;
     S.alertas.forEach(a => { if (a.galao === antigo.cod && !a.resolvido) Object.assign(a, { resolvido: true, resolvidoEm: agora() }); });
     S.recic.unshift({ pedido: p.id, galao: antigo.cod, local: p.local, litros, valorLitro: S.cfg.valorLitro, data: agora() });
     Object.assign(p, { status: 'concluida', entregue: novo.cod, litros, concluida: agora() });
     if (d && d.cod === 'ESP32-01') { S.sim.distancia = 39.5; S.sim.auto = false; }
-    return { litros, valor: litros * S.cfg.valorLitro, disp: d?.cod, antigo: antigo.cod };
+    return { litros, valor: litros * S.cfg.valorLitro, disp: d?.cod, antigo: antigo.cod, novo: novo.cod, local: p.local };
+  }
+
+  // Volta tudo ao estado anterior à última troca concluída.
+  function desfazerTroca() {
+    const u = ultimaTroca;
+    if (!u) return false;
+    const p = S.pedidos.find(x => x.id === u.pedido.id);
+    for (const k of ['entregue', 'litros', 'concluida']) delete p[k];
+    Object.assign(p, u.pedido);
+    Object.assign(galao(u.antigo.cod), u.antigo);
+    Object.assign(galao(u.novo.cod), u.novo);
+    if (u.disp) S.disp.find(x => x.cod === u.disp).galao = u.antigo.cod;
+    S.alertas.forEach(a => { if (u.alertas.includes(a.id)) { a.resolvido = false; delete a.resolvidoEm; } });
+    S.recic = S.recic.filter(r => r.pedido !== u.pedido.id);
+    S.sim = u.sim;
+    ultimaTroca = null;
+    return true;
   }
 
   // ------------------------------------------------------------------
@@ -533,7 +649,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
         </g>
       </g>
       ${marca(S.cfg.atencao, S.cfg.atencao)}${marca(S.cfg.coleta, S.cfg.coleta)}
-      ${temSensor ? `<g>
+      ${temSensor ? `<g class="sensor">
         <rect x="74" y="20" width="52" height="24" rx="6" fill="var(--grafite)"/>
         <circle cx="89" cy="32" r="7" fill="var(--galao-borda)"/><circle cx="111" cy="32" r="7" fill="var(--galao-borda)"/>
         <circle cx="89" cy="32" r="3" fill="var(--grafite)"/><circle cx="111" cy="32" r="3" fill="var(--grafite)"/>
@@ -562,6 +678,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     galoes: '<rect x="5" y="7" width="14" height="14" rx="3"/><path d="M10 7V4h4v3M5 14h14"/>',
     sensores: '<path d="M5 9.5a10 10 0 0 1 14 0M8 12.5a5.5 5.5 0 0 1 8 0"/><circle cx="12" cy="16" r="1.6"/><path d="M9 20h6"/>',
     ajustes: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+    seta: '<path d="m7 10 5 5 5-5"/>',
     sino: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
   };
   const icone = (n, size = 22) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
@@ -617,6 +734,8 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
   function avisoFase(gl) {
     const troca = S.pedidos.find(p => p.galao === gl.cod && p.tipo === 'coleta' && aberto(p));
     if (troca) return rastreio(troca);
+    const recente = S.pedidos.find(p => p.tipo === 'coleta' && p.status === 'concluida' && p.entregue === gl.cod && agora() - (p.concluida || 0) < D);
+    if (recente && gl.nivel < S.cfg.atencao) return `<div class="aviso ok"><strong>Galão trocado ${relS(recente.concluida)}</strong><p>${f1(recente.litros)} L do seu óleo seguiram para a reciclagem. O ${gl.cod} já está medindo.</p></div>`;
     if (faseDe(gl.nivel) === 'atencao') return `<div class="aviso atencao"><strong>O galão passou de ${S.cfg.atencao}%</strong><p>Quando chegar a ${S.cfg.coleta}%, pedimos a troca para você.</p></div>`;
     return `<div class="aviso ok"><strong>Tudo certo</strong><p>Cabem mais ${f1(gl.cap * (S.cfg.atencao - gl.nivel) / 100)} L até o aviso de ${S.cfg.atencao}%.</p></div>`;
   }
@@ -631,7 +750,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
         <div class="pct num">${f0(gl.nivel)}<small>%</small></div>
         <div class="litros num">${f1(litrosDe(gl))} L de ${f0(gl.cap)} L</div>
         <div style="margin-top:8px">${chipFase(gl.nivel)}</div>
-        <div class="det"><span>${d ? (gl.ultima ? `Atualizado ${rel(gl.ultima)}` : 'Aguardando a primeira leitura') : 'Sem sensor instalado'}</span></div>
+        <div class="det"><span>${d ? (gl.ultima ? `Atualizado ${relS(gl.ultima)}` : 'Aguardando a primeira leitura') : 'Sem sensor instalado'}</span></div>
       </div>
     </section>
     ${d ? `<details class="detalhes"><summary>Detalhes do sensor</summary><div class="resumo">
@@ -737,6 +856,55 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
   // ------------------------------------------------------------------
   // Telas da empresa
   // ------------------------------------------------------------------
+  const corFase = n => faseDe(n) === 'coleta' ? 'var(--ferrugem)' : faseDe(n) === 'atencao' ? 'var(--oleo-texto)' : 'inherit';
+  const barra = gl => `<span class="barra" style="--m70:${S.cfg.atencao}%;--m90:${S.cfg.coleta}%" aria-hidden="true"><i class="${faseDe(gl.nivel)}" style="width:${gl.nivel}%"></i></span>`;
+  const pedidoAberto = cod => S.pedidos.find(p => p.galao === cod && aberto(p));
+  const urgencia = p => p.galao && galao(p.galao)?.status === 'instalado' ? galao(p.galao).nivel : -1;
+  const porUrgencia = (a, b) => urgencia(b) - urgencia(a) || a.criado - b.criado;
+
+  function tabelaGaloes(inst) {
+    const { campo, desc } = S.ordem;
+    const chave = { local: g => local(g.local).nome, nivel: g => g.nivel, leitura: g => g.ultima || 0 }[campo];
+    const lista = [...inst].sort((a, b) => {
+      const x = chave(a), y = chave(b);
+      const c = typeof x === 'string' ? x.localeCompare(y, 'pt-BR') : x - y;
+      return desc ? -c : c;
+    });
+    const th = (k, rot) => `<th scope="col"${campo === k ? ` aria-sort="${desc ? 'descending' : 'ascending'}"` : ''}><button data-acao="ordenar" data-valor="${k}">${rot}${campo === k ? `<span style="display:inline-flex;transform:rotate(${desc ? 0 : 180}deg)">${icone('seta', 14)}</span>` : ''}</button></th>`;
+    return `<div class="rolagem"><table class="tabela">
+      <caption class="sr">Galões instalados. Use o título de uma coluna para ordenar.</caption>
+      <thead><tr>${th('local', 'Local')}${th('nivel', 'Nível')}${th('leitura', 'Última leitura')}<th scope="col">Próxima ação</th></tr></thead>
+      <tbody>${lista.map(gl => {
+        const p = pedidoAberto(gl.cod), d = dispDoGalao(gl.cod), on = d && d.contato && agora() - d.contato < 10 * MIN;
+        const acao = p
+          ? (p.status === 'pendente'
+            ? `<button class="btn secundario pequeno" data-acao="agendar" data-pedido="${p.id}">Agendar</button>`
+            : `<button class="btn primario pequeno" data-acao="concluir" data-pedido="${p.id}">Concluir troca</button> <span class="meta">${diaHora(p.agendada)}</span>`)
+          : `<button class="btn secundario pequeno" data-acao="ver-galao" data-galao="${gl.cod}">Detalhes</button>`;
+        return `<tr>
+          <td><b>${esc(local(gl.local).nome)}</b><br><span class="meta">${TIPOS_LOCAL[local(gl.local).tipo]} · <span class="mono">${gl.cod}</span></span></td>
+          <td><div class="nivel">${barra(gl)}<b class="num" style="color:${corFase(gl.nivel)}">${f0(gl.nivel)}%</b></div></td>
+          <td class="num"><span class="ponto ${d ? (on ? 'online' : 'offline') : ''}" aria-hidden="true"></span>${gl.ultima ? relS(gl.ultima) : 'sem leitura'}${d && d.contato && !on ? ' <span class="meta">sem sinal</span>' : ''}</td>
+          <td>${acao}</td>
+        </tr>`;
+      }).join('')}</tbody></table></div>`;
+  }
+
+  function filaPedidos() {
+    const pend = S.pedidos.filter(p => p.status === 'pendente').sort(porUrgencia);
+    const ag = S.pedidos.filter(p => p.status === 'agendada').sort((a, b) => a.agendada - b.agendada);
+    const linha = p => {
+      const gl = p.galao && galao(p.galao);
+      return `<article class="item"><div class="linha1"><span class="titulo">${esc(local(p.local).nome)}</span></div>
+        <div class="meta">${tituloPedido(p)}${gl && gl.status === 'instalado' ? ` · <b class="num">${f0(gl.nivel)}%</b>` : ''}${p.status === 'agendada' ? ` · ${diaHora(p.agendada)}` : ''}</div>
+        <div class="acoes">${p.status === 'pendente'
+          ? `<button class="btn secundario pequeno" data-acao="agendar" data-pedido="${p.id}">Agendar</button>`
+          : `<button class="btn primario pequeno" data-acao="concluir" data-pedido="${p.id}">${p.tipo === 'entrega' ? 'Concluir entrega' : 'Concluir troca'}</button>`}</div></article>`;
+    };
+    return `<h2 class="secao" style="margin-bottom:10px">A agendar (${pend.length})</h2><div class="fila">${pend.map(linha).join('') || '<p class="meta">Nenhum pedido esperando agendamento.</p>'}</div>
+      <h2 class="secao" style="margin:18px 0 10px">Agendados (${ag.length})</h2><div class="fila">${ag.map(linha).join('') || '<p class="meta">Nenhuma visita agendada.</p>'}</div>`;
+  }
+
   function telaPainel() {
     const inst = S.galoes.filter(x => x.status === 'instalado').sort((a, b) => b.nivel - a.nivel);
     const acima = inst.filter(x => x.nivel >= S.cfg.atencao).length;
@@ -744,47 +912,70 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     const mes = S.recic.filter(r => r.data > agora() - 30 * D);
     const litros = mes.reduce((a, r) => a + r.litros, 0), valor = mes.reduce((a, r) => a + r.litros * r.valorLitro, 0);
     const offline = S.disp.filter(d => d.galao && d.contato && agora() - d.contato > 10 * MIN);
-    return `<header class="topo"><div class="marca"><small>Central de coletas</small>${logo()}</div></header>
+    return `<header class="topo so-celular"><div class="marca"><small>Central de coletas</small>${logo()}</div></header>
+      <h1 class="so-pc">Central de coletas</h1>
       <div class="kpis">
         <div class="kpi destaque"><div><span>Reciclado nos últimos 30 dias</span><b class="num">${f1(litros)} L</b></div><div style="text-align:right"><span>Receita estimada</span><b class="num" style="font-size:22px">${brl(valor)}</b></div></div>
         <div class="kpi"><b class="num">${inst.length}</b><span>galões instalados</span></div>
-        <div class="kpi"><b class="num" style="color:var(--oleo-fundo)">${acima}</b><span>acima de ${S.cfg.atencao}%</span></div>
+        <div class="kpi"><b class="num" style="color:var(--oleo-texto)">${acima}</b><span>acima de ${S.cfg.atencao}%</span></div>
         <div class="kpi"><b class="num" style="color:var(--ferrugem)">${aAgendar}</b><span>${aAgendar === 1 ? 'pedido a agendar' : 'pedidos a agendar'}</span></div>
         <div class="kpi"><b class="num">${S.galoes.filter(x => x.status === 'estoque').length}</b><span>galões em estoque</span></div>
       </div>
-      ${offline.length ? `<div class="aviso coleta"><strong>${offline.length} sensor${offline.length > 1 ? 'es' : ''} sem comunicação</strong><p>${offline.map(d => `${d.cod} (galão ${d.galao}, ${rel(d.contato)})`).join(', ')}. Verifique o Wi-Fi do local.</p></div>` : ''}
-      <h2 class="secao">Galões por nível</h2>
-      <div class="lista">${inst.map(gl => `<button class="item linha-galao" style="text-align:left" data-acao="ver-galao" data-galao="${gl.cod}">
-        <span><span class="titulo">${esc(local(gl.local).nome)}</span><br><span class="meta mono">${gl.cod} · ${gl.ultima ? rel(gl.ultima) : 'sem leitura'}</span></span>
-        <b class="num" style="color:${faseDe(gl.nivel) === 'coleta' ? 'var(--ferrugem)' : faseDe(gl.nivel) === 'atencao' ? 'var(--oleo-fundo)' : 'inherit'}">${f0(gl.nivel)}%</b>
-        <span class="barra" style="--m70:${S.cfg.atencao}%"><i class="${faseDe(gl.nivel)}" style="width:${gl.nivel}%"></i></span>
-      </button>`).join('')}</div>`;
+      ${offline.length ? `<div class="aviso coleta"><strong>${offline.length === 1 ? '1 sensor sem comunicação' : `${offline.length} sensores sem comunicação`}</strong><p>${offline.map(d => `${d.cod} (galão ${d.galao}, ${relS(d.contato)})`).join(', ')}. Verifique o Wi-Fi do local.</p></div>` : ''}
+      <div class="so-celular" style="display:grid;gap:12px">
+        <h2 class="secao">Galões por nível</h2>
+        <div class="lista">${inst.map(gl => `<button class="item linha-galao" style="text-align:left" data-acao="ver-galao" data-galao="${gl.cod}">
+          <span><span class="titulo">${esc(local(gl.local).nome)}</span><br><span class="meta mono">${gl.cod} · ${gl.ultima ? relS(gl.ultima) : 'sem leitura'}</span></span>
+          <b class="num" style="color:${corFase(gl.nivel)}">${f0(gl.nivel)}%</b>
+          ${barra(gl)}
+        </button>`).join('')}</div>
+      </div>
+      <div class="so-pc"><div class="painel-pc">
+        <section><h2 class="secao" style="margin-bottom:10px">Galões instalados</h2><div class="cartao sem-padding">${tabelaGaloes(inst)}</div></section>
+        <section>${filaPedidos()}</section>
+      </div></div>`;
+  }
+
+  // Cartão de pedido para o coletor: ação principal grande, cancelar escondido em "Mais opções".
+  function cartaoPedido(p) {
+    const l = local(p.local), gl = p.galao && galao(p.galao);
+    const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.end)}`;
+    return `<article class="item">
+      <div class="linha1"><span class="titulo">${tituloPedido(p)}</span>${chipStatus(p)}</div>
+      <div class="meta"><b>${esc(l.nome)}</b> · ${esc(l.end)} · <a href="${mapa}" target="_blank" rel="noopener">Abrir no mapa</a></div>
+      <div class="meta">${origemPedido(p)} · ${relS(p.criado)}${gl && gl.status === 'instalado' ? ` · nível <b class="num">${f1(gl.nivel)}%</b>` : ''}</div>
+      ${p.status === 'agendada' ? `<div class="meta">Agendado para <b>${diaHora(p.agendada)}</b></div>` : ''}
+      ${p.status === 'cancelada' ? `<div class="meta">Cancelado ${p.canceladoPor === 'empresa' ? 'pela equipe' : 'pelo cliente'}</div>` : ''}
+      ${p.litros ? `<div class="meta num">${f1(p.litros)} L para reciclagem · ${brl(p.litros * S.cfg.valorLitro)}</div>` : ''}
+      ${p.obs ? `<div class="meta">“${esc(p.obs)}”</div>` : ''}
+      ${aberto(p) ? `<div class="meta">${esc(l.resp)} · <a href="tel:+55${l.tel.replace(/\D/g, '')}" class="num">${esc(l.tel)}</a></div>
+        <button class="btn primario largo" data-acao="concluir" data-pedido="${p.id}">${p.tipo === 'entrega' ? 'Concluir entrega' : 'Concluir troca'}</button>
+        <div class="acoes">
+          <button class="btn secundario pequeno" data-acao="agendar" data-pedido="${p.id}">${p.status === 'agendada' ? 'Reagendar' : 'Agendar'}</button>
+          <details class="mais"><summary>Mais opções</summary><div class="mais-menu"><button class="btn perigo pequeno" data-acao="cancelar" data-pedido="${p.id}">Cancelar pedido</button></div></details>
+        </div>` : ''}
+    </article>`;
   }
 
   function telaPedidosEmpresa() {
     const f = S.filtroPedidos;
-    const ps = S.pedidos.filter(p => f === 'abertos' ? aberto(p) : !aberto(p))
-      .sort((a, b) => f === 'abertos' ? (a.status === b.status ? a.criado - b.criado : a.status === 'pendente' ? -1 : 1) : b.criado - a.criado);
     const n = S.pedidos.filter(aberto).length;
+    const fimHoje = new Date().setHours(23, 59, 59, 999);
+    const grupo = (titulo, ps) => ps.length ? `<h2 class="secao">${titulo} (${ps.length})</h2><div class="lista grade">${ps.map(cartaoPedido).join('')}</div>` : '';
+    let corpo;
+    if (f === 'abertos') {
+      corpo = n
+        ? grupo('Para hoje', S.pedidos.filter(p => p.status === 'agendada' && p.agendada <= fimHoje).sort((a, b) => a.agendada - b.agendada))
+          + grupo('A agendar, mais cheios primeiro', S.pedidos.filter(p => p.status === 'pendente').sort(porUrgencia))
+          + grupo('Próximos dias', S.pedidos.filter(p => p.status === 'agendada' && p.agendada > fimHoje).sort((a, b) => a.agendada - b.agendada))
+        : `<div class="vazio"><strong>Nenhum pedido em aberto</strong><span>Pedidos chegam quando um cliente pede galão ou quando um galão passa de ${S.cfg.coleta}%.</span></div>`;
+    } else {
+      const ps = S.pedidos.filter(p => !aberto(p)).sort((a, b) => b.criado - a.criado);
+      corpo = ps.length ? `<div class="lista grade">${ps.map(cartaoPedido).join('')}</div>` : '<div class="vazio"><strong>Nenhum pedido encerrado</strong></div>';
+    }
     return `<h1>Pedidos</h1><p class="lead">Entregas de galão e trocas a fazer.</p>
       <div class="filtros"><button data-acao="filtro-pedidos" data-valor="abertos" aria-pressed="${f === 'abertos'}">Em aberto (${n})</button><button data-acao="filtro-pedidos" data-valor="encerrados" aria-pressed="${f === 'encerrados'}">Encerrados</button></div>
-      <div class="lista">${ps.length ? ps.map(p => {
-        const l = local(p.local), gl = p.galao && galao(p.galao);
-        return `<article class="item">
-          <div class="linha1"><span class="titulo">${tituloPedido(p)}</span>${chipStatus(p)}</div>
-          <div class="meta"><b>${esc(l.nome)}</b> · ${esc(l.end)}</div>
-          <div class="meta">${origemPedido(p)} · ${rel(p.criado)}${gl && gl.status === 'instalado' ? ` · nível <b class="num">${f1(gl.nivel)}%</b>` : ''}</div>
-          ${p.status === 'agendada' ? `<div class="meta">Agendado para <b>${diaHora(p.agendada)}</b></div>` : ''}
-          ${p.status === 'cancelada' ? `<div class="meta">Cancelado ${p.canceladoPor === 'empresa' ? 'pela equipe' : 'pelo cliente'}</div>` : ''}
-          ${p.litros ? `<div class="meta num">${f1(p.litros)} L para reciclagem · ${brl(p.litros * S.cfg.valorLitro)}</div>` : ''}
-          ${p.obs ? `<div class="meta">“${esc(p.obs)}”</div>` : ''}
-          ${aberto(p) ? `<div class="acoes">
-            <button class="btn secundario pequeno" data-acao="agendar" data-pedido="${p.id}">${p.status === 'agendada' ? 'Reagendar' : 'Agendar'}</button>
-            <button class="btn primario pequeno" data-acao="concluir" data-pedido="${p.id}">${p.tipo === 'entrega' ? 'Concluir entrega' : 'Concluir troca'}</button>
-            <button class="btn perigo pequeno" data-acao="cancelar" data-pedido="${p.id}">Cancelar</button>
-          </div>` : ''}
-        </article>`;
-      }).join('') : `<div class="vazio"><strong>${f === 'abertos' ? 'Nenhum pedido em aberto' : 'Nenhum pedido encerrado'}</strong><span>${f === 'abertos' ? `Pedidos chegam quando um cliente pede galão ou quando um galão passa de ${S.cfg.coleta}%.` : ''}</span></div>`}</div>`;
+      ${corpo}`;
   }
 
   function telaGaloes() {
@@ -794,13 +985,12 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     const nomes = { instalado: 'Instalados', estoque: 'Em estoque', reciclagem: 'Na reciclagem' };
     return `<h1>Galões</h1><p class="lead">Onde está cada galão e como o sensor está calibrado.</p>
       <div class="filtros">${Object.entries(nomes).map(([k, v]) => `<button data-acao="filtro-galoes" data-valor="${k}" aria-pressed="${f === k}">${v} (${cont(k)})</button>`).join('')}</div>
-      <div class="lista">${gs.map(gl => {
+      <div class="lista grade">${gs.map(gl => {
         const d = dispDoGalao(gl.cod);
         return `<article class="item">
           <div class="linha1"><span class="titulo mono">${gl.cod}</span>${gl.status === 'instalado' ? chipFase(gl.nivel) : gl.status === 'reciclagem' ? '<span class="chip neutro">Aguardando higienização</span>' : '<span class="chip ok">Disponível</span>'}</div>
           <div class="meta">${gl.status === 'instalado' ? `<b>${esc(local(gl.local).nome)}</b> · ${f1(litrosDe(gl))} de ${f0(gl.cap)} L` : `${f0(gl.cap)} L`} · ${d ? `sensor ${d.cod}` : 'sem sensor'}</div>
-          ${gl.status === 'instalado' ? `<span class="barra" style="--m70:${S.cfg.atencao}%"><i class="${faseDe(gl.nivel)}" style="width:${gl.nivel}%"></i></span>` : ''}
-          <div class="meta mono">Calibração: vazio ${f1(gl.vazio)} cm · cheio ${f1(gl.cheio)} cm</div>
+          ${gl.status === 'instalado' ? barra(gl) : ''}
           <div class="acoes">
             <button class="btn secundario pequeno" data-acao="calibrar" data-galao="${gl.cod}">Calibrar</button>
             ${gl.status === 'reciclagem' ? `<button class="btn primario pequeno" data-acao="liberar" data-galao="${gl.cod}">Devolver ao estoque</button>` : ''}
@@ -812,12 +1002,12 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 
   function telaSensores() {
     return `<h1>Sensores</h1><p class="lead">ESP32 com sensor ultrassônico, um por galão.</p>
-      <div class="lista">${S.disp.map(d => {
+      <div class="lista grade">${S.disp.map(d => {
         const on = d.contato && agora() - d.contato < 10 * MIN;
         const gl = d.galao && galao(d.galao);
         return `<article class="item">
           <div class="linha1"><span class="titulo mono">${d.cod}</span><span class="meta"><span class="ponto ${d.contato ? (on ? 'online' : 'offline') : ''}"></span>${d.contato ? (on ? 'Conectado' : 'Sem sinal') : (d.galao ? 'Aguardando 1ª leitura' : 'Nunca conectou')}</span></div>
-          <div class="meta">${gl ? `Galão <b class="mono">${gl.cod}</b>${gl.local ? ` · ${esc(local(gl.local).nome)}` : ''}` : 'Sem galão vinculado'} · última leitura ${d.contato ? rel(d.contato) : '—'}</div>
+          <div class="meta">${gl ? `Galão <b class="mono">${gl.cod}</b>${gl.local ? ` · ${esc(local(gl.local).nome)}` : ''}` : 'Sem galão vinculado'} · última leitura ${d.contato ? relS(d.contato) : '—'}</div>
           <div class="acoes">
             <button class="btn secundario pequeno" data-acao="vincular" data-disp="${d.cod}">${gl ? 'Trocar galão' : 'Vincular a um galão'}</button>
             <button class="btn secundario pequeno" data-acao="gerar-chave" data-disp="${d.cod}">Gerar chave</button>
@@ -912,55 +1102,104 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
   const AUTH = { entrar: telaEntrar, cadastro: telaCadastro, local: telaNovoLocal };
   let chaveTela = '';
 
+  // Identifica um controle para devolver o foco a ele depois de redesenhar.
+  function chaveDe(el) {
+    if (!el || !el.closest?.('#celular')) return null;
+    if (el.id) return { id: el.id };
+    if (!el.dataset?.acao) return null;
+    return { acao: el.dataset.acao, valor: el.dataset.valor, pedido: el.dataset.pedido, galao: el.dataset.galao, disp: el.dataset.disp };
+  }
+  function encontrar(k, raiz = document) {
+    if (!k) return null;
+    if (k.id) return raiz.querySelector('#' + CSS.escape(k.id));
+    return [...raiz.querySelectorAll('[data-acao]')].find(x => ['acao', 'valor', 'pedido', 'galao', 'disp'].every(c => x.dataset[c] === k[c])) || null;
+  }
+
+  // Só redesenha quando algo que aparece na tela mudou.
+  const assinatura = () => JSON.stringify([S.perfil, S.auth, S.tela, S.clienteLocal, S.filtroGaloes, S.filtroPedidos, S.ordem, S.cfg, modo,
+    S.galoes.map(g => [g.cod, g.status, g.local, g.nivel, g.cap, g.vazio, g.cheio]),
+    S.pedidos.map(p => [p.id, p.status, p.agendada]), S.alertas.map(a => [a.id, a.lido, a.resolvido]),
+    S.disp.map(d => [d.cod, d.galao, d.contato ? agora() - d.contato < 10 * MIN : null]), S.locais.length, S.recic.length]);
+  let ultimaAssinatura = '';
+
   function render() {
     const app = $('#app');
     const chave = S.auth ? 'auth:' + S.auth : S.perfil + ':' + S.tela[S.perfil];
     const tela = $('.tela', app);
     const scroll = tela && chave === chaveTela ? tela.scrollTop : 0;
+    const foco = document.activeElement?.closest?.('#app') ? chaveDe(document.activeElement) : null;
     if (S.auth) {
       app.innerHTML = `<main class="tela sem-nav">${AUTH[S.auth]()}</main>`;
     } else {
       const p = S.perfil, atual = S.tela[p];
       const badge = k => {
-        if (p === 'empresa' && k === 'pedidos') { const n = S.pedidos.filter(x => x.status === 'pendente').length; return n ? `<span class="badge">${n}</span>` : ''; }
+        if (p === 'empresa' && k === 'pedidos') { const n = S.pedidos.filter(x => x.status === 'pendente').length; return n ? `<span class="badge" aria-label="${n} a agendar">${n}</span>` : ''; }
         return '';
       };
-      app.innerHTML = `<main class="tela">${TELAS[p][atual]()}</main>
-        <nav class="nav" style="grid-template-columns:repeat(${NAV[p].length},1fr)" aria-label="Navegação">
-          ${NAV[p].map(([k, rot]) => `<button data-acao="nav" data-valor="${k}" ${k === atual ? 'aria-current="page"' : ''}>${icone(k)}${rot}${badge(k)}</button>`).join('')}
+      app.innerHTML = `<main class="tela${p === 'cliente' ? ' estreita' : ''}">${TELAS[p][atual]()}</main>
+        <nav class="nav" style="--n:${NAV[p].length}" aria-label="Navegação">
+          <div class="nav-marca">${logo()}</div>
+          ${NAV[p].map(([k, rot]) => `<button data-acao="nav" data-valor="${k}" ${k === atual ? 'aria-current="page"' : ''}>${icone(k)}<span>${rot}</span>${badge(k)}</button>`).join('')}
         </nav>`;
     }
     $('.tela', app).scrollTop = scroll;
     chaveTela = chave;
+    if (foco) encontrar(foco, app)?.focus({ preventScroll: true });
+    ultimaAssinatura = assinatura();
     animarGaloes();
     renderPainel();
   }
 
-  // atualização periódica sem atrapalhar formulários
+  // Atualização periódica: redesenha só quando o estado mudou; senão, atualiza só os tempos relativos.
   function atualizar() {
-    if (folhaAberta || S.auth) { renderPainel(); return; }
-    if (S.perfil === 'empresa' && S.tela.empresa === 'ajustes') { renderPainel(); return; }
-    render();
+    renderPainel();
+    if (folhaAberta || S.auth) return;
+    if (S.perfil === 'empresa' && S.tela.empresa === 'ajustes') return;
+    if (assinatura() !== ultimaAssinatura) { render(); return; }
+    document.querySelectorAll('#app [data-rel]').forEach(el => { el.textContent = rel(+el.dataset.rel); });
   }
 
   // ------------------------------------------------------------------
   // Folha inferior e aviso rápido
   // ------------------------------------------------------------------
   let folhaAberta = false;
+  let abridor = null;
+  const FOCAVEIS = 'button, [href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';
   function abrirFolha(titulo, html, aoMontar) {
-    fecharFolha();
+    // Abrir uma folha a partir de outra mantém o controle de origem da primeira.
+    const origem = document.activeElement?.closest?.('.fundo') ? abridor : chaveDe(document.activeElement);
+    fecharFolha(false);
+    abridor = origem;
     const el = document.createElement('div');
     el.className = 'fundo';
     el.innerHTML = `<div class="folha" role="dialog" aria-modal="true" aria-label="${esc(titulo)}"><div class="pegador"></div><header><h3>${esc(titulo)}</h3><button class="fechar" data-acao="fechar" aria-label="Fechar">✕</button></header>${html}</div>`;
     el.addEventListener('click', e => { if (e.target === el) fecharFolha(); });
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); fecharFolha(); return; }
+      if (e.key !== 'Tab') return;
+      const f = [...el.querySelectorAll(FOCAVEIS)].filter(x => !x.disabled && x.offsetParent !== null);
+      if (!f.length) return;
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f.at(-1).focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    });
     $('#celular').appendChild(el);
     folhaAberta = true;
     aoMontar?.(el);
-    $('input, select, textarea, button.btn', el.querySelector('.folha'))?.focus();
+    if (!el.contains(document.activeElement)) $('input, select, textarea, button.btn', el.querySelector('.folha'))?.focus();
   }
-  function fecharFolha() {
+  function fecharFolha(devolverFoco = true) {
     document.querySelectorAll('#celular .fundo').forEach(x => x.remove());
-    if (folhaAberta) { folhaAberta = false; render(); }
+    if (folhaAberta) {
+      folhaAberta = false;
+      render();
+      if (devolverFoco) encontrar(abridor, $('#app'))?.focus({ preventScroll: true });
+    }
+  }
+  function anunciar(msg) {
+    const a = $('#anuncio');
+    a.textContent = '';
+    setTimeout(() => { a.textContent = msg; }, 60);
   }
   let timerToast;
   function toast(msg) {
@@ -979,6 +1218,12 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 
   const ACOES = {
     nav: v => { S.tela[S.perfil] = v; render(); },
+    ordenar: v => { S.ordem = S.ordem.campo === v ? { campo: v, desc: !S.ordem.desc } : { campo: v, desc: v !== 'local' }; render(); },
+    'desfazer-troca'() {
+      const ok = desfazerTroca();
+      fecharFolha();
+      toast(ok ? 'Troca desfeita. O pedido voltou para a lista.' : 'Não há troca para desfazer.');
+    },
     'filtro-galoes': v => { S.filtroGaloes = v; render(); },
     'filtro-pedidos': v => { S.filtroPedidos = v; render(); },
     fechar: () => fecharFolha(),
@@ -1107,19 +1352,25 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
           });
         });
       } else {
-        const antigo = galao(p.galao), litros = litrosDe(antigo), d = dispDoGalao(antigo.cod);
+        const antigo = galao(p.galao), est = litrosDe(antigo), d = dispDoGalao(antigo.cod);
         abrirFolha('Concluir troca', `<div class="resumo">
             <div><span>Local</span><span>${esc(local(p.local).nome)}</span></div>
             <div><span>Galão retirado</span><span class="mono">${antigo.cod} · ${f1(antigo.nivel)}%</span></div>
-            <div><span>Para reciclagem</span><span class="num"><b>${f1(litros)} L · ${brl(litros * S.cfg.valorLitro)}</b></span></div>
-            ${d ? `<div><span>Sensor</span><span class="mono">${d.cod} vai para o galão novo</span></div>` : ''}
+            ${d ? `<div><span>Sensor</span><span>${d.cod} passa para o galão novo</span></div>` : ''}
           </div>
-          <form class="form" id="f-col"><div class="campo"><label for="cc-galao">Galão vazio instalado</label><select id="cc-galao">${opcoesEstoque()}</select></div>
-          <button class="btn primario" type="submit">Concluir troca</button></form>`, el2 => {
+          <form class="form" id="f-col">
+            <div class="campo"><label for="cc-galao">Galão vazio instalado</label><select id="cc-galao">${opcoesEstoque()}</select></div>
+            <div class="campo"><label for="cc-litros">Litros retirados</label><input id="cc-litros" type="number" inputmode="decimal" min="0.1" max="${antigo.cap}" step="0.1" value="${est}" required>
+              <span class="ajuda">O sensor estimou ${f1(est)} L. Corrija se o galão tiver outro volume.</span></div>
+            <div class="erro" hidden></div>
+            <button class="btn primario" type="submit">Concluir troca</button></form>`, el2 => {
           $('#f-col', el2).addEventListener('submit', e => {
             e.preventDefault();
-            const r = concluirColeta(p.id, $('#cc-galao', el2).value);
-            fecharFolha(); toast(`Troca concluída: ${f1(r.litros)} L de ${r.antigo} enviados para reciclagem.`);
+            const litros = r1(Number($('#cc-litros', el2).value));
+            if (!(litros > 0 && litros <= antigo.cap)) {
+              const x = $('.erro', el2); x.textContent = `Informe um volume entre 0,1 e ${f0(antigo.cap)} L.`; x.hidden = false; return;
+            }
+            mostrarTroca(concluirColeta(p.id, $('#cc-galao', el2).value, litros));
           });
         });
       }
@@ -1127,7 +1378,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     'ver-galao'(_, el) {
       const gl = galao(el.dataset.galao), l = local(gl.local), p = S.pedidos.find(x => x.galao === gl.cod && aberto(x));
       abrirFolha(l.nome, `<div class="cartao cartao-galao">${svgGalao(gl, { tamanho: 130 })}<div class="medida"><div class="codigo">${gl.cod}</div><div class="pct num">${f0(gl.nivel)}<small>%</small></div><div class="litros num">${f1(litrosDe(gl))} L</div><div style="margin-top:8px">${chipFase(gl.nivel)}</div></div></div>
-        <div class="resumo"><div><span>Responsável</span><span>${esc(l.resp)}</span></div><div><span>Telefone</span><span class="num">${esc(l.tel)}</span></div><div><span>Endereço</span><span style="text-align:right">${esc(l.end)}</span></div><div><span>Instalado</span><span>${gl.instalado ? data(gl.instalado) : '—'}</span></div></div>
+        <div class="resumo"><div><span>Responsável</span><span>${esc(l.resp)}</span></div><div><span>Telefone</span><a class="num" href="tel:+55${l.tel.replace(/\D/g, '')}">${esc(l.tel)}</a></div><div><span>Endereço</span><span style="text-align:right">${esc(l.end)}<br><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.end)}" target="_blank" rel="noopener">Abrir no mapa</a></span></div><div><span>Instalado</span><span>${gl.instalado ? data(gl.instalado) : '—'}</span></div></div>
         ${p ? `<button class="btn primario" data-acao="ir-pedidos">Ver pedido em aberto</button>` : ''}`, el2 => animarFolha(el2));
     },
     'ir-pedidos'() { S.tela.empresa = 'pedidos'; S.filtroPedidos = 'abertos'; fecharFolha(); },
@@ -1175,7 +1426,13 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
       });
     },
     'gerar-chave'(_, el) {
-      const cod = el.dataset.disp;
+      const cod = el.dataset.disp, d = S.disp.find(x => x.cod === cod);
+      const online = d.contato && agora() - d.contato < 10 * MIN;
+      if (online && el.dataset.confirmado !== 'sim') {
+        abrirFolha(`Gerar nova chave para o ${cod}?`, `<p style="margin:0">O ${cod} está enviando leituras agora. Com a chave nova, ele para de enviar até você gravar essa chave no <span class="mono">config.py</span> do ESP32.</p>
+          <div class="botoes"><button class="btn secundario flex" data-acao="fechar">Manter chave atual</button><button class="btn perigo flex" data-acao="gerar-chave" data-disp="${cod}" data-confirmado="sim">Gerar nova chave</button></div>`);
+        return;
+      }
       const bytes = crypto.getRandomValues(new Uint8Array(24));
       const chave = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
       abrirFolha(`Chave do ${cod}`, `<p style="margin:0">Grave esta chave no <span class="mono">config.py</span> do ESP32. Ela aparece só agora; a chave anterior deixa de funcionar.</p>
@@ -1191,6 +1448,19 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
       S.seq.disp++; S.disp.push({ cod, galao: null, contato: null }); render(); toast(`${cod} cadastrado. Gere a chave e vincule a um galão.`);
     },
   };
+
+  // Resultado da troca: o galão cheio sai para a reciclagem, o vazio entra e o sensor pousa nele.
+  function mostrarTroca(r) {
+    const antigo = galao(r.antigo), novo = galao(r.novo);
+    abrirFolha('Troca concluída', `<div class="troca-anim" aria-hidden="true">
+        <figure class="sai">${svgGalao(antigo, { tamanho: 96, mostrarSensor: false })}<figcaption>${antigo.cod} · reciclagem</figcaption></figure>
+        <figure class="entra">${svgGalao(novo, { tamanho: 96 })}<figcaption>${novo.cod} · instalado</figcaption></figure>
+      </div>
+      <p style="margin:0"><b class="num">${f1(r.litros)} L</b> de óleo de ${esc(local(r.local).nome)} seguem para a reciclagem.${r.disp ? ` O ${r.disp} já está medindo o ${novo.cod}.` : ''}</p>
+      <div class="resumo"><div><span>Receita estimada</span><span class="num"><b>${brl(r.valor)}</b></span></div></div>
+      <div class="botoes"><button class="btn secundario flex" data-acao="desfazer-troca">Desfazer troca</button><button class="btn primario flex" data-acao="fechar">Pronto</button></div>`, el => { animarFolha(el); $('.btn.primario[data-acao="fechar"]', el).focus(); });
+    anunciar(`Troca concluída. ${f1(r.litros)} litros para a reciclagem.`);
+  }
 
   function animarFolha(el) {
     el.querySelectorAll('.liquido').forEach(x => { x.style.transform = `translateY(${x.dataset.alvo}px)`; });
@@ -1243,6 +1513,8 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     'Como empresa, conclua a entrega com um galão e o sensor ESP32-05.',
     'Em Sensores, gere uma chave; em Galões, calibre um galão.',
     'Em Ajustes, mude os limites de alerta e o valor por litro.',
+    'Como empresa, mude a tela para Computador, ordene a tabela por nível e agende pela fila.',
+    'Conclua uma troca, veja o galão cheio sair e o vazio entrar, e teste “Desfazer troca”.',
   ];
   let feitos = [];
   try { feitos = JSON.parse(localStorage.getItem('coillect-roteiro') || '[]'); } catch { feitos = []; }
@@ -1260,6 +1532,15 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     fecharFolha(); render();
   });
 
+  let modo = 'celular';
+  $('#alternar-tela').addEventListener('click', e => {
+    const b = e.target.closest('[data-modo]'); if (!b) return;
+    modo = b.dataset.modo;
+    $('#celular').classList.toggle('pc', modo === 'pc');
+    $('.mesa').classList.toggle('modo-pc', modo === 'pc');
+    fecharFolha(false); render();
+  });
+
   const sim = {
     alvo: () => S.disp.find(d => d.cod === 'ESP32-01'),
     nivelPrevisto() {
@@ -1270,6 +1551,7 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
   };
   function renderPainel() {
     document.querySelectorAll('#alternar-perfil button').forEach(b => b.setAttribute('aria-pressed', String(!S.auth && b.dataset.perfil === S.perfil)));
+    document.querySelectorAll('#alternar-tela button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modo === modo)));
     const d = sim.alvo(), gl = d.galao && galao(d.galao);
     $('#sim-alvo').textContent = gl ? `ESP32-01 → galão ${gl.cod}${gl.local ? ' · ' + local(gl.local).nome : ''}` : 'ESP32-01 sem galão vinculado';
     $('#sim-contato').textContent = d.contato ? `última leitura ${rel(d.contato)}` : '';
@@ -1280,12 +1562,16 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
     $('#sim-auto').checked = S.sim.auto;
   }
 
+  const faixaAnunciada = {};
   function enviarLeitura() {
     const r = registrarLeitura('ESP32-01', S.sim.distancia);
     if (!r) { toast('ESP32-01 não está vinculado a um galão.'); return; }
     const vendo = (S.perfil === 'cliente' && r.gl.local === S.clienteLocal) || S.perfil === 'empresa';
     if (r.novos.includes('coleta')) toast(S.perfil === 'empresa' ? `Novo pedido: troca do ${r.gl.cod} (${f1(r.gl.nivel)}%).` : `O galão chegou a ${f0(r.gl.nivel)}%. Pedimos a troca para você.`);
     else if (r.novos.includes('atencao') && vendo) toast(`Galão ${r.gl.cod} passou de ${S.cfg.atencao}%.`);
+    // Leitor de tela: anuncia o nível a cada faixa de 10%, sem repetir a cada leitura.
+    const faixa = Math.floor(r.gl.nivel / 10);
+    if (vendo && faixa !== faixaAnunciada[r.gl.cod]) { faixaAnunciada[r.gl.cod] = faixa; anunciar(`Galão ${r.gl.cod} com ${f0(r.gl.nivel)}%.`); }
     atualizar();
   }
 
