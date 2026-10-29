@@ -38,9 +38,9 @@ Apaga os dados operacionais e recria:
 node tools/seed/demo.mjs > seed.txt && node tools/teste-fluxo.mjs seed.txt
 ```
 
-Usa a API pública como o app e o sensor usam e verifica 16 comportamentos: cálculo de
+Usa a API pública como o app e o sensor usam e verifica 20 comportamentos: cálculo de
 nível, alertas de 70% e 90%, coleta automática, agendamento, troca do galão,
-transferência do sensor, registro da reciclagem e as regras de acesso entre perfis.
+transferência do sensor, desfazer troca, litros informados, registro da reciclagem, cancelamento visível ao cliente e as regras de acesso entre perfis.
 
 ## Design: Impeccable
 

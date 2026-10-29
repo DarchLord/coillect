@@ -56,6 +56,7 @@ erDiagram
     bigint id PK
     uuid dispositivo_id FK
     uuid galao_id FK
+    uuid local_id FK
     numeric distancia_cm
     numeric nivel_pct
     numeric litros
@@ -80,6 +81,7 @@ erDiagram
     timestamptz agendada_para
     uuid galao_entregue_id FK
     numeric litros_coletados
+    papel_usuario cancelado_por
   }
   RECICLAGENS {
     uuid id PK
@@ -105,7 +107,7 @@ erDiagram
 | `locais` | Condomínio ou estabelecimento do cliente, com endereço |
 | `galoes` | Galão físico, calibração do sensor, status e último nível |
 | `dispositivos` | Sensor ESP32; guarda apenas o hash SHA-256 da chave |
-| `leituras` | Histórico de medições (distância, nível, litros) |
+| `leituras` | Histórico de medições (distância, nível, litros), com o local, para o histórico atravessar as trocas |
 | `alertas` | Alertas de 70% e 90%; um aberto por tipo e galão |
 | `solicitacoes` | Pedidos de entrega e coleta, manuais ou automáticos |
 | `reciclagens` | Volume destinado à reciclagem e receita estimada |
@@ -117,10 +119,11 @@ erDiagram
 |---|---|---|
 | `registrar_leitura(chave, distancia_cm)` | Sensor | Valida a chave, grava a leitura, atualiza o nível, gera alertas e coleta automática |
 | `solicitar(local, tipo, galao, observacoes)` | Cliente | Pede entrega de galão ou coleta antecipada |
-| `cancelar_solicitacao(solicitacao)` | Cliente, Empresa | Cancela pedido pendente ou agendado |
+| `cancelar_solicitacao(solicitacao)` | Cliente, Empresa | Cancela pedido pendente ou agendado e registra quem cancelou (o cliente é avisado quando é a equipe) |
 | `agendar_solicitacao(solicitacao, data)` | Empresa | Define a data de atendimento |
 | `concluir_entrega(solicitacao, galao)` | Empresa | Instala um galão do estoque no local |
-| `concluir_coleta(solicitacao, galao_novo)` | Empresa | Faz a troca, transfere o sensor e registra a reciclagem |
+| `concluir_coleta(solicitacao, galao_novo, litros)` | Empresa | Faz a troca, transfere o sensor e registra a reciclagem; `litros` (opcional) corrige a estimativa do sensor |
+| `desfazer_coleta(solicitacao)` | Empresa | Desfaz uma troca concluída há até 30 minutos (galões, sensor, alertas, reciclagem e pedido) |
 | `liberar_galao(galao)` | Empresa | Devolve ao estoque um galão higienizado |
 | `gerar_chave_dispositivo(dispositivo)` | Empresa | Gera nova chave do sensor (exibida uma vez) |
 

@@ -109,9 +109,23 @@ assert.equal(r.status, 200, JSON.stringify(r.dados));
 assert.equal(r.dados.litros_coletados, 47.2);
 passo(`troca concluída: ${estoque[0].codigo} instalado, 47,2 L coletados`);
 
+r = await chamar('/rest/v1/rpc/desfazer_coleta', { token: empresa, method: 'POST', body: { solicitacao: coleta.id } });
+assert.equal(r.status, 200, JSON.stringify(r.dados));
+assert.equal(r.dados.status, 'agendada');
+r = await chamar('/rest/v1/reciclagens?select=id', { token: empresa });
+assert.equal(r.dados.length, 0);
+r = await chamar('/rest/v1/alertas?select=id&resolvido_em=is.null', { token: cliente });
+assert.equal(r.dados.length, 2);
+passo('desfazer troca volta pedido, alertas e reciclagem');
+
+r = await chamar('/rest/v1/rpc/concluir_coleta', { token: empresa, method: 'POST', body: { solicitacao: coleta.id, galao_novo: estoque[0].id, litros: 45.5 } });
+assert.equal(r.status, 200, JSON.stringify(r.dados));
+assert.equal(r.dados.litros_coletados, 45.5);
+passo('troca refeita com litros informados pela equipe (45,5 L)');
+
 r = await chamar('/rest/v1/reciclagens?select=litros,valor_total', { token: empresa });
-assert.equal(r.dados[0].valor_total, 94.4);
-passo('reciclagem registrada: R$ 94,40');
+assert.equal(r.dados[0].valor_total, 91);
+passo('reciclagem registrada: R$ 91,00');
 
 r = await chamar('/rest/v1/alertas?select=id&resolvido_em=is.null', { token: cliente });
 assert.equal(r.dados.length, 0);
@@ -121,6 +135,10 @@ r = await leitura(38);
 assert.equal(r.dados.galao, estoque[0].codigo);
 passo(`sensor transferido: próxima leitura vai para ${estoque[0].codigo}`);
 
+r = await chamar('/rest/v1/leituras?select=nivel_pct&order=criado_em', { token: cliente });
+assert.ok(r.dados.length >= 5, `cliente vê ${r.dados.length} leituras`);
+passo('histórico do local inclui leituras do galão anterior');
+
 // --- Cliente ----------------------------------------------------------------
 const local = (await chamar('/rest/v1/locais?select=id', { token: cliente })).dados[0];
 r = await chamar('/rest/v1/rpc/solicitar', { token: cliente, method: 'POST', body: { local: local.id, tipo: 'entrega', observacoes: 'Segundo galão para o salão de festas' } });
@@ -128,5 +146,12 @@ assert.equal(r.status, 200);
 r = await chamar('/rest/v1/rpc/solicitar', { token: cliente, method: 'POST', body: { local: local.id, tipo: 'entrega' } });
 assert.notEqual(r.status, 200);
 passo('cliente solicita galão; pedido duplicado em aberto é bloqueado');
+
+const entrega = (await chamar('/rest/v1/solicitacoes?select=id&tipo=eq.entrega&status=eq.pendente', { token: empresa })).dados[0];
+r = await chamar('/rest/v1/rpc/cancelar_solicitacao', { token: empresa, method: 'POST', body: { solicitacao: entrega.id } });
+assert.equal(r.status, 200);
+r = await chamar(`/rest/v1/solicitacoes?select=status,cancelado_por&id=eq.${entrega.id}`, { token: cliente });
+assert.deepEqual(r.dados[0], { status: 'cancelada', cancelado_por: 'empresa' });
+passo('cancelamento pela equipe fica visível ao cliente');
 
 console.log(`\n${ok} verificações passaram.`);
