@@ -50,6 +50,20 @@ cd app && cp .env.example .env.local && npm install && npm run dev
 
 Detalhes em [`app/README.md`](../app/README.md).
 
+### Publicação (Vercel)
+
+Cada push na `main` publica o app em https://coillect.vercel.app (pasta `app/`, variáveis
+`VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` configuradas no projeto da Vercel).
+No plano Hobby, a Vercel só publica commits cujo autor é a conta dona do projeto
+(`DarchLord`). Neste repositório o autor é configurado localmente:
+
+```bash
+git config --local user.name DarchLord
+git config --local user.email 134175050+DarchLord@users.noreply.github.com
+```
+
+Commits com outro e-mail aparecem como "Deployment was blocked" no GitHub.
+
 ## Cenário de apresentação
 
 ```bash
