@@ -3,7 +3,7 @@
 //
 //   node tools/simulador/simulador.mjs --chave <CHAVE> --distancia 15        uma leitura
 //   node tools/simulador/simulador.mjs --chave <CHAVE> --encher               despeja óleo aos poucos
-//        [--de 38] [--ate 5] [--passo 0.8] [--intervalo 3]
+//        [--de 38] [--ate 5] [--passo 0.8] [--intervalo 5]
 //
 // A chave também pode vir de DISPOSITIVO_CHAVE. A URL e a chave pública vêm do projeto ligado
 // (supabase/.temp) e do CLI, ou de SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY.
@@ -16,7 +16,7 @@ const { values: o } = parseArgs({
   options: {
     chave: { type: 'string' }, distancia: { type: 'string' }, encher: { type: 'boolean' },
     de: { type: 'string', default: '38' }, ate: { type: 'string', default: '5' },
-    passo: { type: 'string', default: '0.8' }, intervalo: { type: 'string', default: '3' },
+    passo: { type: 'string', default: '0.8' }, intervalo: { type: 'string', default: '5' },
   },
 });
 const chave = o.chave || process.env.DISPOSITIVO_CHAVE;

@@ -39,6 +39,11 @@ const senha = () => process.env.DEMO_SENHA || randomBytes(9).toString('base64url
 const hash = c => createHash('sha256').update(c).digest('hex');
 const t = Date.now(), MIN = 60e3, H = 3600e3, D = 86400e3;
 const iso = ms => new Date(ms).toISOString();
+// Galão da demonstração: bombona de 5 L com o ESP32-01 na tampa. Meça e informe:
+//   DEMO_VAZIO_CM = distância do sensor até o fundo com a bombona vazia
+//   DEMO_CHEIO_CM = distância do sensor até o óleo na altura considerada cheia (abaixo do ombro)
+const DEMO = { cap: 5, vazio: Number(process.env.DEMO_VAZIO_CM || 28), cheio: Number(process.env.DEMO_CHEIO_CM || 9) };
+const distDemo = nivel => Math.round((DEMO.vazio - nivel / 100 * (DEMO.vazio - DEMO.cheio)) * 10) / 10;
 const amanha9 = () => { const d = new Date(t + D); d.setHours(9, 0, 0, 0); return d.getTime(); };
 
 async function conta(email, nome, telefone) {
@@ -78,15 +83,15 @@ const [aurora, granja, ponto7, vila] = await inserir('locais', [
 // --- galões -------------------------------------------------------------------------
 const g = {};
 for (const linha of await inserir('galoes', [
-  { codigo: 'G-001', status: 'instalado', local_id: aurora.id, nivel_pct: 0, instalado_em: iso(t - 9 * D) },
-  { codigo: 'G-002', status: 'estoque' },
+  { codigo: 'G-001', status: 'instalado', local_id: aurora.id, nivel_pct: 0, instalado_em: iso(t - 9 * D), capacidade_litros: DEMO.cap, distancia_vazio_cm: DEMO.vazio, distancia_cheio_cm: DEMO.cheio },
+  { codigo: 'G-002', status: 'estoque', capacidade_litros: DEMO.cap, distancia_vazio_cm: DEMO.vazio, distancia_cheio_cm: DEMO.cheio },
   { codigo: 'G-003', status: 'instalado', local_id: ponto7.id, nivel_pct: 74.3, instalado_em: iso(t - 15 * D), ultima_leitura_em: iso(t - 3 * H) },
   { codigo: 'G-004', status: 'estoque' },
   { codigo: 'G-005', status: 'instalado', local_id: granja.id, nivel_pct: 91.4, instalado_em: iso(t - 21 * D), ultima_leitura_em: iso(t - 40e3) },
   { codigo: 'G-006', status: 'instalado', local_id: vila.id, nivel_pct: 18.6, instalado_em: iso(t - 4 * D), ultima_leitura_em: iso(t - 30e3) },
   { codigo: 'G-007', status: 'estoque' },
   { codigo: 'G-008', status: 'reciclagem' },
-].map(x => ({ capacidade_litros: 50, distancia_vazio_cm: 40, distancia_cheio_cm: 5, ...x })))) g[linha.codigo] = linha;
+].map(x => ({ capacidade_litros: 50, distancia_vazio_cm: 40, distancia_cheio_cm: 5, local_id: null, nivel_pct: 0, instalado_em: null, ultima_leitura_em: null, ...x })))) g[linha.codigo] = linha;
 
 // --- sensores (só a chave do ESP32-01, o sensor físico, é exibida) --------------------
 const chave01 = randomBytes(24).toString('hex');
@@ -103,7 +108,7 @@ for (const linha of await inserir('dispositivos', [
 const leituras = [];
 for (let k = 72; k >= 1; k--) {
   const nivel = Math.max(0, Math.round(((72 - k) / 72 * 58 + Math.sin(k) * 1.2) * 10) / 10);
-  leituras.push({ dispositivo_id: d['ESP32-01'].id, galao_id: g['G-001'].id, local_id: aurora.id, distancia_cm: Math.round((40 - nivel / 100 * 35) * 10) / 10, nivel_pct: nivel, litros: Math.round(nivel / 2 * 10) / 10, criado_em: iso(t - k * 3 * H) });
+  leituras.push({ dispositivo_id: d['ESP32-01'].id, galao_id: g['G-001'].id, local_id: aurora.id, distancia_cm: distDemo(nivel), nivel_pct: nivel, litros: Math.round(nivel * DEMO.cap / 10) / 10, criado_em: iso(t - k * 3 * H) });
 }
 for (const [disp, gal, loc, nivel, quando] of [['ESP32-02', 'G-005', granja, 91.4, t - 40e3], ['ESP32-03', 'G-003', ponto7, 74.3, t - 3 * H], ['ESP32-04', 'G-006', vila, 18.6, t - 30e3]]) {
   leituras.push({ dispositivo_id: d[disp].id, galao_id: g[gal].id, local_id: loc.id, distancia_cm: Math.round((40 - nivel / 100 * 35) * 10) / 10, nivel_pct: nivel, litros: nivel / 2, criado_em: iso(quando) });
@@ -126,8 +131,8 @@ await inserir('solicitacoes', [
   { local_id: vila.id, tipo: 'entrega', origem: 'cliente', status: 'pendente', observacoes: 'Segundo galão para o salão de festas.', criado_por: clientes.vila.id, criado_em: iso(t - 2 * H) },
 ]);
 const antigas = [
-  [aurora, 'G-002', 'G-001', 45.6, 10],
-  [aurora, 'G-004', 'G-002', 46.1, 34],
+  [aurora, 'G-002', 'G-001', 4.6, 10],
+  [aurora, 'G-001', 'G-002', 4.5, 34],
   [granja, 'G-007', 'G-005', 47.0, 22],
   [ponto7, 'G-008', 'G-003', 44.8, 16],
 ];
@@ -142,4 +147,4 @@ await inserir('mensagens', [{ local_id: ponto7.id, autor_id: clientes.ponto7.id,
 console.log(`Projeto:     ${url}`);
 console.log(`Empresa:     ${empresa.email}  senha: ${empresa.senha}`);
 for (const [nome, c] of Object.entries(clientes)) console.log(`Cliente ${nome.padEnd(7)} ${c.email}  senha: ${c.senha}`);
-console.log(`Dispositivo: ESP32-01 (galão G-001, Residencial Aurora)  chave: ${chave01}`);
+console.log(`Dispositivo: ESP32-01 (galão G-001, bombona de 5 L, vazio ${DEMO.vazio} cm, cheio ${DEMO.cheio} cm, Residencial Aurora)  chave: ${chave01}`);

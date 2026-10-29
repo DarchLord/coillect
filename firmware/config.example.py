@@ -1,0 +1,28 @@
+# Configuração do sensor cOillect. Copie para config.py (fora do Git) e preencha.
+
+# Wi-Fi com acesso à internet (na apresentação, o roteador do celular é o mais seguro).
+WIFI_SSID = "nome-da-rede"
+WIFI_SENHA = "senha-da-rede"
+
+# Nuvem. A chave "publishable" é pública e pode ficar no aparelho.
+SUPABASE_URL = "https://sshzfagqjzydgesrmiyf.supabase.co"
+SUPABASE_PUBLISHABLE_KEY = "sb_publishable_..."
+
+# Chave do dispositivo: gerada pela empresa no app (Sensores > Gerar chave). É secreta.
+CHAVE_DISPOSITIVO = "cole-aqui-a-chave-de-48-caracteres"
+
+# Pinos (iguais ao protótipo em ~/esp32-ultrasonic).
+PINO_TRIG = 5
+PINO_ECHO = 18
+PINO_LED = 23
+
+# Medição: mediana de AMOSTRAS leituras; envia uma vez a cada INTERVALO_S segundos.
+# Apresentação: 5 s. Uso normal: 60 s. O servidor ignora envios com menos de 4 s.
+AMOSTRAS = 7
+INTERVALO_S = 5
+
+# O LED acende (fixo) quando o nível informado pela nuvem chega a este valor.
+LED_ACENDE_EM = 90
+
+# Reinicia o ESP32 sozinho se o programa travar por mais de 2 minutos.
+USAR_WATCHDOG = True

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { rpc, supabase, mensagemDeErro } from '../lib/supabase.js';
 import { useDados } from '../lib/dados.jsx';
 import { D, H, brl, data, diaHora, diaMes, dois, endereco, f0, f1, linkMapa, linkTelefone, ms, numBR, r1, TIPOS_LOCAL } from '../lib/formato.js';
@@ -447,9 +447,25 @@ function Galoes({ abrir }) {
   );
 }
 
+// Última distância medida pelo sensor do galão; atualiza a cada nova leitura recebida.
+function useUltimaMedicao(galaoId) {
+  const { sensorDe } = useDados();
+  const contato = sensorDe(galaoId)?.ultimo_contato_em;
+  const [medicao, setMedicao] = useState(null);
+  useEffect(() => {
+    let ativo = true;
+    supabase.from('leituras').select('distancia_cm, criado_em').eq('galao_id', galaoId).order('criado_em', { ascending: false }).limit(1)
+      .then(({ data: ls }) => { if (ativo) setMedicao(ls?.[0] || null); });
+    return () => { ativo = false; };
+  }, [galaoId, contato]);
+  return medicao;
+}
+
 function Calibrar({ galao: g, onFechar }) {
-  const { recarregar } = useDados();
+  const { recarregar, sensorDe } = useDados();
+  const medicao = useUltimaMedicao(g.id);
   const [f, setF] = useState({ cap: f1(g.capacidade_litros), vazio: f1(g.distancia_vazio_cm), cheio: f1(g.distancia_cheio_cm), teste: '15,0' });
+  const usar = k => setF(x => ({ ...x, [k]: f1(medicao.distancia_cm), teste: f1(medicao.distancia_cm) }));
   const { erro, setErro, enviando, enviar } = useEnvio();
   const avisar = useToast();
   const v = numBR(f.vazio), c = numBR(f.cheio), m = numBR(f.teste), cap = numBR(f.cap);
@@ -467,7 +483,16 @@ function Calibrar({ galao: g, onFechar }) {
   };
   return (
     <Folha titulo={`Calibrar ${g.codigo}`} onFechar={onFechar}>
-      <p style={{ margin: 0 }}>Meça com o sensor na tampa: primeiro com o galão vazio, depois na altura que conta como cheio.</p>
+      <p style={{ margin: 0 }}>Com o sensor na tampa, meça primeiro com o galão vazio e depois com o óleo na altura que conta como cheio (abaixo do “ombro” do galão).</p>
+      {sensorDe(g.id) && (
+        <div className="resumo" aria-live="polite">
+          <div><span>Medição atual do sensor</span><span className="num"><b>{medicao ? `${f1(medicao.distancia_cm)} cm` : '—'}</b>{medicao && <> · <Rel t={medicao.criado_em} /></>}</span></div>
+          <div className="acoes" style={{ justifyContent: 'flex-end' }}>
+            <button type="button" className="btn secundario pequeno" disabled={!medicao} onClick={() => usar('vazio')}>Usar como vazio</button>
+            <button type="button" className="btn secundario pequeno" disabled={!medicao} onClick={() => usar('cheio')}>Usar como cheio</button>
+          </div>
+        </div>
+      )}
       <form className="form" onSubmit={salvar}>
         <div className="campo"><label htmlFor="cal-cap">Capacidade (L)</label><input id="cal-cap" required {...campo('cap')} /></div>
         <div className="duas">
