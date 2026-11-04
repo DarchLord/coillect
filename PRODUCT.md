@@ -84,7 +84,7 @@ troca acontecer antes de encher, e o sensor é reaproveitado no galão vazio a c
   (Residencial Aurora, Restaurante Sabor da Granja etc.) são fictícios e não devem ser
   apresentados como reais.
 - Dado de impacto usado no material original: 1 litro de óleo pode contaminar até 25 mil
-  litros de água (slides de jun/2025 em `~/Projects/cOillect`); citar a fonte no documento
+  litros de água (slides de jun/2025 em `~/Projects/FATEC/cOillect`); citar a fonte no documento
   acadêmico antes de usar como afirmação.
 - Protótipo navegável validado em `docs/prototipo/index.html`.
 
