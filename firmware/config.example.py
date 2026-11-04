@@ -11,7 +11,7 @@ SUPABASE_PUBLISHABLE_KEY = "sb_publishable_..."
 # Chave do dispositivo: gerada pela empresa no app (Sensores > Gerar chave). É secreta.
 CHAVE_DISPOSITIVO = "cole-aqui-a-chave-de-48-caracteres"
 
-# Pinos (iguais ao protótipo em ~/esp32-ultrasonic).
+# Pinos (iguais ao protótipo em ~/Projects/FATEC/cOillect/esp32-ultrasonic).
 PINO_TRIG = 5
 PINO_ECHO = 18
 PINO_LED = 23

@@ -1,4 +1,4 @@
-# Driver do sensor ultrassônico HC-SR04 (o mesmo do protótipo em ~/esp32-ultrasonic).
+# Driver do sensor ultrassônico HC-SR04 (o mesmo do protótipo em ~/Projects/FATEC/cOillect/esp32-ultrasonic).
 from machine import Pin, time_pulse_us
 import time
 
