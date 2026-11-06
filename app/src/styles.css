@@ -41,6 +41,7 @@
     --salvia: #151913; --superficie: #1F241D; --linha: #343D30;
     --galao: #262C23; --galao-borda: #6E7868;
     --folha-texto: #A9C765; --oleo-texto: #EDB540; --logo-oil: #8BA64B; --badge-texto: #151913; --destaque-fundo: #2A3420; --destaque-texto: #E8ECE3; --ferrugem-texto: #EC7447;
+    --mapa-filtro: invert(1) hue-rotate(180deg) brightness(.9) contrast(.85);
     color-scheme: dark;
   }
 }
@@ -52,6 +53,7 @@
   --salvia: #151913; --superficie: #1F241D; --linha: #343D30;
     --galao: #262C23; --galao-borda: #6E7868;
   --folha-texto: #A9C765; --oleo-texto: #EDB540; --logo-oil: #8BA64B; --badge-texto: #151913; --destaque-fundo: #2A3420; --destaque-texto: #E8ECE3; --ferrugem-texto: #EC7447;
+  --mapa-filtro: invert(1) hue-rotate(180deg) brightness(.9) contrast(.85);
   color-scheme: dark;
 }
 
@@ -86,6 +88,24 @@ h2.secao { margin: 6px 0 -4px; font: 700 17px/1.2 var(--display); }
 .tela .lead { margin: -8px 0 0; color: var(--texto-2); }
 
 .cartao { background: var(--superficie); border-radius: 20px; padding: 16px; border: 1px solid var(--linha); }
+
+/* mapa (OpenStreetMap/Leaflet): marcador = etiqueta com o nível, na cor da fase */
+.mapa { position: relative; isolation: isolate; border-radius: 20px; border: 1px solid var(--linha); overflow: hidden; background: var(--galao); }
+.mapa .leaflet-tile-pane { filter: var(--mapa-filtro, none); }
+.mapa .leaflet-control-attribution, .mapa .leaflet-bar a { background: var(--superficie); color: var(--texto-2); }
+.mapa .leaflet-control-attribution a { color: var(--folha-texto); }
+.pino-mapa { background: none; border: 0; }
+.pino { --cor: var(--texto-2); position: absolute; transform: translate(-50%, calc(-100% - 7px)); padding: 3px 9px; border-radius: 999px; border: 2px solid var(--superficie);
+  background: var(--cor); color: var(--badge-texto); font: 600 13px/1.2 var(--mono); white-space: nowrap; box-shadow: 0 1px 5px rgb(0 0 0 / .35); }
+.pino::after { content: ''; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); border: 6px solid transparent; border-top-color: var(--cor); }
+.pino.ok { --cor: var(--folha); }
+.pino.atencao { --cor: var(--oleo); color: #1E231D; }
+.pino.coleta { --cor: var(--ferrugem); }
+.leaflet-interactive .pino, .pino-mapa.leaflet-interactive .pino { cursor: pointer; }
+.pino-mapa:focus-visible { outline: none; }
+.pino-mapa:focus-visible .pino { outline: 3px solid var(--grafite); outline-offset: 2px; }
+.mapa-legenda { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 13px; color: var(--texto-2); }
+.mapa-legenda span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--cor); }
 .cartao-galao { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; }
 .cartao-galao svg { width: 150px; height: auto; display: block; }
 .medida .pct { font: 800 64px/.9 var(--display); letter-spacing: -.04em; display: flex; align-items: flex-start; }

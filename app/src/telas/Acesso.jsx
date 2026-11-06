@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { supabase, mensagemDeErro } from '../lib/supabase.js';
 import { TIPOS_LOCAL } from '../lib/formato.js';
+import { coordenadasDe } from '../lib/geo.js';
 import { Erro, Folha, Marca, useEnvio, useToast } from '../componentes.jsx';
 
 export function Entrar({ onCriarConta }) {
@@ -119,8 +120,12 @@ export function NovoLocal({ usuarioId, onCriado, onSair }) {
   const salvar = e => {
     e.preventDefault();
     enviar(async () => {
-      const { error } = await supabase.from('locais').insert({ ...f, uf: f.uf.trim().toUpperCase().slice(0, 2), cliente_id: usuarioId });
+      const novo = { ...f, uf: f.uf.trim().toUpperCase().slice(0, 2), cliente_id: usuarioId };
+      const { data, error } = await supabase.from('locais').insert(novo).select('id').single();
       if (error) throw new Error(mensagemDeErro(error));
+      // Coordenadas para o mapa: à parte, para uma falha aqui não impedir o cadastro.
+      const coord = await coordenadasDe(novo);
+      if (coord) await supabase.from('locais').update(coord).eq('id', data.id);
       await onCriado();
     });
   };

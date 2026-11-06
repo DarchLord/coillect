@@ -61,7 +61,7 @@ const [local] = await rest('locais', {
   method: 'POST',
   body: JSON.stringify({
     cliente_id: clienteId, tipo: 'condominio', nome: 'Residencial Aurora',
-    cep: '06700-000', logradouro: 'Rua das Palmeiras', numero: '120', bairro: 'Centro', cidade: 'Cotia', uf: 'SP',
+    cep: '06700-000', logradouro: 'Rua das Palmeiras', numero: '120', bairro: 'Centro', cidade: 'Cotia', uf: 'SP', latitude: -23.611472, longitude: -46.930047,
   }),
 });
 

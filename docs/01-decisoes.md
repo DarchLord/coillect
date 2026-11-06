@@ -56,3 +56,12 @@ retirado do galão cheio e instalado no vazio.
 
 **Motivos:** o sensor é o item de maior custo e é reutilizável; permite demonstrar o
 ciclo completo com um único ESP32.
+
+## D8 — Mapa com OpenStreetMap
+
+**Decisão:** o mapa dos locais usa OpenStreetMap com a biblioteca Leaflet; as coordenadas
+de cada local vêm do endereço, pelo serviço Nominatim, no momento do cadastro.
+
+**Motivos:** gratuito e sem chave de API. O Google Maps exige projeto no Google Cloud com
+faturamento ativo (cartão de crédito), mesmo dentro da cota gratuita. A empresa vê todos os
+locais com a cor do nível (verde, âmbar, vermelho); o cliente vê só o próprio local.

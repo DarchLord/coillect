@@ -5,6 +5,7 @@ import { D, H, brl, data, diaHora, diaMes, dois, endereco, f0, f1, linkMapa, lin
 import { aberto, conectado, faseDe, litrosDe, semSinal } from '../lib/regras.js';
 import { Barra, ChipFase, ChipStatus, Erro, Folha, Galao, Icone, Logo, Rel, useEnvio, useToast } from '../componentes.jsx';
 import { CancelarPedido, tituloPedido } from './Comuns.jsx';
+import { Mapa } from '../mapa.jsx';
 
 // ------------------------------------------------------------------ utilidades da empresa
 function useEmpresa() {
@@ -72,6 +73,7 @@ function Painel({ abrir }) {
         </div>
       )}
       {naoLidas.length > 0 && <Mensagens lista={naoLidas} />}
+      <MapaLocais abrir={abrir} />
       <div className="so-celular" style={{ display: 'grid', gap: 12 }}>
         <h2 className="secao">Galões por nível</h2>
         <div className="lista">{inst.map(g => (
@@ -87,6 +89,37 @@ function Painel({ abrir }) {
         <section><Fila abrir={abrir} /></section>
       </div></div>
     </>
+  );
+}
+
+// Um marcador por local com coordenadas, com o nível do galão mais cheio instalado nele.
+function MapaLocais({ abrir }) {
+  const { locais, galoes, cfg, velho } = useEmpresa();
+  const pontos = locais.filter(l => l.latitude != null).map(l => {
+    const g = galoes.filter(x => x.local_id === l.id && x.status === 'instalado').sort((a, b) => b.nivel_pct - a.nivel_pct)[0];
+    if (!g) return { id: l.id, lat: Number(l.latitude), lng: Number(l.longitude), rotulo: 'sem galão', titulo: `${l.nome}: sem galão instalado`, fase: 'neutro' };
+    const fase = velho(g) ? 'neutro' : faseDe(g.nivel_pct, cfg);
+    return {
+      id: l.id, lat: Number(l.latitude), lng: Number(l.longitude), fase,
+      rotulo: `${f0(g.nivel_pct)}%`,
+      titulo: `${l.nome}, galão ${g.codigo}: ${f0(g.nivel_pct)}%${fase === 'neutro' ? ', sem sinal' : ''}`,
+      onClick: () => abrir('galao', { galaoId: g.id }),
+    };
+  });
+  if (!pontos.length) return null;
+  return (
+    <section style={{ display: 'grid', gap: 10 }}>
+      <h2 className="secao">Mapa dos locais</h2>
+      <div>
+        <Mapa pontos={pontos} altura={340} rotulo="Mapa dos locais com o nível de cada galão" />
+        <div className="mapa-legenda" aria-hidden="true">
+          <span style={{ '--cor': 'var(--folha)' }}>abaixo de {cfg.limite_atencao}%</span>
+          <span style={{ '--cor': 'var(--oleo)' }}>atenção</span>
+          <span style={{ '--cor': 'var(--ferrugem)' }}>{cfg.limite_coleta}% ou mais</span>
+          <span style={{ '--cor': 'var(--texto-2)' }}>sem sinal ou sem galão</span>
+        </div>
+      </div>
+    </section>
   );
 }
 

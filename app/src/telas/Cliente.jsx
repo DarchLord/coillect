@@ -2,9 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { rpc, supabase } from '../lib/supabase.js';
 import { useDados } from '../lib/dados.jsx';
 import { D, data, diaHora, endereco, f0, f1, ms, r1, TIPOS_LOCAL } from '../lib/formato.js';
-import { aberto, faseDe, litrosDe } from '../lib/regras.js';
+import { aberto, faseDe, litrosDe, semSinal } from '../lib/regras.js';
 import { ChipGalaoCliente, ChipStatus, Erro, Folha, Galao, Gota, Icone, Rastreio, Rel, useEnvio, useToast } from '../componentes.jsx';
 import { CancelarPedido, FalarComEquipe, tituloPedido } from './Comuns.jsx';
+import { Mapa } from '../mapa.jsx';
 
 // Avisos de cancelamento já vistos ficam só neste aparelho.
 const VISTOS = 'coillect-cancelamentos-vistos';
@@ -70,6 +71,7 @@ function Inicio({ local }) {
         );
       })}
       {meus.length > 0 && (entrega ? <Rastreio pedido={entrega} cfg={cfg} /> : <p className="centro"><button className="link" onClick={() => setFolha({ tipo: 'pedir-galao' })}>Pedir mais um galão</button></p>)}
+      <MapaDoLocal local={local} galoes={meus} />
       <div className="dica"><Gota /><span>Despeje o óleo já frio e coado, pelo funil. Não misture água, detergente ou restos de comida.</span></div>
 
       {folha?.tipo === 'avisos' && <Avisos avisos={avisos} onFechar={() => setFolha(null)} />}
@@ -77,6 +79,22 @@ function Inicio({ local }) {
       {folha?.tipo === 'antecipar' && <Antecipar local={local} galao={folha.galao} onFechar={() => setFolha(null)} recarregar={recarregar} />}
       {folha?.tipo === 'ajuda' && <FalarComEquipe localId={local.id} onFechar={() => setFolha(null)} />}
     </>
+  );
+}
+
+function MapaDoLocal({ local, galoes }) {
+  const { cfg, sensorDe } = useDados();
+  if (local.latitude == null) return null;
+  const g = [...galoes].sort((a, b) => b.nivel_pct - a.nivel_pct)[0];
+  const fase = !g || semSinal(sensorDe(g.id)) ? 'neutro' : faseDe(g.nivel_pct, cfg);
+  const rotulo = g ? `${f0(g.nivel_pct)}%` : local.nome;
+  const pontos = [{ id: local.id, lat: Number(local.latitude), lng: Number(local.longitude), fase, rotulo, titulo: `${local.nome}${g ? `: ${rotulo}` : ''}` }];
+  return (
+    <section style={{ display: 'grid', gap: 8 }}>
+      <h2 className="secao">Seu local no mapa</h2>
+      <Mapa pontos={pontos} altura={200} rotulo={`Mapa de ${local.nome}`} />
+      <span className="meta">{endereco(local)}</span>
+    </section>
   );
 }
 

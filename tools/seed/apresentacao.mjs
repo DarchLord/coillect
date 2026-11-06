@@ -74,10 +74,10 @@ const clientes = {
 
 // --- locais -----------------------------------------------------------------------
 const [aurora, granja, ponto7, vila] = await inserir('locais', [
-  { cliente_id: clientes.aurora.id, tipo: 'condominio', nome: 'Residencial Aurora', cep: '06700-000', logradouro: 'Rua das Palmeiras', numero: '120', bairro: 'Centro', cidade: 'Cotia', uf: 'SP', criado_em: iso(t - 40 * D) },
-  { cliente_id: clientes.granja.id, tipo: 'restaurante', nome: 'Restaurante Sabor da Granja', cep: '06705-000', logradouro: 'Estrada da Roselândia', numero: '890', bairro: 'Roselândia', cidade: 'Cotia', uf: 'SP', criado_em: iso(t - 30 * D) },
-  { cliente_id: clientes.ponto7.id, tipo: 'lanchonete', nome: 'Lanchonete Ponto 7', cep: '06710-000', logradouro: 'Av. Antônio Mathias de Camargo', numero: '455', bairro: 'Centro', cidade: 'Cotia', uf: 'SP', criado_em: iso(t - 20 * D) },
-  { cliente_id: clientes.vila.id, tipo: 'condominio', nome: 'Condomínio Vila Verde', cep: '06709-015', logradouro: 'Rua Jorge Caixe', numero: '77', bairro: 'Granja Viana', cidade: 'Cotia', uf: 'SP', criado_em: iso(t - 10 * D) },
+  { cliente_id: clientes.aurora.id, tipo: 'condominio', nome: 'Residencial Aurora', cep: '06700-000', logradouro: 'Rua das Palmeiras', numero: '120', bairro: 'Centro', cidade: 'Cotia', uf: 'SP', latitude: -23.611472, longitude: -46.930047, criado_em: iso(t - 40 * D) },
+  { cliente_id: clientes.granja.id, tipo: 'restaurante', nome: 'Restaurante Sabor da Granja', cep: '06705-000', logradouro: 'Estrada da Roselândia', numero: '890', bairro: 'Roselândia', cidade: 'Cotia', uf: 'SP', latitude: -23.595419, longitude: -46.921320, criado_em: iso(t - 30 * D) },
+  { cliente_id: clientes.ponto7.id, tipo: 'lanchonete', nome: 'Lanchonete Ponto 7', cep: '06717-250', logradouro: 'Rua Etelvina', numero: '455', bairro: 'Vila Mont Serrat', cidade: 'Cotia', uf: 'SP', latitude: -23.604275, longitude: -46.919500, criado_em: iso(t - 20 * D) },
+  { cliente_id: clientes.vila.id, tipo: 'condominio', nome: 'Condomínio Vila Verde', cep: '06709-015', logradouro: 'Rua Jorge Caixe', numero: '77', bairro: 'Granja Viana', cidade: 'Cotia', uf: 'SP', latitude: -23.603055, longitude: -46.908999, criado_em: iso(t - 10 * D) },
 ]);
 
 // --- galões -------------------------------------------------------------------------

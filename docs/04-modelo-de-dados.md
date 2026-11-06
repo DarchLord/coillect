@@ -33,6 +33,8 @@ erDiagram
     text logradouro
     text cidade
     char uf
+    numeric latitude "mapa (OpenStreetMap)"
+    numeric longitude
   }
   GALOES {
     uuid id PK
@@ -104,7 +106,7 @@ erDiagram
 | Tabela | Finalidade |
 |---|---|
 | `perfis` | Dados do usuário e seu papel; criado automaticamente no cadastro |
-| `locais` | Condomínio ou estabelecimento do cliente, com endereço |
+| `locais` | Condomínio ou estabelecimento do cliente, com endereço e coordenadas para o mapa (preenchidas no cadastro pelo Nominatim/OpenStreetMap) |
 | `galoes` | Galão físico, calibração do sensor, status e último nível |
 | `dispositivos` | Sensor ESP32; guarda apenas o hash SHA-256 da chave |
 | `leituras` | Histórico de medições (distância, nível, litros), com o local, para o histórico atravessar as trocas |
