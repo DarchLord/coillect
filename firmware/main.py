@@ -103,9 +103,12 @@ def ciclo():
 
 print("cOillect: sensor iniciado, envio a cada", config.INTERVALO_S, "s")
 while True:
+    inicio = time.ticks_ms()
     alimentar()
     try:
         ciclo()
     except Exception as erro:
         print("Erro inesperado:", erro)
-    time.sleep(config.INTERVALO_S)
+    # O intervalo conta do início do ciclo: o tempo de medir e enviar sai da espera.
+    resta = config.INTERVALO_S * 1000 - time.ticks_diff(time.ticks_ms(), inicio)
+    time.sleep_ms(max(resta, 0))

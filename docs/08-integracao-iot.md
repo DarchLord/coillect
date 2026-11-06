@@ -89,7 +89,7 @@ Roteiro de teste:
 
 | # | Ação | Esperado |
 |---|---|---|
-| 1 | Ligar o ESP32 com a bombona vazia | Monitor mostra leituras a cada ~5 s, nível ~0% |
+| 1 | Ligar o ESP32 com a bombona vazia | Monitor mostra leituras a cada ~3 s, nível ~0% |
 | 2 | Abrir o app como síndico (`sindico@coillect.test`) | Galão G-001 com o nível atual, “Atualizado agora” |
 | 3 | Despejar até passar de 70% | Na 2ª leitura acima de 70%: aviso âmbar no app |
 | 4 | Despejar até passar de 90% | Na 2ª leitura acima de 90%: troca pedida, LED do ESP32 aceso fixo |
@@ -114,7 +114,7 @@ Rede: use o roteador do celular. Se nem isso funcionar, o vídeo gravado da demo
 | `Sensor: sem eco estável` | Sensor torto, boca estreita, fio solto | Alinhar com a boca; conferir TRIG/ECHO com multímetro |
 | Nível pula muito | Eco na parede do ombro | Baixar a marca de cheio; furar a tampa alinhada aos transdutores |
 | `Chave do dispositivo inválida` | Chave regenerada ou cenário recriado | Copiar a chave atual para o `config.py` e regravar |
-| `ignorada (intervalo mínimo)` | `INTERVALO_S` abaixo de 4 | Usar 5 s ou mais |
+| `ignorada (intervalo mínimo)` | `INTERVALO_S` abaixo do `intervalo_minimo_s` do servidor (1 s) | Usar 3 s ou mais |
 | `Wi-Fi: sem conexão` | Rede 5 GHz ou senha errada | O ESP32 só conecta em 2,4 GHz |
 | App mostra “sem sinal” | Mais de 10 min sem leitura | Conferir energia e Wi-Fi do ESP32 |
 | Nada muda no app | Sensor vinculado a outro galão | App: Sensores > ESP32-01 > Mudar de galão |

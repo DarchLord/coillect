@@ -28,7 +28,7 @@ regravar o ESP32.
 
 | Regra | Efeito para o firmware |
 |---|---|
-| **Intervalo mínimo** de 4 s entre leituras do mesmo sensor (ajustável em `configuracoes.intervalo_minimo_s`) | Leituras mais próximas voltam com `"ignorada": true` e não são gravadas. Envie a cada 5 s ou mais. |
+| **Intervalo mínimo** de 1 s entre leituras do mesmo sensor (`configuracoes.intervalo_minimo_s`; o padrão do banco é 4 s, reduzido para 1 s em 06/11 porque o tempo de cada envio HTTPS varia de 0,5 a 2,5 s) | Leituras mais próximas voltam com `"ignorada": true` e não são gravadas. Envie a cada 3 s ou mais. |
 | **Faixa** de 0 a 400 cm | Fora dela: HTTP 400. O firmware deve descartar amostras sem eco ou fora da faixa. |
 | **Confirmação**: alertas (70% e 90%) e troca automática só disparam na **2ª leitura seguida** acima do limite | Uma leitura falsa isolada não pede troca. A resposta traz `"aguardando_confirmacao": true` quando a 1ª leitura passa do limite. |
 | **Último contato**: o app considera o sensor "sem sinal" após 10 min sem leitura | Mantenha o intervalo bem abaixo de 10 min. |
@@ -49,7 +49,7 @@ regravar o ESP32.
 
 - **Filtrar ruído:** 7 medições seguidas (60 ms entre elas), descartar as sem eco ou fora de
   2–400 cm e enviar a **mediana**; se a maioria falhar, não enviar.
-- **Intervalo:** 5 s na apresentação; 60 s em uso normal.
+- **Intervalo:** 3 s na apresentação; 60 s em uso normal. Conte do início de cada ciclo.
 - **Conexão:** reconectar ao Wi-Fi se cair; timeout de 10 s na requisição; watchdog para
   reiniciar se travar.
 - **LED:** pisca a cada medição; fica aceso fixo quando a nuvem informar nível ≥ 90% (alerta físico no galão).
