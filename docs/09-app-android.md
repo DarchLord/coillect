@@ -14,11 +14,13 @@ com o site: só é preciso gerar um APK novo para mudar nome, ícone, cores ou v
 
 ## Instalar no celular
 
-1. Copie `app-release-signed.apk` para o celular (cabo USB, Google Drive, WhatsApp…).
+1. Baixe o APK da [última release](https://github.com/DarchLord/coillect/releases/latest)
+   (enquanto o repositório for privado, é preciso estar logado no GitHub no celular).
 2. Abra o arquivo e permita **instalar apps desta fonte** quando o Android pedir.
-3. O ícone **cOillect** aparece na gaveta de apps.
+3. O ícone **cOillect** aparece na gaveta de apps. Versões novas instalam por cima.
 
-Com o celular ligado por USB e a depuração ativada: `adb install -r app-release-signed.apk`.
+Com o celular ligado por USB e a depuração ativada:
+`~/.local/share/android-sdk/platform-tools/adb install -r cOillect-<versão>.apk`.
 
 ## Barra do navegador e `assetlinks.json`
 
@@ -27,24 +29,26 @@ O Android só abre o app sem a barra de endereço se o site declarar o certifica
 (publicado em `https://coillect.vercel.app/.well-known/assetlinks.json`). Se a chave de
 assinatura mudar, a impressão digital SHA-256 desse arquivo precisa mudar junto.
 
-## Gerar uma versão nova
+## Publicar uma versão nova
 
-O projeto Android fica **fora do repositório**, em `~/Projects/FATEC/cOillect/coillect-android`,
-junto com a chave de assinatura (`assinatura/`). A chave **não pode ser perdida**: um APK
-assinado com outra chave não instala por cima do anterior.
+Mudanças nas telas e regras do app **não precisam de APK novo**: chegam sozinhas pelo site.
+Gere um APK novo só para mudar nome, ícone, cores ou a versão exibida.
+
+```bash
+tools/publicar-apk.sh 1.0.1              # gera, assina, confere e cria a release v1.0.1
+tools/publicar-apk.sh 1.0.1 --so-gerar   # só gera o APK, sem publicar
+```
+
+O script lê o nome, os ícones e as cores do manifesto do PWA publicado, aplica as
+configurações de [`tools/android/twa-manifest.cjs`](../tools/android/twa-manifest.cjs)
+(pacote, nome, Android mínimo) e aumenta sozinho o código da versão, que o Android exige
+que só cresça.
+
+O projeto Android gerado e a chave de assinatura ficam **fora do repositório**, em
+`~/Projects/FATEC/cOillect/coillect-android` (`assinatura/coillect.keystore` e a senha em
+`assinatura/SENHA.txt`). A chave **não pode ser perdida**: um APK assinado com outra chave
+não instala por cima do anterior. Guarde uma cópia da pasta `assinatura/` fora do notebook.
 
 Ambiente (sem sudo): Java 17 pelo `mise` (`java@temurin-17.0.21+9`), Android SDK em
 `~/.local/share/android-sdk` (build-tools 36.1.0, platform android-36) e Bubblewrap em
 `~/.local/share/bubblewrap`, configurado em `~/.bubblewrap/config.json`.
-
-```bash
-cd ~/Projects/FATEC/cOillect/coillect-android
-# 1. ajuste versão/nome em gerar-manifesto.cjs (appVersionCode sempre maior que o anterior)
-node gerar-manifesto.cjs
-BW=~/.local/share/bubblewrap/node_modules/.bin/bubblewrap
-$BW update --skipVersionUpgrade
-# 2. senha em assinatura/SENHA.txt
-BUBBLEWRAP_KEYSTORE_PASSWORD=... BUBBLEWRAP_KEY_PASSWORD=... $BW build --skipPwaValidation
-```
-
-Saída: `app-release-signed.apk` (instalação direta) e `app-release-bundle.aab` (Google Play).
