@@ -1,0 +1,24 @@
+# Backup diário do banco (Supabase) para o Azure Blob Storage e arquivo de
+# telemetria na Azure Table Storage. Ver tools/backup-azure.mjs e infra/azure.
+name: Backup no Azure
+
+on:
+  schedule:
+    - cron: '30 6 * * *'   # todo dia, 03:30 em Brasília
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exportar para o Azure
+        env:
+          SUPABASE_URL: https://sshzfagqjzydgesrmiyf.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          AZURE_STORAGE_ACCOUNT: coillectst
+          AZURE_STORAGE_SAS: ${{ secrets.AZURE_STORAGE_SAS }}
+        run: node tools/backup-azure.mjs

@@ -1,0 +1,52 @@
+${jsonencode({
+  lenses = {
+    "0" = {
+      order = 0
+      parts = merge(
+        {
+          "0" = {
+            position = { x = 0, y = 0, colSpan = 12, rowSpan = 2 }
+            metadata = {
+              type   = "Extension/HubsExtension/PartType/MarkdownPart"
+              inputs = []
+              settings = { content = { settings = {
+                title    = "cOillect – Monitoramento"
+                subtitle = "Disponibilidade do app, Storage (backups e telemetria)"
+                content  = "Testes de disponibilidade a cada 5 min (São Paulo, Virgínia e Amsterdã) nos endereços Vercel e Azure. Backups diários no Blob `backups`; histórico de leituras na Table `leituras`."
+              } } }
+            }
+          }
+        },
+        { for i, g in [
+          { x = 0, y = 2, t = "Disponibilidade do app (Vercel e Azure)", id = ai_id, ns = "microsoft.insights/components", m = "availabilityResults/availabilityPercentage", a = 4 },
+          { x = 6, y = 2, t = "Tempo de resposta dos testes (ms)", id = ai_id, ns = "microsoft.insights/components", m = "availabilityResults/duration", a = 4 },
+          { x = 0, y = 6, t = "Transações no Storage", id = storage_id, ns = "microsoft.storage/storageaccounts", m = "Transactions", a = 1 },
+          { x = 6, y = 6, t = "Disponibilidade do Storage (%)", id = storage_id, ns = "microsoft.storage/storageaccounts", m = "Availability", a = 4 },
+          { x = 0, y = 10, t = "Arquivos de backup (Blob)", id = "${storage_id}/blobServices/default", ns = "microsoft.storage/storageaccounts/blobservices", m = "BlobCount", a = 4 },
+          { x = 6, y = 10, t = "Leituras arquivadas (Table)", id = "${storage_id}/tableServices/default", ns = "microsoft.storage/storageaccounts/tableservices", m = "TableEntityCount", a = 4 },
+          ] : tostring(i + 1) => {
+          position = { x = g.x, y = g.y, colSpan = 6, rowSpan = 4 }
+          metadata = {
+            type   = "Extension/HubsExtension/PartType/MonitorChartPart"
+            inputs = [{ name = "options", isOptional = true }, { name = "sharedTimeRange", isOptional = true }]
+            settings = { content = { options = { chart = {
+              title         = g.t
+              titleKind     = 2
+              visualization = { chartType = 2 }
+              metrics = [{
+                resourceMetadata    = { id = g.id }
+                name                = g.m
+                namespace           = g.ns
+                aggregationType     = g.a
+                metricVisualization = { displayName = g.t }
+              }]
+            } } } }
+          }
+        } }
+      )
+    }
+  }
+  metadata = { model = {
+    timeRange = { value = { relative = { duration = 24, timeUnit = 1 } }, type = "MsPortalFx.Composition.Configuration.ValueTypes.TimeRange" }
+  } }
+})}
