@@ -22,8 +22,11 @@ PINO_LED = 23
 AMOSTRAS = 7
 INTERVALO_S = 3
 
-# O LED pisca a cada medição e fica aceso fixo quando o nível informado pela nuvem chega a este valor.
+# O LED pisca a cada medição e fica aceso fixo quando o nível informado pela nuvem chega a
+# LED_ACENDE_EM. Depois disso continua fixo mesmo se o nível oscilar, e só volta a piscar na
+# troca (o sensor passa a outro galão) ou se o nível cair abaixo de LED_APAGA_ABAIXO.
 LED_ACENDE_EM = 90
+LED_APAGA_ABAIXO = 10
 
 # Reinicia o ESP32 sozinho se o programa travar por mais de 2 minutos.
 USAR_WATCHDOG = True

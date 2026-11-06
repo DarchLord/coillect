@@ -52,7 +52,7 @@ regravar o ESP32.
 - **Intervalo:** 3 s na apresentação; 60 s em uso normal. Conte do início de cada ciclo.
 - **Conexão:** reconectar ao Wi-Fi se cair; timeout de 10 s na requisição; watchdog para
   reiniciar se travar.
-- **LED:** pisca a cada medição; fica aceso fixo quando a nuvem informar nível ≥ 90% (alerta físico no galão).
+- **LED:** pisca a cada medição; ao chegar a 90% fica aceso fixo (alerta físico no galão) e continua fixo mesmo se o nível oscilar, até a troca (o sensor passa a outro galão) ou o nível cair abaixo de 10%.
 - **Configuração** em `config.py`, fora do Git: Wi-Fi, URL, `apikey`, chave do dispositivo.
 
 ## Exemplo (MicroPython)

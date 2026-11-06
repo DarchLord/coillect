@@ -17,7 +17,20 @@ sensor = HCSR04(config.PINO_TRIG, config.PINO_ECHO)
 led = Pin(config.PINO_LED, Pin.OUT, value=0)
 wlan = network.WLAN(network.STA_IF)
 cao = WDT(timeout=120000) if config.USAR_WATCHDOG else None
-cheio = False  # nível da nuvem >= LED_ACENDE_EM: LED fixo em vez de piscar
+LED_APAGA_ABAIXO = getattr(config, "LED_APAGA_ABAIXO", 10)
+cheio = False  # travado em LED fixo desde que o nível chegou a LED_ACENDE_EM
+galao_cheio = None
+
+
+def atualizar_cheio(galao, nivel, aguardando=False):
+    """Trava o LED fixo ao chegar a LED_ACENDE_EM; destrava só na troca ou no esvaziamento.
+    Só trava com o nível confirmado pela nuvem (2ª leitura seguida), para um eco falso não prender o LED."""
+    global cheio, galao_cheio
+    if nivel >= config.LED_ACENDE_EM and not aguardando:
+        cheio, galao_cheio = True, galao
+    elif cheio and (galao != galao_cheio or nivel < LED_APAGA_ABAIXO):
+        cheio, galao_cheio = False, None
+    return cheio
 
 
 def alimentar():
@@ -66,7 +79,6 @@ def enviar(distancia_cm):
 
 
 def ciclo():
-    global cheio
     if not cheio:
         led.value(1)  # pisca enquanto mede
     d = medir()
@@ -87,8 +99,7 @@ def ciclo():
         print("%.1f cm: ignorada (intervalo mínimo de %s s)" % (d, resposta.get("intervalo_minimo_s")))
     elif status == 200 and resposta.get("vinculado"):
         nivel = resposta["nivel_pct"]
-        cheio = nivel >= config.LED_ACENDE_EM
-        led.value(1 if cheio else 0)
+        led.value(1 if atualizar_cheio(resposta["galao"], nivel, resposta.get("aguardando_confirmacao")) else 0)
         print("%.1f cm: %s em %s%% (%s L)" % (d, resposta["galao"], nivel, resposta["litros"]))
     elif status == 200:
         print("%.1f cm: sensor sem galão vinculado (vincule no app, em Sensores)" % d)
