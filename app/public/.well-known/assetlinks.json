@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.coillect",
+      "sha256_cert_fingerprints": ["C6:47:8B:DE:AD:FD:06:D8:99:A8:A7:DD:54:2F:C6:21:F0:FC:A1:C8:84:DA:50:EE:BD:E8:67:FF:95:56:FA:19"]
+    }
+  }
+]

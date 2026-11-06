@@ -53,11 +53,12 @@ ESP32 + HC-SR04 ──HTTPS──▶ Supabase API (rpc/registrar_leitura)
 - [Contrato do sensor IoT](docs/06-contrato-iot.md)
 - [Ambiente e testes](docs/07-ambiente-e-testes.md)
 - [Integração do sensor (montagem, calibração, testes)](docs/08-integracao-iot.md)
+- [App Android (APK)](docs/09-app-android.md)
 - [Protótipo navegável](docs/prototipo/index.html) — abra o arquivo no navegador
 
 ## Acesse
 
-- **App publicado:** https://coillect.vercel.app (instalável no celular: "Adicionar à tela inicial")
+- **App publicado:** https://coillect.vercel.app (instalável no celular: "Adicionar à tela inicial" ou pelo [APK Android](docs/09-app-android.md))
 - **Protótipo navegável:** [`docs/prototipo/index.html`](docs/prototipo/index.html)
 
 ## Status
