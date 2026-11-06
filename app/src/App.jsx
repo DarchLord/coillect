@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from './lib/supabase.js';
 import { DadosProvider, useDados } from './lib/dados.jsx';
-import { Icone, Logo, ToastProvider } from './componentes.jsx';
+import { Icone, Logo, Marca, ToastProvider } from './componentes.jsx';
 import { CriarConta, Entrar, NovaSenha, NovoLocal } from './telas/Acesso.jsx';
 import { Cliente } from './telas/Cliente.jsx';
 import { Empresa } from './telas/Empresa.jsx';
@@ -12,11 +12,35 @@ const NAV = {
   empresa: [['painel', 'Painel'], ['pedidos', 'Pedidos'], ['galoes', 'Galões'], ['sensores', 'Sensores'], ['ajustes', 'Ajustes']],
 };
 
+// Abertura: o logo entra com uma animação curta e some quando o app já sabe se há sessão,
+// nunca antes de SPLASH_MS desde o carregamento da página.
+const REDUZ_MOVIMENTO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SPLASH_MS = REDUZ_MOVIMENTO ? 500 : 1500, SPLASH_SAIDA_MS = 400;
+
+function Splash({ saindo }) {
+  return (
+    <div className={`splash${saindo ? ' saindo' : ''}`} aria-hidden="true">
+      <div className="splash-halo" />
+      <div className="splash-logo"><Marca altura={120} /></div>
+    </div>
+  );
+}
+
 export default function App() {
   const [sessao, setSessao] = useState(undefined);
   const [perfil, setPerfil] = useState(null);
   const [recuperando, setRecuperando] = useState(false);
   const [cadastro, setCadastro] = useState(false);
+  const [splash, setSplash] = useState('ativa'); // 'ativa' → 'saindo' → null
+  const sessaoConhecida = sessao !== undefined;
+
+  useEffect(() => {
+    if (!sessaoConhecida) return;
+    const resta = Math.max(0, SPLASH_MS - performance.now());
+    const t1 = setTimeout(() => setSplash('saindo'), resta);
+    const t2 = setTimeout(() => setSplash(null), resta + SPLASH_SAIDA_MS);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, [sessaoConhecida]);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSessao(data.session));
@@ -42,7 +66,7 @@ export default function App() {
   else if (!perfil) conteudo = <Carregando />;
   else conteudo = <DadosProvider sessao={sessao} perfil={perfil}><Area /></DadosProvider>;
 
-  return <ToastProvider><div className="app">{conteudo}</div></ToastProvider>;
+  return <ToastProvider><div className="app">{conteudo}{splash && <Splash saindo={splash === 'saindo'} />}</div></ToastProvider>;
 }
 
 function Area() {
