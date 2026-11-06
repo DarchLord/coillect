@@ -9,6 +9,8 @@ supabase/.temp/
 *.log
 __pycache__/
 firmware/config.py
+seed.txt
+apresentacao.txt
 .claude/worktrees/
 .claude/skills/impeccable/scripts/bin/
 .claude/settings.local.json
