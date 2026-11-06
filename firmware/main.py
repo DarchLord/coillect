@@ -17,6 +17,7 @@ sensor = HCSR04(config.PINO_TRIG, config.PINO_ECHO)
 led = Pin(config.PINO_LED, Pin.OUT, value=0)
 wlan = network.WLAN(network.STA_IF)
 cao = WDT(timeout=120000) if config.USAR_WATCHDOG else None
+cheio = False  # nível da nuvem >= LED_ACENDE_EM: LED fixo em vez de piscar
 
 
 def alimentar():
@@ -65,7 +66,12 @@ def enviar(distancia_cm):
 
 
 def ciclo():
+    global cheio
+    if not cheio:
+        led.value(1)  # pisca enquanto mede
     d = medir()
+    if not cheio:
+        led.value(0)
     if d is None:
         print("Sensor: sem eco estável; confira a fixação na tampa")
         return
@@ -81,7 +87,8 @@ def ciclo():
         print("%.1f cm: ignorada (intervalo mínimo de %s s)" % (d, resposta.get("intervalo_minimo_s")))
     elif status == 200 and resposta.get("vinculado"):
         nivel = resposta["nivel_pct"]
-        led.value(1 if nivel >= config.LED_ACENDE_EM else 0)
+        cheio = nivel >= config.LED_ACENDE_EM
+        led.value(1 if cheio else 0)
         print("%.1f cm: %s em %s%% (%s L)" % (d, resposta["galao"], nivel, resposta["litros"]))
     elif status == 200:
         print("%.1f cm: sensor sem galão vinculado (vincule no app, em Sensores)" % d)

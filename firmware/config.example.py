@@ -21,7 +21,7 @@ PINO_LED = 23
 AMOSTRAS = 7
 INTERVALO_S = 5
 
-# O LED acende (fixo) quando o nível informado pela nuvem chega a este valor.
+# O LED pisca a cada medição e fica aceso fixo quando o nível informado pela nuvem chega a este valor.
 LED_ACENDE_EM = 90
 
 # Reinicia o ESP32 sozinho se o programa travar por mais de 2 minutos.

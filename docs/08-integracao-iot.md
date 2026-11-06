@@ -92,9 +92,9 @@ Roteiro de teste:
 | 1 | Ligar o ESP32 com a bombona vazia | Monitor mostra leituras a cada ~5 s, nível ~0% |
 | 2 | Abrir o app como síndico (`sindico@coillect.test`) | Galão G-001 com o nível atual, “Atualizado agora” |
 | 3 | Despejar até passar de 70% | Na 2ª leitura acima de 70%: aviso âmbar no app |
-| 4 | Despejar até passar de 90% | Na 2ª leitura acima de 90%: troca pedida, LED do ESP32 aceso |
+| 4 | Despejar até passar de 90% | Na 2ª leitura acima de 90%: troca pedida, LED do ESP32 aceso fixo |
 | 5 | Entrar como empresa, Pedidos | Pedido automático do G-001; agendar e concluir com o G-002 |
-| 6 | Esvaziar a bombona | Leituras seguintes vão para o G-002, nível perto de 0%, LED apaga |
+| 6 | Esvaziar a bombona | Leituras seguintes vão para o G-002, nível perto de 0%, LED volta a piscar |
 
 ## Plano B (sem o ESP32 ou sem Wi-Fi)
 
