@@ -49,7 +49,7 @@ regravar o ESP32.
 
 - **Filtrar ruído:** 7 medições seguidas (60 ms entre elas), descartar as sem eco ou fora de
   2–400 cm e enviar a **mediana**; se a maioria falhar, não enviar.
-- **Intervalo:** 3 s na apresentação; 60 s em uso normal. Conte do início de cada ciclo.
+- **Intervalo:** 5 s na apresentação; 60 s em uso normal. Conte do início de cada ciclo.
 - **Conexão:** reconectar ao Wi-Fi se cair; timeout de 10 s na requisição; watchdog para
   reiniciar se travar.
 - **LED:** pisca a cada medição; ao chegar a 90% fica aceso fixo (alerta físico no galão) e continua fixo mesmo se o nível oscilar, até a troca (o sensor passa a outro galão) ou o nível cair abaixo de 10%.

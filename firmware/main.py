@@ -42,6 +42,10 @@ def conectar(espera_s=20):
     if wlan.isconnected():
         return True
     wlan.active(True)
+    try:
+        wlan.config(pm=network.WLAN.PM_NONE)  # sem economia de energia: cada envio sai sem atraso
+    except (AttributeError, ValueError):
+        pass
     print("Wi-Fi: conectando a", config.WIFI_SSID)
     wlan.connect(config.WIFI_SSID, config.WIFI_SENHA)
     inicio = time.ticks_ms()
@@ -49,6 +53,8 @@ def conectar(espera_s=20):
         time.sleep_ms(250)
         alimentar()
     print("Wi-Fi:", "conectado " + wlan.ifconfig()[0] if wlan.isconnected() else "sem conexão")
+    if wlan.isconnected():
+        time.sleep_ms(1000)  # o DNS ainda não responde logo após conectar (erro -202 no 1º envio)
     return wlan.isconnected()
 
 
@@ -91,9 +97,10 @@ def ciclo():
         return
     try:
         status, resposta = enviar(d)
-    except Exception as erro:  # rede caiu no meio do envio: tenta no próximo ciclo
+    except Exception as erro:  # falha de rede: tenta de novo no próximo ciclo
         print("Envio falhou:", erro)
-        wlan.disconnect()
+        if not wlan.isconnected():  # só reconecta do zero se o Wi-Fi caiu de fato
+            wlan.disconnect()
         return
     if status == 200 and resposta.get("ignorada"):
         print("%.1f cm: ignorada (intervalo mínimo de %s s)" % (d, resposta.get("intervalo_minimo_s")))

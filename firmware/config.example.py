@@ -17,10 +17,10 @@ PINO_ECHO = 18
 PINO_LED = 23
 
 # Medição: mediana de AMOSTRAS leituras; envia uma vez a cada INTERVALO_S segundos.
-# Apresentação: 3 s. Uso normal: 60 s. O servidor ignora envios com menos de 1 s
+# Apresentação: 5 s. Uso normal: 60 s. O servidor ignora envios com menos de 1 s
 # (configuracoes.intervalo_minimo_s). O intervalo conta do início de cada ciclo.
 AMOSTRAS = 7
-INTERVALO_S = 3
+INTERVALO_S = 5
 
 # O LED pisca a cada medição e fica aceso fixo quando o nível informado pela nuvem chega a
 # LED_ACENDE_EM. Depois disso continua fixo mesmo se o nível oscilar, e só volta a piscar na
