@@ -1,0 +1,18 @@
+flowchart TB
+  sensor["Sensor no galão<br/>ESP32 + HC-SR04"]
+  subgraph sb[Supabase · nuvem]
+    api["API REST"]
+    auth["Autenticação"]
+    db[("PostgreSQL<br/>RLS + funções")]
+    rt["Tempo real"]
+  end
+  vercel["Vercel<br/>hospeda o app PWA"]
+  apps["Aplicativo no celular<br/>e no computador<br/>(cliente e empresa)"]
+
+  sensor -- "HTTPS<br/>registrar_leitura" --> api
+  api --> db
+  db --> rt
+  vercel -- "entrega o app" --> apps
+  apps -- "login" --> auth
+  apps -- "consultas e ações" --> api
+  rt -- "nível e alertas" --> apps

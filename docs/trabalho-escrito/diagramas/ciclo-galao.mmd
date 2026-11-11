@@ -1,0 +1,5 @@
+stateDiagram-v2
+  [*] --> estoque: cadastro
+  estoque --> instalado: entrega ou troca
+  instalado --> reciclagem: troca (galão cheio retirado)
+  reciclagem --> estoque: higienizado e liberado

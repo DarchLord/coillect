@@ -1,0 +1,10 @@
+stateDiagram-v2
+  [*] --> pendente: cliente solicita ou nível ≥ 90%
+  pendente --> agendada: empresa agenda
+  agendada --> agendada: reagendamento
+  pendente --> concluida: empresa conclui
+  agendada --> concluida: empresa conclui
+  pendente --> cancelada
+  agendada --> cancelada
+  concluida --> [*]
+  cancelada --> [*]

@@ -1,0 +1,29 @@
+flowchart LR
+  cliente([Cliente])
+  sensor([Sensor ESP32])
+  empresa([Empresa])
+
+  subgraph sistema[cOillect]
+    direction TB
+    subgraph ladoC[" "]
+      direction TB
+      uc1[UC01 Cadastrar conta e local]
+      uc2[UC02 Solicitar galão]
+      uc3[UC03 Acompanhar nível e alertas]
+      uc4[UC04 Solicitar coleta antecipada]
+      uc5[UC05 Enviar leitura]
+    end
+    subgraph ladoE[" "]
+      direction TB
+      uc6[UC06 Atender entrega]
+      uc7[UC07 Atender coleta e trocar galão]
+      uc8[UC08 Gerenciar galões e sensores]
+      uc9[UC09 Acompanhar indicadores]
+    end
+  end
+
+  cliente --- uc1 & uc2 & uc3 & uc4
+  sensor --- uc5
+  uc6 & uc7 & uc8 & uc9 --- empresa
+  style ladoC fill:none,stroke:none
+  style ladoE fill:none,stroke:none

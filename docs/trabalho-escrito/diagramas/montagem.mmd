@@ -1,0 +1,13 @@
+flowchart LR
+  esp["ESP32<br/>(MicroPython)"]
+  hc["HC-SR04<br/>(na tampa do galão)"]
+  led["LED de alerta<br/>+ resistor"]
+  oleo[("Superfície<br/>do óleo")]
+  nuvem["Supabase<br/>registrar_leitura"]
+
+  esp -- "GPIO 5 → TRIG<br/>pulso de 10 µs" --> hc
+  hc -- "ECHO → GPIO 18<br/>tempo de ida e volta" --> esp
+  esp -- "3V3 → VCC · GND → GND" --- hc
+  hc -. "ultrassom 40 kHz" .-> oleo
+  esp -- "GPIO 23" --> led
+  esp -- "Wi-Fi · HTTPS<br/>distância em cm" --> nuvem

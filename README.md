@@ -54,6 +54,7 @@ ESP32 + HC-SR04 ──HTTPS──▶ Supabase API (rpc/registrar_leitura)
 - [Ambiente e testes](docs/07-ambiente-e-testes.md)
 - [Integração do sensor (montagem, calibração, testes)](docs/08-integracao-iot.md)
 - [App Android (APK)](docs/09-app-android.md)
+- [Trabalho escrito ABNT (PDF)](docs/trabalho-escrito/cOillect_Trabalho_Escrito_ABNT.pdf) — fontes e gerador em [`docs/trabalho-escrito`](docs/trabalho-escrito)
 - [Protótipo navegável](docs/prototipo/index.html) — abra o arquivo no navegador
 
 ## Acesse
@@ -63,5 +64,5 @@ ESP32 + HC-SR04 ──HTTPS──▶ Supabase API (rpc/registrar_leitura)
 
 ## Status
 
-App, banco e simulador do sensor funcionando na nuvem. Próximos passos: integração do ESP32
-real e documento ABNT. Acompanhe no [plano](docs/00-plano-e-cronograma.md).
+App, banco, ESP32 e trabalho escrito concluídos. Próximo passo: apresentação em 28/11
+(slides e demonstração). Acompanhe no [plano](docs/00-plano-e-cronograma.md).

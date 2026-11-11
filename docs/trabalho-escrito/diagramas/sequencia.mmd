@@ -1,0 +1,22 @@
+sequenceDiagram
+  participant S as Sensor ESP32
+  participant DB as Supabase
+  participant C as App Cliente
+  participant E as App Empresa
+
+  loop a cada intervalo
+    S->>DB: registrar_leitura(chave, distância)
+    DB-->>S: nível %, litros
+    DB-->>C: nível atualizado (tempo real)
+    DB-->>E: nível atualizado (tempo real)
+  end
+  Note over DB: nível ≥ 70% → alerta de atenção
+  DB-->>C: alerta "galão enchendo"
+  Note over DB: nível ≥ 90% → alerta de coleta + solicitação automática
+  DB-->>C: alerta "coleta solicitada"
+  DB-->>E: nova solicitação de coleta
+  E->>DB: agendar_solicitacao(data)
+  DB-->>C: coleta agendada
+  E->>DB: concluir_coleta(galão vazio)
+  Note over DB: galão cheio → reciclagem<br/>sensor → galão vazio<br/>reciclagem registrada
+  DB-->>C: galão novo em 0%

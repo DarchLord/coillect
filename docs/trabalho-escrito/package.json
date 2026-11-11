@@ -1,0 +1,9 @@
+{
+  "name": "coillect-trabalho-escrito",
+  "private": true,
+  "description": "Gerador do trabalho escrito ABNT do cOillect",
+  "type": "commonjs",
+  "dependencies": {
+    "docx": "^9.15.0"
+  }
+}
