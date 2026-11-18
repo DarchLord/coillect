@@ -92,6 +92,8 @@ const blocos = [
     ["Node.js", "Scripts de dados de demonstração, teste de ponta a ponta, simulador e monitor do sensor"],
     ["Bubblewrap (TWA)", "Geração do aplicativo Android (APK) a partir do PWA"],
     ["GitHub e GitHub Actions", "Versionamento, publicação de versões do APK e rotina diária de manutenção"],
+    ["GitHub Pages e Render", "Hospedagem da página de divulgação e do seu assistente virtual"],
+    ["Agent Generator", "Criação do assistente virtual da página de divulgação, que responde a dúvidas frequentes"],
     ["Mermaid", "Diagramas de casos de uso, estados, sequência, entidade-relacionamento e arquitetura"],
   ] } },
 
@@ -230,6 +232,11 @@ const blocos = [
   { p: "O aplicativo está publicado na Vercel, em https://coillect.vercel.app, e é publicado novamente de forma automática a cada alteração enviada ao repositório no GitHub. O banco, a autenticação, a API e o tempo real estão no Supabase, hospedado na região us-east-1 da Amazon Web Services. Ambos os serviços são usados em planos gratuitos." },
   { p: "Como o plano gratuito do Supabase pausa projetos sem uso por vários dias, uma rotina diária no GitHub Actions consulta o banco para mantê-lo ativo. Um script exporta os dados para cópia de segurança. Como complemento, desenvolvido na disciplina de Computação em Nuvem II, foi descrita em código (Terraform) uma infraestrutura na Microsoft Azure para cópias de segurança diárias, histórico de leituras, espelho do aplicativo e monitoramento de disponibilidade." },
   { p: "Além da instalação como PWA pelo navegador, o aplicativo é distribuído para Android como APK, gerado com o Bubblewrap no formato *Trusted Web Activity*. O APK abre o mesmo endereço publicado em tela cheia e, por isso, é atualizado junto com o site; apenas mudanças de nome, ícone ou versão exigem gerar um novo arquivo, publicado como versão no repositório." },
+  { h2: "Página de divulgação" },
+  { p: "Para apresentar o cOillect ao público, foi desenvolvida uma página de divulgação (*landing page*), publicada no GitHub Pages em https://allanrodriguescosta.github.io/Coillect_landing_page/. Separada do aplicativo, ela se dirige a quem ainda não é cliente — síndicos, condomínios, restaurantes e lanchonetes — e explica a proposta do serviço em linguagem direta, com a mesma identidade visual do aplicativo ({fig:landing-page}, à esquerda)." },
+  { p: "A página é organizada em cinco partes: Início, com a proposta e uma prévia da tela do cliente; Como funciona, com as etapas do uso do galão até a reciclagem, incluindo os alertas de 70% e 90%; Impacto, com informações sobre os danos do descarte inadequado do óleo e as fontes consultadas; Perguntas frequentes; e Baixar o app, que leva ao aplicativo publicado, tanto ao painel para computador quanto à versão para celular, instalável pelo navegador." },
+  { p: "A página conta ainda com um assistente virtual ({fig:landing-page}, à direita), criado com o Agent Generator, ferramenta de código aberto desenvolvida por um dos integrantes do grupo. O assistente responde a dúvidas frequentes, como o preparo do óleo antes do armazenamento ou o momento da troca do galão, com base no conteúdo da própria página, e cada resposta traz um atalho para a seção correspondente. As perguntas são interpretadas por classificação de intenções e busca por relevância, sem uso de modelos de linguagem, e o assistente é servido pela plataforma Render, em plano gratuito." },
+  { fig: { id: "landing-page", titulo: "Página de divulgação: (a) página inicial no computador; (b) assistente virtual respondendo a dúvidas", caminho: F("par-landing-page"), cm: 16 } },
 
   // ------------------------------------------------------------------ 5
   { h1: "Testes e resultados" },

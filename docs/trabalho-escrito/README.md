@@ -1,6 +1,6 @@
 # Trabalho escrito (ABNT)
 
-Documento do Projeto Integrador entregue em 14/11/2026:
+Documento do Projeto Integrador (versão de 14/11/2026, revisada em 18/11/2026 com a página de divulgação):
 [`cOillect_Trabalho_Escrito_ABNT.pdf`](cOillect_Trabalho_Escrito_ABNT.pdf) (e o `.docx` editável).
 
 ## Como alterar
