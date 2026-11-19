@@ -163,7 +163,7 @@ resource "azurerm_application_insights_standard_web_test" "app" {
   resource_group_name     = azurerm_resource_group.rg.name
   application_insights_id = azurerm_application_insights.ai.id
   frequency               = 300
-  enabled                 = true
+  enabled                 = var.testes_disponibilidade_ativos # cobrados por execução (~R$ 9,30/dia os dois)
   geo_locations           = ["latam-br-gru-edge", "us-va-ash-azr", "emea-nl-ams-azr"]
 
   request {

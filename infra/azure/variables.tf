@@ -24,3 +24,11 @@ variable "email_alertas" {
   description = "Quem recebe os alertas de indisponibilidade"
   type        = string
 }
+
+# Os testes de disponibilidade custam ~R$ 9,30/dia (2 testes x 3 regiões a cada 5 min) e
+# consumiam quase todo o crédito do Azure for Students. Desligados em 19/11/2026 após a
+# apresentação da A02; ligar só para demonstrações: terraform apply -var testes_disponibilidade_ativos=true
+variable "testes_disponibilidade_ativos" {
+  type    = bool
+  default = false
+}
