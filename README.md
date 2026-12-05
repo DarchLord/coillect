@@ -54,6 +54,7 @@ ESP32 + HC-SR04 ──HTTPS──▶ Supabase API (rpc/registrar_leitura)
 - [Ambiente e testes](docs/07-ambiente-e-testes.md)
 - [Integração do sensor (montagem, calibração, testes)](docs/08-integracao-iot.md)
 - [App Android (APK)](docs/09-app-android.md)
+- [API e arquitetura (referência técnica)](docs/10-api-e-arquitetura.md)
 - [Trabalho escrito ABNT (PDF)](docs/trabalho-escrito/cOillect_Trabalho_Escrito_ABNT.pdf) — fontes e gerador em [`docs/trabalho-escrito`](docs/trabalho-escrito)
 - [Protótipo navegável](docs/prototipo/index.html) — abra o arquivo no navegador
 

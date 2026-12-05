@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Manrope, 'Noto Sans', 'Liberation Sans', Arial, sans-serif">
+<defs></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="80.0" y="92.0" font-size="50" font-weight="800" fill="#20221F" text-anchor="start" letter-spacing="-0.5">Stack tecnológica</text>
+<text x="80.0" y="138.0" font-size="25" font-weight="500" fill="#4B5047" text-anchor="start">Camadas do cOillect e as tecnologias de cada uma</text>
+<rect x="80.0" y="180.0" width="1760.0" height="122.0" rx="22" fill="#F6F8F1" stroke="#95AF4B" stroke-width="2.5"/>
+<g transform="translate(112.0,213.0) scale(1.1667)" fill="none" stroke="#5B7326" stroke-width="3.20" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="14" width="40" height="20" rx="3"/><circle cx="15" cy="24" r="7"/><circle cx="33" cy="24" r="7"/><path d="M18,8 V14 M30,8 V14"/></g>
+<text x="190.0" y="251.8" font-size="30" font-weight="800" fill="#5B7326" text-anchor="start">Dispositivo</text>
+<rect x="500.0" y="211.0" width="116.0" height="60.0" rx="30" fill="#FFFFFF" stroke="#95AF4B" stroke-width="2"/>
+<text x="558.0" y="249.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">ESP32</text>
+<rect x="632.0" y="211.0" width="143.2" height="60.0" rx="30" fill="#FFFFFF" stroke="#95AF4B" stroke-width="2"/>
+<text x="703.6" y="249.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">HC-SR04</text>
+<rect x="791.2" y="211.0" width="197.6" height="60.0" rx="30" fill="#FFFFFF" stroke="#95AF4B" stroke-width="2"/>
+<text x="890.0" y="249.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">MicroPython</text>
+<rect x="1004.8" y="211.0" width="224.8" height="60.0" rx="30" fill="#FFFFFF" stroke="#95AF4B" stroke-width="2"/>
+<text x="1117.2" y="249.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">Wi-Fi + HTTPS</text>
+<rect x="80.0" y="318.0" width="1760.0" height="122.0" rx="22" fill="#F6F8F1" stroke="#95AF4B" stroke-width="2.5"/>
+<g transform="translate(112.0,351.0) scale(1.1667)" fill="none" stroke="#5B7326" stroke-width="3.20" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M21,38 H27"/></g>
+<text x="190.0" y="389.8" font-size="30" font-weight="800" fill="#5B7326" text-anchor="start">Front-end</text>
+<rect x="500.0" y="349.0" width="156.8" height="60.0" rx="30" fill="#FFFFFF" stroke="#95AF4B" stroke-width="2"/>
+<text x="578.4" y="387.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">React 19</text>
+<rect x="672.8" y="349.0" width="129.6" height="60.0" rx="30" fill="#FFFFFF" stroke="#95AF4B" stroke-width="2"/>
+<text x="737.6" y="387.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">Vite 8</text>
+<rect x="818.4" y="349.0" width="88.8" height="60.0" rx="30" fill="#FFFFFF" stroke="#95AF4B" stroke-width="2"/>
+<text x="862.8" y="387.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">PWA</text>
+<rect x="923.2" y="349.0" width="197.6" height="60.0" rx="30" fill="#FFFFFF" stroke="#95AF4B" stroke-width="2"/>
+<text x="1022.0" y="387.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">supabase-js</text>
+<rect x="1136.8" y="349.0" width="360.8" height="60.0" rx="30" fill="#FFFFFF" stroke="#95AF4B" stroke-width="2"/>
+<text x="1317.2" y="387.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">Leaflet + OpenStreetMap</text>
+<rect x="80.0" y="456.0" width="1760.0" height="122.0" rx="22" fill="#F6F8F1" stroke="#95AF4B" stroke-width="2.5"/>
+<g transform="translate(112.0,489.0) scale(1.1667)" fill="none" stroke="#5B7326" stroke-width="3.20" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="10" rx="16" ry="5.5"/><path d="M8,10 V38 C8,41 15,43.5 24,43.5 C33,43.5 40,41 40,38 V10"/><path d="M8,19.5 C8,22.5 15,25 24,25 C33,25 40,22.5 40,19.5 M8,29 C8,32 15,34.5 24,34.5 C33,34.5 40,32 40,29"/></g>
+<text x="190.0" y="527.8" font-size="30" font-weight="800" fill="#5B7326" text-anchor="start">Back-end</text>
+<rect x="500.0" y="487.0" width="156.8" height="60.0" rx="30" fill="#FFFFFF" stroke="#95AF4B" stroke-width="2"/>
+<text x="578.4" y="525.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">Supabase</text>
+<rect x="672.8" y="487.0" width="184.0" height="60.0" rx="30" fill="#FFFFFF" stroke="#95AF4B" stroke-width="2"/>
+<text x="764.8" y="525.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">PostgreSQL</text>
+<rect x="872.8" y="487.0" width="156.8" height="60.0" rx="30" fill="#FFFFFF" stroke="#95AF4B" stroke-width="2"/>
+<text x="951.2" y="525.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">PL/pgSQL</text>
+<rect x="1045.6" y="487.0" width="88.8" height="60.0" rx="30" fill="#FFFFFF" stroke="#95AF4B" stroke-width="2"/>
+<text x="1090.0" y="525.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">RLS</text>
+<rect x="1150.4" y="487.0" width="184.0" height="60.0" rx="30" fill="#FFFFFF" stroke="#95AF4B" stroke-width="2"/>
+<text x="1242.4" y="525.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">Auth (JWT)</text>
+<rect x="1350.4" y="487.0" width="156.8" height="60.0" rx="30" fill="#FFFFFF" stroke="#95AF4B" stroke-width="2"/>
+<text x="1428.8" y="525.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">Realtime</text>
+<rect x="1523.2" y="487.0" width="143.2" height="60.0" rx="30" fill="#FFFFFF" stroke="#95AF4B" stroke-width="2"/>
+<text x="1594.8" y="525.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">pg_cron</text>
+<rect x="80.0" y="594.0" width="1760.0" height="122.0" rx="22" fill="#EEF0EA" stroke="#C5CCBA" stroke-width="2.5"/>
+<g transform="translate(112.0,627.0) scale(1.1667)" fill="none" stroke="#20221F" stroke-width="3.20" stroke-linecap="round" stroke-linejoin="round"><path d="M14,38 H36 A9,9 0 0 0 36,20 A12,12 0 0 0 13,18 A10,10 0 0 0 14,38 Z"/></g>
+<text x="190.0" y="665.8" font-size="30" font-weight="800" fill="#20221F" text-anchor="start">Publicação</text>
+<rect x="500.0" y="625.0" width="129.6" height="60.0" rx="30" fill="#FFFFFF" stroke="#C5CCBA" stroke-width="2"/>
+<text x="564.8" y="663.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">Vercel</text>
+<rect x="645.6" y="625.0" width="374.4" height="60.0" rx="30" fill="#FFFFFF" stroke="#C5CCBA" stroke-width="2"/>
+<text x="832.8" y="663.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">Android TWA (Bubblewrap)</text>
+<rect x="1036.0" y="625.0" width="320.0" height="60.0" rx="30" fill="#FFFFFF" stroke="#C5CCBA" stroke-width="2"/>
+<text x="1196.0" y="663.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">Azure Static Website</text>
+<rect x="80.0" y="732.0" width="1760.0" height="122.0" rx="22" fill="#DDEAF4" stroke="#9FC0DA" stroke-width="2.5"/>
+<g transform="translate(112.0,765.0) scale(1.1667)" fill="none" stroke="#1F4E73" stroke-width="3.20" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="40" height="27" rx="3"/><path d="M17,42 H31 M24,34 V42"/><path d="M10,27 L18,19 L24,24 L36,13"/></g>
+<text x="190.0" y="803.8" font-size="30" font-weight="800" fill="#1F4E73" text-anchor="start">Nuvem e operação</text>
+<rect x="500.0" y="763.0" width="184.0" height="60.0" rx="30" fill="#FFFFFF" stroke="#9FC0DA" stroke-width="2"/>
+<text x="592.0" y="801.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">Azure Blob</text>
+<rect x="700.0" y="763.0" width="197.6" height="60.0" rx="30" fill="#FFFFFF" stroke="#9FC0DA" stroke-width="2"/>
+<text x="798.8" y="801.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">Azure Table</text>
+<rect x="913.6" y="763.0" width="211.2" height="60.0" rx="30" fill="#FFFFFF" stroke="#9FC0DA" stroke-width="2"/>
+<text x="1019.2" y="801.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">App Insights</text>
+<rect x="1140.8" y="763.0" width="224.8" height="60.0" rx="30" fill="#FFFFFF" stroke="#9FC0DA" stroke-width="2"/>
+<text x="1253.2" y="801.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">Log Analytics</text>
+<rect x="1381.6" y="763.0" width="170.4" height="60.0" rx="30" fill="#FFFFFF" stroke="#9FC0DA" stroke-width="2"/>
+<text x="1466.8" y="801.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">Terraform</text>
+<rect x="1568.0" y="763.0" width="238.4" height="60.0" rx="30" fill="#FFFFFF" stroke="#9FC0DA" stroke-width="2"/>
+<text x="1687.2" y="801.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">GitHub Actions</text>
+<rect x="80.0" y="870.0" width="1760.0" height="122.0" rx="22" fill="#EEF0EA" stroke="#C5CCBA" stroke-width="2.5"/>
+<g transform="translate(112.0,903.0) scale(1.1667)" fill="none" stroke="#20221F" stroke-width="3.20" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="4.5"/><circle cx="12" cy="38" r="4.5"/><circle cx="36" cy="14" r="4.5"/><path d="M12,14.5 V33.5 M36,18.5 C36,27 12,24 12,33.5"/></g>
+<text x="190.0" y="941.8" font-size="30" font-weight="800" fill="#20221F" text-anchor="start">Ferramentas</text>
+<rect x="500.0" y="901.0" width="211.2" height="60.0" rx="30" fill="#FFFFFF" stroke="#C5CCBA" stroke-width="2"/>
+<text x="605.6" y="939.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">Git + GitHub</text>
+<rect x="727.2" y="901.0" width="510.4" height="60.0" rx="30" fill="#FFFFFF" stroke="#C5CCBA" stroke-width="2"/>
+<text x="982.4" y="939.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">Node.js (seed, simulador, monitor)</text>
+<rect x="1253.6" y="901.0" width="129.6" height="60.0" rx="30" fill="#FFFFFF" stroke="#C5CCBA" stroke-width="2"/>
+<text x="1318.4" y="939.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">oxlint</text>
+<rect x="1399.2" y="901.0" width="156.8" height="60.0" rx="30" fill="#FFFFFF" stroke="#C5CCBA" stroke-width="2"/>
+<text x="1477.6" y="939.6" font-size="24" font-weight="700" fill="#20221F" text-anchor="middle">mpremote</text>
+<text x="1860.0" y="1060.0" font-size="17" font-weight="500" fill="#7A8072" text-anchor="end">Fontes: app/package.json, supabase/migrations, firmware/, infra/azure/*.tf, .github/workflows, docs/09-app-android.md, tools/</text>
+</svg>

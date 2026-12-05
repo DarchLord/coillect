@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Manrope, 'Noto Sans', 'Liberation Sans', Arial, sans-serif">
+<defs><marker id="s4B5047" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="#4B5047"/></marker><marker id="s4B5047i" viewBox="0 0 12 12" refX="2" refY="6" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M11,1 L1,6 L11,11 Z" fill="#4B5047"/></marker><marker id="s5B7326" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="#5B7326"/></marker><marker id="s5B7326i" viewBox="0 0 12 12" refX="2" refY="6" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M11,1 L1,6 L11,11 Z" fill="#5B7326"/></marker></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="80.0" y="92.0" font-size="50" font-weight="800" fill="#20221F" text-anchor="start" letter-spacing="-0.5">Uma leitura, do sensor à tela</text>
+<text x="80.0" y="138.0" font-size="25" font-weight="500" fill="#4B5047" text-anchor="start">O que acontece a cada envio do ESP32 (a cada 5 s na demonstração)</text>
+<line x1="290" y1="280" x2="290" y2="1020" stroke="#C5CCBA" stroke-width="3" stroke-dasharray="4 8"/>
+<rect x="130.0" y="180.0" width="320.0" height="96.0" rx="18" fill="#F6F8F1" stroke="#95AF4B" stroke-width="2.5"/>
+<g transform="translate(156.0,208.0) scale(0.9167)" fill="none" stroke="#5B7326" stroke-width="3.20" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="14" width="40" height="20" rx="3"/><circle cx="15" cy="24" r="7"/><circle cx="33" cy="24" r="7"/><path d="M18,8 V14 M30,8 V14"/></g>
+<text x="214.0" y="224.0" font-size="23" font-weight="800" fill="#5B7326" text-anchor="start">ESP32 + HC-SR04</text>
+<text x="214.0" y="254.0" font-size="19" font-weight="500" fill="#4B5047" text-anchor="start">no galão</text>
+<line x1="660" y1="280" x2="660" y2="1020" stroke="#C5CCBA" stroke-width="3" stroke-dasharray="4 8"/>
+<rect x="500.0" y="180.0" width="320.0" height="96.0" rx="18" fill="#EEF0EA" stroke="#C5CCBA" stroke-width="2.5"/>
+<g transform="translate(526.0,208.0) scale(0.9167)" fill="none" stroke="#20221F" stroke-width="3.20" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="6"/><path d="M37.0,24.0 L43.0,24.0"/><path d="M33.2,33.2 L37.4,37.4"/><path d="M24.0,37.0 L24.0,43.0"/><path d="M14.8,33.2 L10.6,37.4"/><path d="M11.0,24.0 L5.0,24.0"/><path d="M14.8,14.8 L10.6,10.6"/><path d="M24.0,11.0 L24.0,5.0"/><path d="M33.2,14.8 L37.4,10.6"/><circle cx="24" cy="24" r="13"/></g>
+<text x="584.0" y="224.0" font-size="23" font-weight="800" fill="#20221F" text-anchor="start">API do Supabase</text>
+<text x="584.0" y="254.0" font-size="19" font-weight="500" fill="#4B5047" text-anchor="start">HTTPS</text>
+<line x1="1030" y1="280" x2="1030" y2="1020" stroke="#C5CCBA" stroke-width="3" stroke-dasharray="4 8"/>
+<rect x="870.0" y="180.0" width="320.0" height="96.0" rx="18" fill="#F6F8F1" stroke="#95AF4B" stroke-width="2.5"/>
+<g transform="translate(896.0,208.0) scale(0.9167)" fill="none" stroke="#5B7326" stroke-width="3.20" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="10" rx="16" ry="5.5"/><path d="M8,10 V38 C8,41 15,43.5 24,43.5 C33,43.5 40,41 40,38 V10"/><path d="M8,19.5 C8,22.5 15,25 24,25 C33,25 40,22.5 40,19.5 M8,29 C8,32 15,34.5 24,34.5 C33,34.5 40,32 40,29"/></g>
+<text x="954.0" y="224.0" font-size="23" font-weight="800" fill="#5B7326" text-anchor="start">PostgreSQL</text>
+<text x="954.0" y="254.0" font-size="19" font-weight="500" fill="#4B5047" text-anchor="start" font-family="'JetBrains Mono', 'Liberation Mono', monospace">registrar_leitura()</text>
+<line x1="1400" y1="280" x2="1400" y2="1020" stroke="#C5CCBA" stroke-width="3" stroke-dasharray="4 8"/>
+<rect x="1240.0" y="180.0" width="320.0" height="96.0" rx="18" fill="#EEF0EA" stroke="#C5CCBA" stroke-width="2.5"/>
+<g transform="translate(1266.0,208.0) scale(0.9167)" fill="none" stroke="#20221F" stroke-width="3.20" stroke-linecap="round" stroke-linejoin="round"><path d="M12,34 V22 A12,12 0 0 1 36,22 V34 L40,38 H8 Z"/><path d="M20,42 A4,4 0 0 0 28,42"/></g>
+<text x="1324.0" y="224.0" font-size="23" font-weight="800" fill="#20221F" text-anchor="start">Realtime</text>
+<text x="1324.0" y="254.0" font-size="19" font-weight="500" fill="#4B5047" text-anchor="start">WebSocket</text>
+<line x1="1740" y1="280" x2="1740" y2="1020" stroke="#C5CCBA" stroke-width="3" stroke-dasharray="4 8"/>
+<rect x="1580.0" y="180.0" width="320.0" height="96.0" rx="18" fill="#EEF0EA" stroke="#C5CCBA" stroke-width="2.5"/>
+<g transform="translate(1606.0,208.0) scale(0.9167)" fill="none" stroke="#20221F" stroke-width="3.20" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M21,38 H27"/></g>
+<text x="1664.0" y="224.0" font-size="23" font-weight="800" fill="#20221F" text-anchor="start">App</text>
+<text x="1664.0" y="254.0" font-size="19" font-weight="500" fill="#4B5047" text-anchor="start">cliente e empresa</text>
+<circle cx="48.0" cy="328.0" r="20" fill="#95AF4B"/>
+<text x="48.0" y="335.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="125.0" y="300.0" width="330.0" height="56.0" rx="14" fill="#F6F8F1" stroke="#5B7326" stroke-width="2"/>
+<text x="290.0" y="335.6" font-size="21" font-weight="600" fill="#5B7326" text-anchor="middle">mede 7 vezes e usa a mediana</text>
+<circle cx="48.0" cy="413.0" r="20" fill="#95AF4B"/>
+<text x="48.0" y="420.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<path d="M300.0,413.0 L650.0,413.0" fill="none" stroke="#5B7326" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#s5B7326)"/>
+<rect x="335.6" y="368.9" width="278.7" height="36.2" rx="10" fill="#FFFFFF"/>
+<text x="475.0" y="394.6" font-size="21" font-weight="700" fill="#5B7326" text-anchor="middle">POST registrar_leitura</text>
+<text x="475.0" y="443.0" font-size="19" font-weight="500" fill="#4B5047" text-anchor="middle" font-family="'JetBrains Mono', 'Liberation Mono', monospace">{chave, distancia_cm}</text>
+<circle cx="48.0" cy="493.0" r="20" fill="#95AF4B"/>
+<text x="48.0" y="500.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<path d="M670.0,493.0 L1020.0,493.0" fill="none" stroke="#4B5047" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#s4B5047)"/>
+<rect x="752.7" y="448.9" width="184.6" height="36.2" rx="10" fill="#FFFFFF"/>
+<text x="845.0" y="474.6" font-size="21" font-weight="700" fill="#4B5047" text-anchor="middle">chama a função</text>
+<circle cx="48.0" cy="578.0" r="20" fill="#95AF4B"/>
+<text x="48.0" y="585.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="810.0" y="535.0" width="440.0" height="86.0" rx="14" fill="#F6F8F1" stroke="#5B7326" stroke-width="2"/>
+<text x="1030.0" y="571.9" font-size="21" font-weight="600" fill="#5B7326" text-anchor="middle"><tspan x="1030.0" dy="0.0">confere a chave (SHA-256),</tspan><tspan x="1030.0" dy="27.3">a faixa 0–400 cm e o intervalo</tspan></text>
+<circle cx="48.0" cy="658.0" r="20" fill="#95AF4B"/>
+<text x="48.0" y="665.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text>
+<rect x="810.0" y="630.0" width="440.0" height="56.0" rx="14" fill="#F6F8F1" stroke="#5B7326" stroke-width="2"/>
+<text x="1030.0" y="665.6" font-size="21" font-weight="600" fill="#5B7326" text-anchor="middle">calcula o nível e grava a leitura</text>
+<circle cx="48.0" cy="743.0" r="20" fill="#95AF4B"/>
+<text x="48.0" y="750.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="middle">6</text>
+<rect x="795.0" y="700.0" width="470.0" height="86.0" rx="14" fill="#F7DDD6" stroke="#8E2F1D" stroke-width="2"/>
+<text x="1030.0" y="736.9" font-size="21" font-weight="600" fill="#8E2F1D" text-anchor="middle"><tspan x="1030.0" dy="0.0">2ª leitura seguida ≥ 70% → alerta</tspan><tspan x="1030.0" dy="27.3">≥ 90% → alerta + pedido de troca</tspan></text>
+<circle cx="48.0" cy="840.0" r="20" fill="#95AF4B"/>
+<text x="48.0" y="847.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="middle">7</text>
+<path d="M1040.0,840.0 L1390.0,840.0" fill="none" stroke="#4B5047" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#s4B5047)"/>
+<rect x="1146.2" y="795.9" width="137.6" height="36.2" rx="10" fill="#FFFFFF"/>
+<text x="1215.0" y="821.6" font-size="21" font-weight="700" fill="#4B5047" text-anchor="middle">nova linha</text>
+<path d="M1410.0,840.0 L1730.0,840.0" fill="none" stroke="#5B7326" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#s5B7326)"/>
+<rect x="1465.9" y="795.9" width="208.2" height="36.2" rx="10" fill="#FFFFFF"/>
+<text x="1570.0" y="821.6" font-size="21" font-weight="700" fill="#5B7326" text-anchor="middle">atualiza na hora</text>
+<circle cx="48.0" cy="914.0" r="20" fill="#95AF4B"/>
+<text x="48.0" y="921.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="middle">8</text>
+<path d="M1020.0,914.0 L300.0,914.0" fill="none" stroke="#4B5047" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 7" marker-end="url(#s4B5047)"/>
+<rect x="461.8" y="869.9" width="396.3" height="36.2" rx="10" fill="#FFFFFF"/>
+<text x="660.0" y="895.6" font-size="21" font-weight="700" fill="#4B5047" text-anchor="middle">resposta: galão, nível %, litros</text>
+<circle cx="48.0" cy="984.0" r="20" fill="#95AF4B"/>
+<text x="48.0" y="991.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="middle">9</text>
+<rect x="140.0" y="956.0" width="300.0" height="56.0" rx="14" fill="#F7DDD6" stroke="#8E2F1D" stroke-width="2"/>
+<text x="290.0" y="991.6" font-size="21" font-weight="600" fill="#8E2F1D" text-anchor="middle">LED fixo se ≥ 90%</text>
+<text x="1860.0" y="1062.0" font-size="17" font-weight="500" fill="#7A8072" text-anchor="end">Fontes: firmware/main.py, docs/06-contrato-iot.md, supabase/migrations/20261030120000_robustez.sql, app/src/lib/dados.jsx</text>
+</svg>
